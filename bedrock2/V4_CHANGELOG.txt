@@ -1,0 +1,30 @@
+BEDROCK EP001 — PART 2 V4 CHANGELOG (V2 -> V4 COMPLETE PART-1-V4 STYLE OVERHAUL)
+
+1. BIT-EXACT PART 1 V4 -> PART 2 V4 CONTINUITY
+- Verified programmatically at both 1280x720 and 1920x1080: Part 2 V4 frame 0 (t=0.0s) has 0.0 max pixel difference compared to Part 1 V4's final frame (frame 11,435, t=381.166667s).
+- Both parts join cleanly in KineMaster/FFmpeg with zero cut glitch, zero color shift, and zero typography jump, seamlessly transitioning from the North Bay uplift cutaway into North American ice loading and retreat.
+
+2. FULL PART 1 V4 VISUAL IDENTITY & SHARED CLEAN ASSETS
+- Replaced Part 2 V2's buggy depth.png with Part 1 V4's cleaned depth.png (removing the western Lake Ontario +99.66 m cliff and the Niagara Peninsula dotted horizontal seam).
+- Inherited Part 1 V4's terrain.cpp (reduced water relief), typography.py (soft Gaussian halo, enlarged phone-ready Lato typography, zero box pills, bottom-left amber -XXX FT counter), bundled Lato fonts (bedrock2/fonts/), and Natural Earth countries/borders/spoken-state highlighting (regions.png, border.npz).
+
+3. NINE DEDICATED FULL-SCREEN V4 SCIENTIFIC & GEOLOGICAL CUTAWAYS (`bedrock2/v4_p2.py`)
+- 00:00.00 - 00:12.78: North Bay ice loading & retreat cutaway (seamless from Part 1 V4 end).
+- 00:42.50 - 00:59.72: Asymmetric post-glacial rebound lifting the North Bay outlet sill while basin water rises.
+- 01:47.86 - 02:25.98: True-scale Erie -> Niagara -> Ontario elevation cutaway (326 ft drop, Erie draining, horizontal amber line 116 ft above Ontario, 802 ft Ontario depth).
+- 02:50.86 - 03:05.38: Rochester Basin (-560 ft below sea level) with animated Atlantic seawater flooding to 0 ft sea level.
+- 03:59.90 - 04:49.18: Differential glacial erosion (hard vs soft bedrock highlights, advancing glacier with scraping rock fragments, pressurized cyan meltwater plucking blocks, widened U-shaped valley).
+- 05:45.94 - 06:21.66: Midcontinent Rift (>1 billion years ago: crustal stretching arrows, rising molten magma fissure, 8 cooling volcanic lava flows, tilting & erosion).
+- 06:42.58 - 06:58.84: Lake Superior elevation & bathymetry cutaway (+600 ft ASL, 1,332 ft depth, >700 ft below Atlantic Ocean).
+- 07:17.86 - 07:23.62: Exact Part 1 V4 dark-studio translucent glass vessel volume comparison (Lake Superior 2,900 mi^3 vs Other Four Combined 2,539 mi^3 stacked).
+- 08:16.02 - 08:35.98: Glacial Lake Chicago highstand cutaway matching Part 1 V4's slope style (higher water, waves, accumulating sand & gravel beach ridge, shoreline retreat).
+
+4. WORD-SYNCED DIRECTION & CARTOGRAPHY (`bedrock2/director.py`, `bedrock2/layer.py`)
+- Synchronized all 20 sequences (16,105 frames @ 30 FPS) to exact word cues in bedrock2/timestamps.txt.
+- Added progressive glowing routes for North Bay -> Ottawa River, bathymetry-computed Alpena-Amberley Ridge, seam-free Niagara River, and Ridge Avenue ancient shoreline.
+- Harmonized native NOAA Isle Royale shaded relief (isle.png) to V4's natural palette.
+- Visual QA fixes verified: separated > 400 FT REMAINING from -925 FT at t=317s and prevented right-edge clipping on > 700 FT BELOW at t=416.5s.
+
+5. FAST FREE-TIER GITHUB ACTIONS WORKFLOW (`.github/workflows/bedrock-ep001-p2-v4.yml`)
+- Replaced slow apt-get python3-opencv (~700 MB GUI/Qt/GDAL bloat) with `pip install opencv-python-headless pillow numpy` (~12s runner setup) and added `timeout-minutes: 15` on render jobs to protect free GitHub Actions minutes.
+- Outputs `bedrock2/Bedrock_P2_V4.mp4` and uploads artifact `BEDROCK-P2-V4-<mode>-FINAL`.

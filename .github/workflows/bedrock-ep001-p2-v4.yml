@@ -1,0 +1,79 @@
+name: BEDROCK EP001 PART 2 V4
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [full, review, test]
+        default: full
+      start:
+        description: Test start in whole seconds (0–536)
+        default: '0'
+      width:
+        type: choice
+        options: ['1920','2560','1280']
+        default: '1920'
+      parallel:
+        type: choice
+        options: ['16','12','8','4','2','1']
+        default: '12'
+      audio:
+        type: choice
+        options: [silent, ambience, voice]
+        default: silent
+permissions:
+  contents: read
+env:
+  MODE: ${{ inputs.mode }}
+  START: ${{ inputs.start }}
+  WIDTH: ${{ inputs.width }}
+  COUNT: ${{ inputs.mode == 'full' && '16' || '2' }}
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel) }}
+      matrix:
+        id: ${{ fromJSON(inputs.mode == 'full' && '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]' || '[0,1]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fast free-tier setup (no apt opencv bloat)
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg)
+          python3 -m pip install --quiet --break-system-packages opencv-python-headless pillow numpy
+      - working-directory: bedrock2
+        run: |
+          bash build.sh
+          python3 run.py render "$MODE" "$START" "$WIDTH" "$COUNT" ${{ matrix.id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p2v4-piece-${{ matrix.id }}
+          path: bedrock2/seg*.mp4
+          overwrite: true
+          retention-days: 5
+          if-no-files-found: error
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: bedrock2
+          pattern: p2v4-piece-*
+          merge-multiple: true
+      - name: Fast assemble setup
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg)
+          python3 -m pip install --quiet --break-system-packages numpy
+      - working-directory: bedrock2
+        run: python3 run.py join "$MODE" "$START" "$WIDTH" "$COUNT" "${{ inputs.audio }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BEDROCK-P2-V4-${{ inputs.mode }}-FINAL
+          path: bedrock2/Bedrock_P2_V4.mp4
+          overwrite: true
+          if-no-files-found: error

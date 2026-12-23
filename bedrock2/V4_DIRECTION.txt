@@ -1,0 +1,87 @@
+BEDROCK EP001 — PART 2 V4 COMPLETE WORD-SYNCED DIRECTION PLAN
+Timeline: bedrock2/timestamps.txt (00:00.000 -> 08:56.820 | 16,105 frames @ 30 FPS)
+Part 1 V4 -> Part 2 V4 Join: Frame 0 (t=0.0s) is 100% BIT-FOR-BIT PIXEL IDENTICAL to Part 1 V4 Frame 11,435 (t=381.166667s).
+
+SEQ 01 (00:00.00 - 00:12.78) | North Bay Ice Loading & Retreat Cutaway
+  - 00:00.00: Bit-exact Part 1 V4 final frame (NORTH BAY, ONTARIO, lifted dome u=1.0, 3 upward amber arrows).
+  - 00:00.05 - 00:01.55: Upward arrows fade out smoothly; dome relaxes to baseline.
+  - 00:01.65 - 00:06.31: North American Ice Sheet descends and presses crust downward; downward weight arrows on 00:04.07 ("pressing... downward").
+  - 00:06.94 - 00:10.50: Ice sheet retreats leftward; sunken trough revealed with amber depth bracket "LOW PASSAGE" at 00:09.22 and "NORTH BAY, ONTARIO" at 00:10.70.
+
+SEQ 02 (00:12.78 - 00:28.70) | North Bay Outlet -> Ottawa River & Falling Lakes (V4 Map)
+  - 00:12.78 - 00:19.58: Natural Earth USA/Canada fills + white-cased border; Michigan & Huron outlined on 13.47s/14.09s; progressive amber-cyan route flows eastward from Georgian Bay through North Bay to Ottawa River (14.70s - 18.80s); "OTTAWA RIVER" pin at 18.00s.
+  - 00:19.58 - 00:28.70: Water drops 120 -> 300 ft (20.50s - 25.50s) with large bottom-left V4 amber counter (-XXX FT).
+
+SEQ 03 (00:28.70 - 00:42.50) | Lake Chippewa, Lake Stanley & Alpena-Amberley Ridge (V4 Map)
+  - 00:28.70 - 00:32.45: Lake Michigan at -300 ft; "LAKE CHIPPEWA" reveals at 28.81s.
+  - 00:32.45 - 00:35.42: Lake Huron at -300 ft; "LAKE STANLEY" reveals at 32.77s.
+  - 00:35.42 - 00:42.50: Bathymetry-computed shallow ridge route traces progressively (36.40s - 39.20s); Michigan & Ontario highlighted (37.80s / 38.50s); "ALPENA-AMBERLEY RIDGE" at 37.05s.
+
+SEQ 04 (00:42.50 - 01:11.38) | Post-Glacial Rebound Lifting the Outlet & Valleys Flooding
+  - 00:42.50 - 00:59.72: Full-screen V4 geological cutaway; remaining ice vanishes (42.94s - 46.40s); northern outlet rebounds faster than southern basin (48.80s - 59.40s) with scaled amber arrows; trapped lake water rises behind sill ("OUTLET RISING" at 56.00s).
+  - 00:59.72 - 01:11.38: Lake Huron map refills smoothly 300 -> 0 ft (60.40s - 71.00s), flooding valleys and submerging the ridge on 69.11s ("disappeared beneath the surface").
+
+SEQ 05 (01:11.38 - 01:23.62) | Ongoing Adjustment Today (V4 Map)
+  - 01:11.38 - 01:23.62: Wide Great Lakes overview; pulsing amber upward rebound arrows across northern Ontario/Superior; "STILL RISING TODAY" at 74.61s.
+
+SEQ 06 (01:23.62 - 01:42.54) | Resuming the Experiment: Lake Erie Empties at -210 ft (V4 Map)
+  - 01:23.62 - 01:34.86: Lake Erie drops 120 -> 210 ft (84.50s - 91.40s), hitting -210 FT right on 90.73s ("At 210 feet").
+  - 01:34.86 - 01:42.54: Eastern basin empties across the highlighted US/Canada international border (100.5s - 102.5s).
+
+SEQ 07 (01:42.54 - 01:47.86) | Clean Seam-Free Niagara River (V4 Map)
+  - 01:42.54 - 01:47.86: Uses Part 1 V4's cleaned depth.png (zero horizontal dotted seam or Ontario cliff); progressive cyan-amber river traces north from Erie past Niagara Falls into Lake Ontario; "NIAGARA RIVER" pin at 104.25s, "LAKE ONTARIO" at 106.70s.
+
+SEQ 08 (01:47.86 - 02:25.98) | Erie -> Niagara -> Ontario True-Scale Elevation Cutaway
+  - 01:47.86 - 02:25.98: Dedicated full-screen V4 dark-slate profile (+571 ft Erie surf, +361 ft Erie floor, +245 ft Ontario surf, -557 ft Ontario floor).
+  - 01:52.04 ("326 feet"): Vertical amber bracket "326 FT".
+  - 01:57.20 ("water removed from Erie"): Erie drains completely dry.
+  - 02:07.16 ("horizontal line eastward"): Glowing amber horizontal line extends from Erie's deepest floor eastward over Lake Ontario.
+  - 02:11.01 ("more than 100 feet above"): Vertical bracket "116 FT ABOVE".
+  - 02:23.69 ("another 800 feet below"): Vertical water-depth bracket "802 FT DEEP".
+
+SEQ 09 (02:25.98 - 02:50.86) | Lake Ontario Draining -> Rochester Basin (V4 Map)
+  - 02:25.98 - 02:43.22: Lake Ontario drops 210 -> 680 ft (154.60s - 163.00s) isolating southern pools.
+  - 02:43.22 - 02:50.86: Zoom to Rochester Basin (-740 ft); "ROCHESTER BASIN" pin at 164.80s, "560 FT BELOW SEA LEVEL" at 168.06s.
+
+SEQ 10 (02:50.86 - 03:05.38) | Rochester Basin Sea-Level Cutaway & Atlantic Seawater Flood
+  - 02:50.86 - 03:05.38: Full-screen V4 cutaway with dashed "SEA LEVEL · ATLANTIC OCEAN" line and "560 FT BELOW SEA LEVEL" bracket; at 179.20s ("Atlantic Ocean... seawater could fill") translucent ocean water floods in up to sea level.
+
+SEQ 11 (03:05.38 - 03:14.32) | Lake Michigan Below Sea Level (V4 Map)
+  - 03:05.38 - 03:14.32: Lake Michigan drops 620 -> 780 ft; Michigan outlined (188.50s), "BELOW SEA LEVEL" at 191.50s.
+
+SEQ 12 (03:14.32 - 03:59.90) | Milwaukee -> Mid-Lake Plateau -> Chippewa Basin (V4 Map)
+  - 03:14.32 - 03:24.38: East of Milwaukee ("MILWAUKEE" pin & Wisconsin highlight at 197.60s); water drops 0 -> 260 ft exposing the plateau.
+  - 03:24.38 - 03:54.26: "MID-LAKE PLATEAU" at 210.40s; drops to -310 ft (former island), then refills back to 0 ft (226.20s - 233.20s) on "where boats now travel".
+  - 03:54.26 - 03:59.90: North into "CHIPPEWA BASIN" (236.30s) at -450 ft.
+
+SEQ 13 (03:59.90 - 04:49.18) | Differential Glacial Erosion Cutaway
+  - 03:59.90 - 04:49.18: Full-screen V4 geological cutaway: hard resistant vs soft erodible strata highlighted (254.6s / 257.5s); glacier advances with embedded scraping rock fragments (260.2s - 270.2s); pressurized cyan subglacial water & plucked bedrock blocks (270.8s - 279.8s); repeated glaciations carve deep valley leaving resistant cliffs & ridges (280.0s - 288.9s).
+
+SEQ 14 (04:49.18 - 05:18.86) | Countdown of Four Lakes Disappearing -> Lake Superior Remains (V4 Map)
+  - 04:52.98: Huron empty (-750 FT).
+  - 04:58.78: Ontario empty (-802 FT).
+  - 05:02.62: Michigan empty (-925 FT).
+  - 05:08.22 - 05:18.86: Lake Superior outlined at -925 FT with "> 400 FT REMAINING" cleanly positioned on bottom right.
+
+SEQ 15 (05:18.86 - 05:45.94) | Isle Royale High-Res NOAA Shaded Relief
+  - 05:18.86 - 05:45.94: Native isle.png relief harmonized to V4 colors; "ISLE ROYALE" at 325.20s; smooth glide into parallel ridges (331.46s) and submerged offshore ridges (339.00s).
+
+SEQ 16 (05:45.94 - 06:35.86) | Midcontinent Rift (>1 Billion Years Ago) -> Return to Isle Royale
+  - 05:45.94 - 06:21.66: Full-screen V4 tectonic cutaway: "> 1 BILLION YEARS AGO" (349.0s), opposing crustal tension arrows (353.5s), rising molten magma fissure (358.5s), 8 stacked cooling volcanic flood basalt flows (362.0s - 372.0s), tilting & surface erosion (375.5s - 381.4s).
+  - 06:21.66 - 06:35.86: Match cut back to Isle Royale relief showing exposed edges of those tilted layers.
+
+SEQ 17 (06:35.86 - 07:17.86) | Lake Superior 1,332 ft Elevation Cutaway & The Last Puddle
+  - 06:35.86 - 06:42.58: Wide Lake Superior dropping 925 -> 1,220 ft.
+  - 06:42.58 - 06:58.84: Full-screen V4 elevation profile: "+600 FT" above sea level (404.5s), "1,332 FT" total depth (410.0s), "> 700 FT BELOW" Atlantic Ocean (415.0s).
+  - 06:58.84 - 07:17.86: Final puddle disappears at -1,332 FT (424.2s) with amber ring on deepest basin; wide empty five Great Lakes (433.54s).
+
+SEQ 18 (07:17.86 - 07:23.62) | Volume Comparison: Lake Superior vs Other Four Combined
+  - 07:17.86 - 07:23.62: Exact Part 1 V4 dark-studio translucent glass vessels: LAKE SUPERIOR (2,900 mi^3) vs OTHER FOUR COMBINED (2,539 mi^3 stacked: Michigan, Huron, Ontario, Erie) with "+361 mi^3" bracket.
+
+SEQ 19 (07:23.62 - 07:59.30) | Putting It All Back — Continuous Basin Refill
+  - 07:23.62 - 07:59.30: Reverse water simulation refilling Superior -> All five lakes -> Isle Royale ridges -> Mid-Lake Plateau -> Lake Huron ridge -> Western Lake Erie -> Chicago waterfront (city.npz + offshore intake crib, "CHICAGO" pin at 474.80s).
+
+SEQ 20 (07:59.30 - 08:56.82) | Ridge Avenue & Ancient Glacial Lake Chicago Finale
+  - 07:59.30 - 08:16.02: Inland glide north of Chicago into Evanston street grid; Ridge Avenue embankment traces in amber with "RIDGE AVENUE" pin at 487.85s.
+  - 08:16.02 - 08:35.98: Full-screen V4 Glacial Lake Chicago highstand cutaway: higher water, waves breaking against inland shore, golden sand & gravel beach ridge accumulating (509.50s), water retreating to leave ridge dry (512.80s - 515.80s).
+  - 08:35.98 - 08:56.82: Modern Evanston street grid with cruising car (516.2s - 523.0s) and glowing amber "ANCIENT SHORELINE · RIDGE AVENUE" outline tracing through the modern city grid.
