@@ -1,0 +1,105 @@
+name: ALLBLACK — Merge Recovery
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Original production workflow run ID
+        required: true
+        type: string
+      episode:
+        description: 'Episode folder ID (e.g. ep001)'
+        required: true
+        default: 'ep001'
+      part:
+        description: 'Part to render'
+        type: choice
+        options:
+          - part1
+          - part2
+          - part3
+        default: part1
+      version:
+        description: 'Installed episode version label (e.g. V2)'
+        required: true
+        default: 'V2'
+      quality:
+        description: 'Render quality (production = 1920x1080 30fps CRF 16, preview = 854x480 24fps)'
+        type: choice
+        options:
+          - production
+          - preview
+        default: production
+      include_audio:
+        description: 'Render continuous 48kHz soundscape WAV and mux 192kbps AAC (-c:v copy)'
+        type: boolean
+        default: true
+      segments:
+        description: 'Number of parallel segments per part'
+        type: choice
+        options: ['20', '16', '24', '8', '4', '2']
+        default: '20'
+      start_sec:
+        description: 'Optional start offset in seconds (0 = beginning)'
+        default: '0'
+      duration_sec:
+        description: 'Optional duration in seconds (0 = full part)'
+        default: '0'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  merge:
+    runs-on: ubuntu-24.04
+    steps:
+      - id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || exit 1
+          SHA=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .head_sha)
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.source.outputs.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: allblack_out/segments
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id }}
+          pattern: allblack-${{ inputs.episode }}-${{ inputs.part }}-${{ inputs.version }}-seg-*
+          merge-multiple: true
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg python3-numpy python3-scipy python3-opencv python3-pil
+      - run: |
+          AUDIO_ARG=""
+          if [ "${{ inputs.include_audio }}" = "true" ] && [ "${{ inputs.part }}" != "both" ] && [ "${{ inputs.part }}" != "all" ]; then
+            CUES="allblack/episodes/${{ inputs.episode }}/${{ inputs.part }}/sound_cues.json"
+            if [ -f "$CUES" ]; then
+              WAV="allblack_out/final/ALLBLACK_${{ inputs.episode }}_${{ inputs.part }}_${{ inputs.version }}_Soundscape.wav"
+              python3 allblack/tools/render_audio.py \
+                --episode "${{ inputs.episode }}" \
+                --part "${{ inputs.part }}" \
+                --version "${{ inputs.version }}" \
+                --out "$WAV"
+              AUDIO_ARG="--audio $WAV"
+            fi
+          fi
+          python3 allblack/tools/render.py \
+            --action merge \
+            --episode "${{ inputs.episode }}" \
+            --part "${{ inputs.part }}" \
+            --version "${{ inputs.version }}" \
+            --quality "${{ inputs.quality }}" \
+            --segments "${{ inputs.segments }}" \
+            --start-sec "${{ inputs.start_sec }}" \
+            --duration-sec "${{ inputs.duration_sec }}" \
+            $AUDIO_ARG
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ALLBLACK-${{ inputs.episode }}-${{ inputs.part }}-${{ inputs.version }}-${{ inputs.quality }}-FINAL
+          path: allblack_out/final/*
+          overwrite: true
+          if-no-files-found: error
