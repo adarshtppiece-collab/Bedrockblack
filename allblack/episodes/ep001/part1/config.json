@@ -1,0 +1,16 @@
+{
+  "episode": "ep001",
+  "part": "part1",
+  "version": "2.0.0",
+  "required_engine_version": "1.0.1",
+  "required_asset_version": "1.0.0",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "crf": 16,
+  "pix_fmt": "yuv420p",
+  "duration_sec": 269.66,
+  "total_frames": 8090,
+  "default_segments": 20,
+  "seed": 20050501
+}

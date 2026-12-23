@@ -1,0 +1,153 @@
+{
+  "asset_library_version": "1.1.0",
+  "studio": "ALLBLACK",
+  "unused_uploaded_assets_notes": [
+    "Enceladus_1_504.glb: Verified usable, reserved for future Saturn-moon episodes (not referenced in EP001 Part 1).",
+    "w041_snowy_rock_-_free_version.glb: Inspected; open-bottom ground scan shell caused hollow angles in 360-degree space tumbling, replaced by watertight subdivided asteroid-field silhouettes textured with Ice Glacier PBR.",
+    "ice-rock.zip, asteroid-pack-01.zip, asteroid-pack-02.zip: FBX-only archives (Pack 02 in ACEScg); documented and reserved for future expansion."
+  ],
+  "assets": [
+    {
+      "id": "saturn_albedo",
+      "path": "allblack/assets/planets/saturn_albedo.jpg",
+      "source_archive": "realistic-saturn-8k.zip :: textures/8k_saturn.jpg",
+      "size_bytes": 171662,
+      "sha256": "53538a22f8af450933c9d0e02ef134a6164c3beec8f6f18d7531b60c282746e8",
+      "creator": "Sketchfab (Realistic Saturn 8K)",
+      "source_url": "https://sketchfab.com",
+      "license": "CC-BY-4.0 / User-supplied archive",
+      "version": "1.0.0"
+    },
+    {
+      "id": "saturn_rings_radial",
+      "path": "allblack/assets/planets/saturn_rings_radial.png",
+      "source_archive": "realistic-saturn-8k.zip :: textures/saturns_rings.png + transmission",
+      "size_bytes": 3633,
+      "sha256": "8755eda8a3801e2242a3ddc6ce082cdcfc8f8bbf69d9898ec17f3ed1b44affa1",
+      "creator": "Sketchfab (Realistic Saturn 8K) + NASA Cassini radial profile",
+      "source_url": "https://sketchfab.com",
+      "license": "CC-BY-4.0 / Public Domain (NASA)",
+      "version": "1.0.0"
+    },
+    {
+      "id": "starmap_skybox",
+      "path": "allblack/assets/skyboxes/starmap_4k.jpg",
+      "source_archive": "starmap_2020_4k_print.jpg + deep-space-skybox.zip",
+      "size_bytes": 222946,
+      "sha256": "d8ccdc8d35720c81d1fee976b4b0dae090b8ea54b6f58a9e37a37bbbd07f43da",
+      "creator": "NASA/GSFC SVS Deep Star Maps 2020 + Jungle Jim (Deep Space Skybox)",
+      "source_url": "https://svs.gsfc.nasa.gov/4851",
+      "license": "Public Domain (NASA) + CC-BY-4.0",
+      "version": "1.0.0"
+    },
+    {
+      "id": "daphnis_pds",
+      "path": "allblack/assets/moons/daphnis.npz",
+      "source_archive": "saturn_satellite_shape_models_V1_0.zip :: data/daphnis_30k_plt.tab",
+      "size_bytes": 510581,
+      "sha256": "e0969cabe0744916e1b57c6156e92e8870811df2388bb50176380d0a2c4b68f9",
+      "creator": "NASA PDS Small Bodies Node / Cassini ISS Team (Thomas et al.)",
+      "source_url": "https://sbn.psi.edu/pds/",
+      "license": "Public Domain (NASA PDS)",
+      "version": "1.0.0"
+    },
+    {
+      "id": "cassini_spacecraft",
+      "path": "allblack/assets/spacecraft/cassini.npz",
+      "source_archive": "Cassini.glb",
+      "size_bytes": 441323,
+      "sha256": "5a8ae216d3877a8b0c42b2822a5ab87a40620bdca046080b2fc12fa8b0ba69a5",
+      "creator": "NASA 3D Resources / JPL-Caltech",
+      "source_url": "https://science.nasa.gov/3d-resources/",
+      "license": "Public Domain (NASA)",
+      "version": "1.0.0"
+    },
+    {
+      "id": "hero_ice_left",
+      "path": "allblack/assets/ice/hero_rock.npz",
+      "source_archive": "asteroid_field_100_x_low-poly.glb (subdivided watertight rock #0)",
+      "size_bytes": 43990,
+      "sha256": "e33b1c9f2b8e53d1573e01939bb9299ae25736d32b29ebfac0eaba9eeac593b5",
+      "creator": "Sereib (Sketchfab) + procedural glacial crag subdivision",
+      "source_url": "https://sketchfab.com/3d-models/asteroid-field-100-x-low-poly-24572b5eec404dd7888a76098054cd7a",
+      "license": "CC-BY-4.0",
+      "version": "1.0.0"
+    },
+    {
+      "id": "hero_ice_right",
+      "path": "allblack/assets/ice/hero_rock_right.npz",
+      "source_archive": "asteroid_field_100_x_low-poly.glb (subdivided watertight rock #3)",
+      "size_bytes": 43928,
+      "sha256": "5d3e0cee3d4a887beae5dc91aac3b3a282a912709051c9f668a4f98c0e9ab02f",
+      "creator": "Sereib (Sketchfab) + procedural glacial crag subdivision",
+      "source_url": "https://sketchfab.com/3d-models/asteroid-field-100-x-low-poly-24572b5eec404dd7888a76098054cd7a",
+      "license": "CC-BY-4.0",
+      "version": "1.0.0"
+    },
+    {
+      "id": "hero_ice_fridge",
+      "path": "allblack/assets/ice/hero_rock_fridge.npz",
+      "source_archive": "asteroid_field_100_x_low-poly.glb (subdivided watertight rock #7)",
+      "size_bytes": 43913,
+      "sha256": "b9bcb0d03939856c64b75f18f07819b91b271ef57a6d46a0cbba5af198945c3c",
+      "creator": "Sereib (Sketchfab) + procedural glacial crag subdivision",
+      "source_url": "https://sketchfab.com/3d-models/asteroid-field-100-x-low-poly-24572b5eec404dd7888a76098054cd7a",
+      "license": "CC-BY-4.0",
+      "version": "1.0.0"
+    },
+    {
+      "id": "ring_rock_archetypes",
+      "path": "allblack/assets/ice/ring_rocks.npz",
+      "source_archive": "asteroid_field_100_x_low-poly.glb (12 discrete silhouettes)",
+      "size_bytes": 87649,
+      "sha256": "527973399513c1a326bfe82e800f52752c4c53e8e4a08fddefc0b249773b8e5d",
+      "creator": "Sereib (Sketchfab)",
+      "source_url": "https://sketchfab.com/3d-models/asteroid-field-100-x-low-poly-24572b5eec404dd7888a76098054cd7a",
+      "license": "CC-BY-4.0",
+      "version": "1.0.0"
+    },
+    {
+      "id": "ice_glacier_albedo",
+      "path": "allblack/assets/ice/ice_albedo.jpg",
+      "source_archive": "ice-glacier (1).zip :: textures/txr_Ice_BaseColor.png (seamless crop)",
+      "size_bytes": 97931,
+      "sha256": "b5fc338b63848916054347abc1f52b8251fc393c86afcc170d19364816fb763e",
+      "creator": "Ice Glacier PBR Pack (User-supplied)",
+      "source_url": "https://sketchfab.com",
+      "license": "CC-BY-4.0",
+      "version": "1.0.0"
+    },
+    {
+      "id": "bim_house_ref",
+      "path": "allblack/assets/reference/bim_house.npz",
+      "source_archive": "bim_house.glb (cropped 3-story house core, normalized to 30 ft)",
+      "size_bytes": 355703,
+      "sha256": "b0c77e73f7bef22038386dfced02e2a2a20992364ac08f8f6c518e3a344b3b8f",
+      "creator": "everydaytinkerer (Sketchfab)",
+      "source_url": "https://sketchfab.com/3d-models/bim-house-2be386d6f7cb4af6b2b30abb075bb685",
+      "license": "CC-BY-4.0",
+      "version": "1.0.0"
+    },
+    {
+      "id": "mercury_albedo",
+      "path": "allblack/assets/planets/mercury_albedo.jpg",
+      "bytes": 176637,
+      "sha256": "457fbb6c27cfaf83802f2bfc5a631bcca60c9822f8ea6c8388309b3f6020b432",
+      "license": "Solar System Scope / Wikimedia Commons (CC-BY-4.0)"
+    },
+    {
+      "id": "mimas_albedo",
+      "path": "allblack/assets/moons/mimas_albedo.jpg",
+      "bytes": 650722,
+      "sha256": "ad1a2aab2ebc724a3b04b2a34cdf721d56e378355775f23f0045e9ce83217152",
+      "license": "NASA/JPL-Caltech/SSI Cassini ISS PIA17214 (Public Domain)"
+    },
+    {
+      "id": "sphere_uv",
+      "path": "allblack/assets/planets/sphere_uv.npz",
+      "bytes": 58381,
+      "sha256": "c8253a76fc8f6724625225a66d9ba4c7f415bc97c88b03b7198fa126a5227fc4",
+      "license": "Procedural UV Sphere (ALLBLACK Studio)"
+    }
+  ]
+}

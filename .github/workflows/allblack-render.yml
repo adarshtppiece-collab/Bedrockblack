@@ -1,0 +1,154 @@
+name: ALLBLACK — Production Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Episode folder ID (e.g. ep001)'
+        required: true
+        default: 'ep001'
+      part:
+        description: 'Part to render'
+        type: choice
+        options:
+          - part1
+          - part2
+          - part3
+          - both
+          - all
+        default: part3
+      version:
+        description: 'Installed episode version label (e.g. V2)'
+        required: true
+        default: 'V1'
+      quality:
+        description: 'Render quality (production = 1920x1080 30fps CRF 16, preview = 854x480 24fps)'
+        type: choice
+        options:
+          - production
+          - preview
+        default: production
+      include_audio:
+        description: 'Render continuous 48kHz soundscape WAV and mux 192kbps AAC (-c:v copy)'
+        type: boolean
+        default: true
+      segments:
+        description: 'Number of parallel segments per part'
+        type: choice
+        options: ['20', '16', '24', '8', '4', '2']
+        default: '20'
+      max_parallel:
+        description: 'Maximum concurrent GitHub Actions jobs'
+        type: choice
+        options: ['12', '16', '8', '4', '2', '1']
+        default: '12'
+      start_sec:
+        description: 'Optional start offset in seconds (0 = beginning)'
+        default: '0'
+      duration_sec:
+        description: 'Optional duration in seconds (0 = full part)'
+        default: '0'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    outputs:
+      sha: ${{ steps.pin.outputs.sha }}
+      matrix_json: ${{ steps.plan.outputs.matrix_json }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pin
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - run: sudo apt-get update -qq && sudo apt-get install -y python3-numpy
+      - id: plan
+        run: |
+          python3 allblack/tools/validate.py "${{ inputs.episode }}" "${{ inputs.part }}"
+          python3 - << 'PY'
+          import json, os
+          part = "${{ inputs.part }}"
+          segs = int("${{ inputs.segments }}")
+          parts = ["part1", "part2", "part3"] if part == "all" else (["part1", "part2"] if part == "both" else [part])
+          jobs = [{"part": p, "job": i} for p in parts for i in range(segs)]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matrix_json=" + json.dumps(jobs) + "\n")
+          PY
+
+  render:
+    needs: validate
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.max_parallel) }}
+      matrix:
+        include: ${{ fromJSON(needs.validate.outputs.matrix_json) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.validate.outputs.sha }}
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg g++ python3-numpy python3-opencv python3-pil
+      - run: |
+          bash allblack/engine/build.sh
+          python3 allblack/tools/render.py \
+            --action render \
+            --episode "${{ inputs.episode }}" \
+            --part "${{ matrix.part }}" \
+            --version "${{ inputs.version }}" \
+            --quality "${{ inputs.quality }}" \
+            --segments "${{ inputs.segments }}" \
+            --job "${{ matrix.job }}" \
+            --start-sec "${{ inputs.start_sec }}" \
+            --duration-sec "${{ inputs.duration_sec }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: allblack-${{ inputs.episode }}-${{ matrix.part }}-${{ inputs.version }}-seg-${{ matrix.job }}
+          path: allblack_out/segments/*.mp4
+          overwrite: true
+          retention-days: 5
+          if-no-files-found: error
+
+  merge:
+    needs: [validate, render]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.validate.outputs.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: allblack_out/segments
+          pattern: allblack-${{ inputs.episode }}-*-${{ inputs.version }}-seg-*
+          merge-multiple: true
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg python3-numpy python3-scipy
+      - run: |
+          AUDIO_ARG=""
+          if [ "${{ inputs.include_audio }}" = "true" ] && [ "${{ inputs.part }}" != "both" ] && [ "${{ inputs.part }}" != "all" ]; then
+            CUES="allblack/episodes/${{ inputs.episode }}/${{ inputs.part }}/sound_cues.json"
+            if [ -f "$CUES" ]; then
+              WAV="allblack_out/final/ALLBLACK_${{ inputs.episode }}_${{ inputs.part }}_${{ inputs.version }}_Soundscape.wav"
+              python3 allblack/tools/render_audio.py \
+                --episode "${{ inputs.episode }}" \
+                --part "${{ inputs.part }}" \
+                --version "${{ inputs.version }}" \
+                --out "$WAV"
+              AUDIO_ARG="--audio $WAV"
+            fi
+          fi
+          python3 allblack/tools/render.py \
+            --action merge \
+            --episode "${{ inputs.episode }}" \
+            --part "${{ inputs.part }}" \
+            --version "${{ inputs.version }}" \
+            --quality "${{ inputs.quality }}" \
+            --segments "${{ inputs.segments }}" \
+            --start-sec "${{ inputs.start_sec }}" \
+            --duration-sec "${{ inputs.duration_sec }}" \
+            $AUDIO_ARG
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ALLBLACK-${{ inputs.episode }}-${{ inputs.part }}-${{ inputs.version }}-${{ inputs.quality }}-FINAL
+          path: allblack_out/final/*
+          overwrite: true
+          if-no-files-found: error

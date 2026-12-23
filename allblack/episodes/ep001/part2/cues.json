@@ -1,0 +1,68 @@
+{
+  "episode": "ep001",
+  "part": "part2",
+  "version": "1.0.0",
+  "duration_sec": 387.76,
+  "sequences": [
+    {
+      "id": "SEQ01",
+      "start": 0.0,
+      "end": 28.16,
+      "title": "Rewinding the First Crest & Inside Lane"
+    },
+    {
+      "id": "SEQ02",
+      "start": 28.16,
+      "end": 60.72,
+      "title": "Inside-Lane Pass & Over-the-Shoulder Lookback"
+    },
+    {
+      "id": "SEQ03",
+      "start": 60.72,
+      "end": 92.24,
+      "title": "Solving Both Edges & Single-Photo Proof"
+    },
+    {
+      "id": "SEQ04",
+      "start": 92.24,
+      "end": 135.42,
+      "title": "January 2017 \u2014 Trailing Thread & Equatorial Ridge"
+    },
+    {
+      "id": "SEQ05",
+      "start": 135.42,
+      "end": 186.8,
+      "title": "Bl\u00e9riot \u2014 Giant Propeller"
+    },
+    {
+      "id": "SEQ06",
+      "start": 186.8,
+      "end": 221.07,
+      "title": "Why Propellers Heal"
+    },
+    {
+      "id": "SEQ07",
+      "start": 221.07,
+      "end": 254.48,
+      "title": "Cassini Division & Mercury Scale"
+    },
+    {
+      "id": "SEQ08",
+      "start": 254.48,
+      "end": 298.88,
+      "title": "Sharp B-Ring Edge & Mimas 2:1 Resonance"
+    },
+    {
+      "id": "SEQ09",
+      "start": 298.88,
+      "end": 352.64,
+      "title": "July 2009 Equinox \u2014 1.5-Mile Peaks"
+    },
+    {
+      "id": "SEQ10",
+      "start": 352.64,
+      "end": 387.76,
+      "title": "25-Mile Shadow, 660-ft Moonlet & Backlit Streak Hook"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "episode": "ep001",
+  "part": "part3",
+  "version": "1.0.0",
+  "duration_sec": 416.92,
+  "sequences": [
+    {
+      "id": "SEQ01",
+      "start": 0.0,
+      "end": 35.68,
+      "title": "Backlit Streak Flythrough & Orbital Rewind"
+    },
+    {
+      "id": "SEQ02",
+      "start": 35.68,
+      "end": 76.72,
+      "title": "Meteoroid Impact Reconstruction (2009-2012)"
+    },
+    {
+      "id": "SEQ03",
+      "start": 76.72,
+      "end": 99.36,
+      "title": "Inside a Ring Chunk (0.1%-2% Non-Ice)"
+    },
+    {
+      "id": "SEQ04",
+      "start": 99.36,
+      "end": 143.04,
+      "title": "Cassini Dust Analyzer & 100-400M Year Estimate"
+    },
+    {
+      "id": "SEQ05",
+      "start": 143.04,
+      "end": 176.04,
+      "title": "Impact Vaporization & Magnetic Dust Ejection"
+    },
+    {
+      "id": "SEQ06",
+      "start": 176.04,
+      "end": 247.88,
+      "title": "Colliding Icy Moons & Roche Tidal Disruption"
+    },
+    {
+      "id": "SEQ07",
+      "start": 247.88,
+      "end": 287.52,
+      "title": "Translucent C Ring & Ring Seismology"
+    },
+    {
+      "id": "SEQ08",
+      "start": 287.52,
+      "end": 320.44,
+      "title": "Saturn's 10h 33m Day & Diffuse 60% Core"
+    },
+    {
+      "id": "SEQ09",
+      "start": 320.51,
+      "end": 363.84,
+      "title": "April 2017 Cassini Grand Finale & Ring Rain"
+    },
+    {
+      "id": "SEQ10",
+      "start": 363.84,
+      "end": 416.92,
+      "title": "Full-Circle Finale: Two Chunks & The A-Ring Spiral"
+    }
+  ]
+}

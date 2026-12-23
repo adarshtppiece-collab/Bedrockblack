@@ -1,0 +1,10 @@
+{
+  "episode": "ep001",
+  "part": "part3",
+  "version": "1.0.0",
+  "duration_sec": 416.92,
+  "fps": 30,
+  "total_frames": 12508,
+  "required_engine_version": "1.0.4",
+  "required_asset_version": "1.1.0"
+}

@@ -1,0 +1,66 @@
+{
+  "episode_id": "ep001",
+  "title": "What Would You See Inside Saturn's Rings?",
+  "version": "3.0.0",
+  "required_engine_version": "1.0.4",
+  "required_asset_version": "1.1.0",
+  "parts": {
+    "part1": {
+      "status": "ready",
+      "version": "2.0.0",
+      "duration_sec": 269.66,
+      "total_frames": 8090,
+      "director": "allblack/episodes/ep001/part1/director.py",
+      "timestamps": "allblack/episodes/ep001/part1/timestamps.txt",
+      "cues": "allblack/episodes/ep001/part1/cues.json",
+      "config": "allblack/episodes/ep001/part1/config.json",
+      "sound_cues": "allblack/episodes/ep001/part1/sound_cues.json"
+    },
+    "part2": {
+      "status": "ready",
+      "version": "2.0.0",
+      "duration_sec": 387.76,
+      "fps": 30,
+      "total_frames": 11633,
+      "director": "allblack/episodes/ep001/part2/director.py",
+      "sound_cues": "allblack/episodes/ep001/part2/sound_cues.json",
+      "handoff_out": {
+        "scene": "backlit_equinox_streak_finale",
+        "cam_pos": [
+          0.0,
+          2.2,
+          0.0
+        ],
+        "look": [
+          0.0,
+          4.2,
+          120.0
+        ],
+        "fov_deg": 46.0,
+        "eq_sun": [
+          0.0,
+          0.045,
+          0.999
+        ],
+        "streak_y": 6.8,
+        "streak_z": 115.0,
+        "note": "Sun occluded behind foreground ice ridge, dark B-ring plane below, luminous forward-scattered bright streak suspended above."
+      },
+      "config": "allblack/episodes/ep001/part2/config.json",
+      "cues": "allblack/episodes/ep001/part2/cues.json",
+      "timestamps": "allblack/episodes/ep001/part2/timestamps.txt"
+    },
+    "part3": {
+      "status": "ready",
+      "version": "1.0.0",
+      "duration_sec": 416.92,
+      "fps": 30,
+      "total_frames": 12508,
+      "config": "allblack/episodes/ep001/part3/config.json",
+      "cues": "allblack/episodes/ep001/part3/cues.json",
+      "timestamps": "allblack/episodes/ep001/part3/timestamps.txt",
+      "director": "allblack/episodes/ep001/part3/director.py",
+      "sound_cues": "allblack/episodes/ep001/part3/sound_cues.json"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "audio_library_version": "1.0.0",
+  "mode": "option_b_physical_synthesis_with_foley_dropin",
+  "note": "Drop recorded CC0/Public-Domain 48kHz WAV files into the listed paths to automatically override synthesis without modifying code.",
+  "assets": [
+    {
+      "id": "drone_deep_space",
+      "file": "allblack/assets/audio/drones/drone_deep_space.wav",
+      "status": "synth_fallback",
+      "license": "Procedural (ALLBLACK Studio)"
+    },
+    {
+      "id": "room_tone_void",
+      "file": "allblack/assets/audio/ambience/room_tone_void.wav",
+      "status": "synth_fallback",
+      "license": "Procedural (ALLBLACK Studio)"
+    },
+    {
+      "id": "ice_granular_shimmer",
+      "file": "allblack/assets/audio/ice/ice_granular_shimmer.wav",
+      "status": "synth_fallback",
+      "license": "Procedural (ALLBLACK Studio)"
+    },
+    {
+      "id": "ice_crack_subtle",
+      "file": "allblack/assets/audio/impacts/ice_crack_subtle.wav",
+      "status": "synth_fallback",
+      "license": "Procedural (ALLBLACK Studio)"
+    },
+    {
+      "id": "cassini_plasma",
+      "file": "allblack/assets/audio/spacecraft/cassini_plasma.wav",
+      "status": "synth_fallback",
+      "license": "Procedural (ALLBLACK Studio)"
+    },
+    {
+      "id": "sub_swell_scale",
+      "file": "allblack/assets/audio/transitions/sub_swell_scale.wav",
+      "status": "synth_fallback",
+      "license": "Procedural (ALLBLACK Studio)"
+    },
+    {
+      "id": "daphnis_accent",
+      "file": "allblack/assets/audio/transitions/daphnis_accent.wav",
+      "status": "synth_fallback",
+      "license": "Procedural (ALLBLACK Studio)"
+    }
+  ]
+}

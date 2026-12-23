@@ -1,0 +1,163 @@
+{
+  "episode": "ep001",
+  "part": "part1",
+  "version": "1.0.0",
+  "duration_sec": 269.66,
+  "fps": 30,
+  "total_frames": 8090,
+  "sequences": [
+    {
+      "id": "SEQ01",
+      "name": "Inside the Rings",
+      "start": 0.0,
+      "end": 13.92,
+      "beats": {
+        "left_chunk_pass": 1.33,
+        "right_chunk_lag": 4.33,
+        "span_100ft": 6.95,
+        "three_hours": 9.02,
+        "double_dist": 13.29
+      }
+    },
+    {
+      "id": "SEQ02",
+      "name": "The Saturn Reveal",
+      "start": 13.92,
+      "end": 39.52,
+      "beats": {
+        "saturn_top_peek": 21.63,
+        "fridge_chunk": 26.26,
+        "rise_above": 27.86,
+        "saturn_reveal": 28.68,
+        "pick_out_two": 31.72,
+        "closer_to_planet": 35.56
+      }
+    },
+    {
+      "id": "SEQ03",
+      "name": "What Cassini Could Actually See",
+      "start": 39.52,
+      "end": 55.52,
+      "beats": {
+        "reconstruction": 40.9,
+        "cassini_13yrs": 43.2,
+        "single_pixel": 51.78
+      }
+    },
+    {
+      "id": "SEQ04",
+      "name": "The Disappearing Star",
+      "start": 55.52,
+      "end": 74.08,
+      "beats": {
+        "star_behind_rings": 59.5,
+        "come_back_down": 67.5,
+        "star_disappears": 68.96,
+        "sideways_reappear": 72.05
+      }
+    },
+    {
+      "id": "SEQ05",
+      "name": "Measuring Invisible Structures",
+      "start": 74.08,
+      "end": 105.0,
+      "beats": {
+        "measure_starlight": 75.5,
+        "fade_a_little": 80.5,
+        "lose_star": 83.2,
+        "window_blinds": 88.8,
+        "different_angle": 91.76
+      }
+    },
+    {
+      "id": "SEQ06",
+      "name": "Revealing Self-Gravity Wakes",
+      "start": 105.0,
+      "end": 122.5,
+      "beats": {
+        "ascend_reveal": 105.0,
+        "slanted_patches": 108.5,
+        "look_along": 112.0,
+        "turn_across": 115.5,
+        "term_reveal": 119.8
+      }
+    },
+    {
+      "id": "SEQ07",
+      "name": "Gravity, Clustering and Orbital Shear",
+      "start": 122.5,
+      "end": 165.28,
+      "beats": {
+        "speed_up": 123.5,
+        "center_group": 126.8,
+        "getting_denser": 136.0,
+        "inner_end_focus": 138.48,
+        "pulling_ahead": 141.88,
+        "callback_two": 144.0,
+        "stretches_breaks": 155.5,
+        "fresh_groups": 161.5
+      }
+    },
+    {
+      "id": "SEQ08",
+      "name": "Traveling at Ten Miles Per Second",
+      "start": 165.28,
+      "end": 189.48,
+      "beats": {
+        "normal_speed": 165.5,
+        "ten_miles_sec": 174.71,
+        "gentle_tap": 187.76
+      }
+    },
+    {
+      "id": "SEQ09",
+      "name": "The Astonishing Thinness of Saturn's Rings",
+      "start": 189.48,
+      "end": 209.44,
+      "beats": {
+        "look_up": 193.0,
+        "side_view": 195.8,
+        "thirty_feet": 199.49,
+        "three_story_house": 202.01
+      }
+    },
+    {
+      "id": "SEQ10",
+      "name": "The Disappearing Rings (Signature Shot)",
+      "start": 209.44,
+      "end": 226.2,
+      "beats": {
+        "pullback_start": 209.44,
+        "lost_the_rings": 214.94,
+        "tilt_reveal_start": 216.6,
+        "tilt_reveal_peak": 218.25,
+        "narrow_black_line": 221.0
+      }
+    },
+    {
+      "id": "SEQ11",
+      "name": "Entering the Keeler Gap",
+      "start": 226.2,
+      "end": 246.16,
+      "beats": {
+        "keeler_gap_name": 226.6,
+        "near_side_waves": 233.5,
+        "across_26_miles": 238.32
+      }
+    },
+    {
+      "id": "SEQ12",
+      "name": "The Discovery of Daphnis",
+      "start": 246.16,
+      "end": 269.66,
+      "beats": {
+        "may_2005": 246.73,
+        "reveal_daphnis": 250.44,
+        "name_daphnis": 254.2,
+        "five_miles": 256.39,
+        "far_side_trailing": 261.5,
+        "near_side_leading": 267.3
+      }
+    }
+  ]
+}
