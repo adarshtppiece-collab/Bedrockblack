@@ -1,10 +1,30 @@
 {
   "episode": "ep001",
   "part": "part2",
-  "version": "2.0.0",
-  "duration_sec": 387.76,
+  "version": "3.0.0",
+  "audio_duration_sec": 387.76,
+  "hold_sec": 2.5,
+  "duration_sec": 390.26,
   "fps": 30,
-  "total_frames": 11633,
-  "required_engine_version": "1.0.3",
-  "required_asset_version": "1.1.0"
+  "total_frames": 11708,
+  "crf": 16,
+  "required_engine_version": "2.0.0",
+  "required_asset_version": "1.1.0",
+  "complexity_windows": [
+    [
+      0,
+      135.42,
+      1.15
+    ],
+    [
+      135.42,
+      221.07,
+      1.55
+    ],
+    [
+      221.07,
+      390.26,
+      1.0
+    ]
+  ]
 }

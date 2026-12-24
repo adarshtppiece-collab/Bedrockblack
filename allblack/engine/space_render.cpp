@@ -297,7 +297,10 @@ extern "C" void render_sky_and_saturn(
 
                                 float wisp_noise = vnoise2(dphi * 3600.0f, (rr - keeler_r) * 14000.0f);
                                 float wisp_mod = (wall_mask < 0.85f) ? clampf(wisp_noise * 1.35f - 0.22f, 0.0f, 1.0f) : 1.0f;
-                                rg_a *= wall_mask * wisp_mod;
+                                // Engine v2.0.0 Multiscale Ring LOD: dissolve flat Keeler ring sheet near camera!
+                                float dist_world = tp * sat_radius;
+                                float lod_near = smoothstepf(68.0f, 270.0f, dist_world);
+                                rg_a *= wall_mask * wisp_mod * lod_near;
 
                                 float d_in = inner_edge - rr;
                                 float d_out = rr - outer_edge;
@@ -907,8 +910,10 @@ extern "C" void render_propeller_sheet(
                 prop_b += (0.58f * ridge * wisp - 0.16f * trough) * env_z;
             }
 
-            float dist_fade = 1.0f - smoothstepf(380.0f, 1450.0f, tp);
-            float a = clampf((dens + prop_d) * alpha_scale * dist_fade, 0.08f, 0.92f);
+            // Engine v2.0.0 Multiscale Ring LOD: dissolve flat propeller plane near camera into 3D particle sea!
+            float near_dissolve = smoothstepf(14.0f, 58.0f, tp);
+            float dist_fade = (1.0f - smoothstepf(380.0f, 1450.0f, tp)) * near_dissolve;
+            float a = clampf((dens + prop_d) * alpha_scale * dist_fade, 0.0f, 0.88f);
             float col_v = clampf((bright + prop_b) * sun_lit, 0.06f, 1.18f);
             float rr = col_v * 0.88f;
             float gg = col_v * 0.86f;
@@ -1009,8 +1014,10 @@ extern "C" void render_equinox_ring(
                 base_v *= dark_factor;
             }
 
-            float dist_fade = 1.0f - smoothstepf(420.0f, 1650.0f, tp);
-            float a = clampf(0.92f * dist_fade, 0.0f, 0.96f);
+            // Engine v2.0.0 Multiscale Ring LOD: dissolve flat equinox floor near camera into 3D particle sea!
+            float near_dissolve = smoothstepf(16.0f, 145.0f, tp);
+            float dist_fade = (1.0f - smoothstepf(420.0f, 1650.0f, tp)) * near_dissolve;
+            float a = clampf(0.90f * dist_fade, 0.0f, 0.92f);
             float v = clampf(base_v * sh, 0.008f, 1.15f);
             float rr = v * 1.04f;
             float gg = v * 0.95f;

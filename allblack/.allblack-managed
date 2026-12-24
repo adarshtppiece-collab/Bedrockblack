@@ -49,6 +49,11 @@ allblack/episodes/ep001/part3/sound_cues.json
 allblack/episodes/ep001/part3/timestamps.txt
 allblack/episodes/ep001/script.txt
 allblack/episodes/ep001/sources.md
+allblack/episodes/ep001/world_state.py
+allblack/requirements-merge.txt
+allblack/requirements-render.txt
+allblack/tools/check_segments.py
+allblack/tools/recover_local.sh
 allblack/tools/render.py
 allblack/tools/render_audio.py
 allblack/tools/validate.py

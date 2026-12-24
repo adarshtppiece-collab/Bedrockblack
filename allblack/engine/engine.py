@@ -6,7 +6,7 @@ import numpy as np
 import cv2
 from PIL import Image
 
-ENGINE_VERSION = "1.0.4"
+ENGINE_VERSION = "2.0.0"
 ASSET_LIB_VERSION = "1.1.0"
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
@@ -243,13 +243,27 @@ class AssetLibrary:
         return {k: np.ascontiguousarray(d[k]) for k in d.files}
 
 
+# Engine v2.0.0 Unified Water-Ice PBR constants (eliminates smooth plastic-white blowout)
+ICE_TINT_HERO = (0.91, 0.94, 0.98)
+ICE_TINT_SUB = (0.86, 0.90, 0.96)
+ICE_ROUGH_HERO = 0.50
+
+_FB_POOL = {}
+
 class FrameBuffer:
     def __init__(self, w, h):
         self.w = int(w)
         self.h = int(h)
-        self.hdr = np.zeros((self.h, self.w, 3), dtype=np.float32)
-        self.zbuf = np.full((self.h, self.w), 1e20, dtype=np.float32)
-        self.rgb = np.zeros((self.h, self.w, 3), dtype=np.uint8)
+        key = (self.w, self.h)
+        if key not in _FB_POOL:
+            _FB_POOL[key] = (
+                np.zeros((self.h, self.w, 3), dtype=np.float32),
+                np.full((self.h, self.w), 1e20, dtype=np.float32),
+                np.zeros((self.h, self.w, 3), dtype=np.uint8),
+            )
+        self.hdr, self.zbuf, self.rgb = _FB_POOL[key]
+        self.hdr.fill(0.0)
+        self.zbuf.fill(1e20)
         self.assets = AssetLibrary.get()
 
     def render_sky_and_saturn(

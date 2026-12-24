@@ -21,7 +21,12 @@ from engine.engine import (
 )
 from engine.typography import Overlay, fade_env, COL_WHITE, COL_AMBER, COL_MUTED
 
-DURATION_SEC = 416.920
+from episodes.ep001.world_state import (
+    P3_AUDIO_SEC, P3_DURATION_SEC, get_backlit_finale_field,
+    get_split_chunk_specks, get_cda_dust_field, get_vapor_field, clear_sphere_corridor
+)
+AUDIO_DURATION_SEC = P3_AUDIO_SEC
+DURATION_SEC = P3_DURATION_SEC
 FPS = 30
 SUN_DIR = norm(v3(0.76, 0.24, 0.60))
 SKY_DARK = 0.30
@@ -152,28 +157,33 @@ def _render_p3_seq01(fb, ov, t, w, h):
     Reverse time (00:22.36-00:33.60) collapsing scattered debris back into ONE small impact patch!
     """
     a = fb.assets
-    sg = _get_streak_grains()
+    sg = get_backlit_finale_field()
     eq_sun = norm(v3(0.0, 0.045, 0.999))
 
     if t < 11.56:
         # Seamless handoff from Part 2 V2 end state (6.2, 2.55, 5.5) -> fly STRAIGHT THROUGH the bright streak!
         u = smootherstep(t, 0.0, 11.56)
         cam_pos = v3(lerp(6.2, 0.0, smoothstep(u, 0.0, 0.35)), lerp(2.55, 7.1, u), lerp(5.5, 138.0, u))
-        look = v3(lerp(2.0, 0.0, u), lerp(4.4, 7.0, u), cam_pos[2] + 45.0)
+        look = v3(lerp(2.0, 0.0, u), lerp(4.4, 7.0, u), lerp(120.0, cam_pos[2] + 45.0, smoothstep(u, 0.0, 0.25)))
         cam = Camera(cam_pos, look, fov_deg=lerp(46.0, 54.0, u))
-        fb.render_sky_and_saturn(cam, eq_sun, draw_saturn=False, draw_rings=False, sky_gain=SKY_DARK * 0.72)
+        fb.render_sky_and_saturn(cam, eq_sun, draw_saturn=False, draw_rings=False, sky_gain=SKY_DARK * 0.65)
         fb.render_equinox_ring(cam, plane_y=0.0, mode=2, sun_angle_scale=1.0, shadow_len=120.0, dark_factor=0.11)
         # Foreground ridge from Part 2 recedes smoothly behind us as we climb into the sunlit streak
         if t < 4.5:
             fb.render_mesh(cam, eq_sun, v3(0, 1, 0), a.hero_rock_fridge,
                            mat4_trs(v3(0.0, 0.4, 24.0), (0.1, 0.6, 0.0), (5.8, 3.1, 2.8)),
                            tex=a.ice_tex, tint=(0.35, 0.38, 0.42), rough=0.55, sat_bounce=0.10, ambient=0.02)
-        fb.render_occulted_star(cam, eq_sun, color=(1.0, 0.92, 0.78), intensity=4.5, radius_px=9.0)
-        fb.render_backlit_streak(cam, streak_y=6.8, streak_z=115.0, streak_len=46.0, intensity=1.25 * (1.0 - 0.55 * smoothstep(t, 6.0, 11.56)))
-
+            fb.render_mesh(cam, eq_sun, v3(0, 1, 0), a.hero_rock,
+                           mat4_trs(v3(-8.5, 0.3, 28.0), (0.3, 1.2, 0.1), (4.2, 2.2, 2.4)),
+                           tex=a.ice_tex, tint=(0.32, 0.35, 0.39), rough=0.55, sat_bounce=0.10, ambient=0.02)
+            fb.render_mesh(cam, eq_sun, v3(0, 1, 0), a.hero_rock_right,
+                           mat4_trs(v3(9.2, 0.2, 27.0), (0.4, 0.3, 0.2), (4.5, 2.3, 2.5)),
+                           tex=a.ice_tex, tint=(0.32, 0.35, 0.39), rough=0.55, sat_bounce=0.10, ambient=0.02)
         pos = np.stack([sg["x"], sg["y"], sg["z"]], axis=1).astype(np.float32)
         rot = (sg["rot0"] + sg["omega"] * t).astype(np.float32)
         fb.render_rock_instances(cam, eq_sun, v3(0, 1, 0), pos, rot, sg["scales"], sg["cols"], sg["arch"], sat_bounce=0.35)
+        fb.render_occulted_star(cam, eq_sun, color=(1.0, 0.92, 0.78), intensity=4.5, radius_px=9.0)
+        fb.render_backlit_streak(cam, streak_y=6.8, streak_z=115.0, streak_len=46.0, intensity=1.25 * (1.0 - 0.55 * smoothstep(t, 6.0, 11.56)))
     else:
         # 00:11.56-00:35.68: Pull high above the ring to see the oblique streak shear longer, then REWIND back into 1 tight impact patch!
         u_up = smootherstep(t, 11.56, 22.36)
@@ -209,13 +219,13 @@ def _render_p3_seq01(fb, ov, t, w, h):
 
         a_rw = fade_env(t, 22.50, 32.80, fi=0.35, fo=0.45)
         if a_rw > 0.01:
-            ov.label("Reversing orbital shear", w * 0.5, h * 0.14, size_1080=52, weight="medium", color=COL_MUTED, alpha=a_rw)
+            pass  # V3: removed redundant label
         a_imp = fade_env(t, 33.40, 35.60, fi=0.25, fo=0.30)
         if a_imp > 0.01:
             pi = cam.project(v3(0.0, 2.0, 115.0), w, h)
             if pi:
                 ov.dot((pi[0], pi[1]), r_1080=8.0, color=COL_AMBER, alpha=a_imp)
-                ov.label("Impact site", pi[0], pi[1] - 54 * ov.s, size_1080=56, weight="medium", color=COL_WHITE, alpha=a_imp)
+                pass  # V3: removed redundant label
 
 
 def _render_p3_seq02_seq03(fb, ov, t, w, h):
@@ -291,10 +301,10 @@ def _render_p3_seq02_seq03(fb, ov, t, w, h):
             ov.label("2009–2012", w * 0.5, h * 0.14, size_1080=62, weight="medium", color=COL_WHITE, alpha=a_yr)
         a_fwd = fade_env(t, 61.5, 67.4, fi=0.35, fo=0.40)
         if a_fwd > 0.01:
-            ov.label("Knocked forward: wider, slower orbit", w * 0.5, h * 0.86, size_1080=52, weight="medium", color=COL_WHITE, alpha=a_fwd)
+            pass  # V3: removed redundant label
         a_bwd = fade_env(t, 67.6, 72.2, fi=0.35, fo=0.40)
         if a_bwd > 0.01:
-            ov.label("Knocked backward: tighter, faster orbit", w * 0.5, h * 0.86, size_1080=52, weight="medium", color=COL_WHITE, alpha=a_bwd)
+            pass  # V3: removed redundant label
     else:
         # SEQ03 (01:16.72-01:39.36): Split open a hero water-ice boulder revealing pure frozen water + 0.1%-2% dust!
         u = (t - 76.72) / (99.36 - 76.72)
@@ -316,19 +326,10 @@ def _render_p3_seq02_seq03(fb, ov, t, w, h):
                        tex=a.ice_tex, tint=(0.94, 0.99, 1.05), rough=0.38, sat_bounce=0.65)
         # Tiny dark non-ice dust specks floating cleanly inside the split gap (representing 0.1%-2% volume!)
         if u_split > 0.05:
-            rng_sp = np.random.default_rng(102)
-            ns = 85
-            sp_pos = np.stack([
-                rng_sp.normal(0.0, 0.75 * u_split, ns),
-                rng_sp.normal(0.0, 1.15, ns),
-                rng_sp.normal(0.0, 0.95, ns),
-            ], axis=1).astype(np.float32)
-            sp_r = rng_sp.uniform(0.03, 0.09, (ns, 3)).astype(np.float32)
-            # Only ~6% are dark rocky specks, 94% are bright pure ice grains!
-            is_dk = rng_sp.uniform(0, 1, (ns, 1)) < 0.08
-            sp_col = np.where(is_dk, np.array([[0.32, 0.26, 0.22]]), np.array([[0.96, 0.99, 1.0]])).astype(np.float32)
-            fb.render_rock_instances(cam, SUN_DIR, sat_dir, sp_pos, rng_sp.uniform(0, 6.28, (ns, 3)).astype(np.float32),
-                                     sp_r, sp_col, rng_sp.integers(0, 12, ns, dtype=np.int32), sat_bounce=0.4)
+            sp = get_split_chunk_specks()
+            sp_pos = np.stack([sp["bx"] * u_split, sp["by"], sp["bz"]], axis=1).astype(np.float32)
+            sp_rot = (sp["rot0"] + 0.15 * t).astype(np.float32)
+            fb.render_rock_instances(cam, SUN_DIR, sat_dir, sp_pos, sp_rot, sp["scales"], sp["cols"], sp["arch"], sat_bounce=0.4)
 
         a_pct = fade_env(t, 88.50, 96.50, fi=0.40, fo=0.45)
         if a_pct > 0.01:
@@ -358,22 +359,15 @@ def _render_p3_seq04_seq05(fb, ov, t, w, h):
                        double_sided=True, sat_bounce=0.65)
 
         # Dust streams: slow pale local dust drifting horizontally + fast angled warm-amber interplanetary visitors!
-        rng_d = np.random.default_rng(20230512)
-        n_loc, n_vis = 240, 80
-        lx = ((rng_d.uniform(-35, 35, n_loc) + 2.2 * (t - 99.36) + 35) % 70) - 35
-        ly = rng_d.uniform(-14, 14, n_loc)
-        lz = rng_d.uniform(-25, 25, n_loc)
-        vx = ((rng_d.uniform(-35, 35, n_vis) - 9.5 * (t - 99.36) + 35) % 70) - 35
-        vy = ((rng_d.uniform(-18, 18, n_vis) - 5.2 * (t - 99.36) + 18) % 36) - 18
-        vz = rng_d.uniform(-20, 20, n_vis)
-        pos_d = np.vstack([np.stack([lx, ly, lz], axis=1), np.stack([vx, vy, vz], axis=1)]).astype(np.float32)
-        sc_d = np.full((n_loc + n_vis, 3), 0.09, dtype=np.float32)
-        col_d = np.vstack([
-            np.tile(np.array([[0.78, 0.86, 0.96]], dtype=np.float32), (n_loc, 1)),
-            np.tile(np.array([[1.00, 0.80, 0.45]], dtype=np.float32), (n_vis, 1)),
-        ])
-        fb.render_rock_instances(cam, SUN_DIR, sat_dir, pos_d, rng_d.uniform(0, 6.28, (n_loc + n_vis, 3)).astype(np.float32),
-                                 sc_d, col_d, rng_d.integers(0, 12, n_loc + n_vis, dtype=np.int32), sat_bounce=0.4)
+        cd = get_cda_dust_field()
+        dt_c = t - 99.36
+        lx = ((cd["lx0"] + 2.2 * dt_c + 35.0) % 70.0) - 35.0
+        vx = ((cd["vx0"] - 9.5 * dt_c + 35.0) % 70.0) - 35.0
+        vy = ((cd["vy0"] - 5.2 * dt_c + 18.0) % 36.0) - 18.0
+        pos_d = np.vstack([np.stack([lx, cd["ly"], cd["lz"]], axis=1), np.stack([vx, vy, cd["vz"]], axis=1)]).astype(np.float32)
+        pos_d = clear_sphere_corridor(pos_d, v3(0.0, 0.0, 0.0), 4.5)
+        rot_d = (cd["rot0"] + 0.25 * dt_c).astype(np.float32)
+        fb.render_rock_instances(cam, SUN_DIR, sat_dir, pos_d, rot_d, cd["scales"], cd["cols"], cd["arch"], sat_bounce=0.4)
 
         # Ionized plasma flash right on Cassini's dust target at 01:44.50 (t=104.5s)!
         if 104.2 < t < 109.5:
@@ -385,7 +379,7 @@ def _render_p3_seq04_seq05(fb, ov, t, w, h):
             ov.label("2023 estimate: 100–400 million years", w * 0.5, h * 0.85, size_1080=62, weight="medium", color=COL_WHITE, alpha=a_est)
         a_dino = fade_env(t, 137.20, 142.60, fi=0.35, fo=0.45)
         if a_dino > 0.01:
-            ov.label("Young end: dinosaurs already on Earth", w * 0.5, h * 0.85, size_1080=56, weight="medium", color=COL_WHITE, alpha=a_dino)
+            pass  # V3: removed redundant label
     else:
         # SEQ05 (02:23.04-02:56.04): Impact vaporizes incoming rock -> condenses into charged nanograins -> swept OUT of rings!
         u = (t - 143.04) / (176.04 - 143.04)
@@ -407,28 +401,22 @@ def _render_p3_seq04_seq05(fb, ov, t, w, h):
         col_r = np.tile(np.array([[0.88, 0.93, 0.99]], dtype=np.float32), (n_r, 1))
 
         # Expanding vapor -> condensed charged dust particles lifting out along curved magnetic arcs!
-        rng_v = np.random.default_rng(202412)
-        nv = 380
-        vp = rng_v.uniform(0, 6.28, nv).astype(np.float32)
-        vr = rng_v.uniform(0.3, 1.0, nv).astype(np.float32)
+        vf = get_vapor_field()
+        nv = vf["nv"]
         exp_r = 1.2 + 12.0 * u_vap + 16.0 * u_lift
-        vx = np.cos(vp) * vr * exp_r - 18.0 * (u_lift ** 1.5)
-        vy = 0.5 + rng_v.uniform(0.5, 4.5, nv) * u_vap + (16.0 + 14.0 * vr) * (u_lift ** 1.35)
-        vz = np.sin(vp) * vr * exp_r
+        vx = np.cos(vf["vp"]) * vf["vr"] * exp_r - 18.0 * (u_lift ** 1.5)
+        vy = 0.5 + vf["vy_base"] * u_vap + (16.0 + 14.0 * vf["vr"]) * (u_lift ** 1.35)
+        vz = np.sin(vf["vp"]) * vf["vr"] * exp_r
         pos_v = np.stack([vx, vy, vz], axis=1).astype(np.float32)
         sc_v = np.full((nv, 3), 0.14 + 0.10 * (1.0 - u_lift), dtype=np.float32)
-        # Transitions from warm glowing vapor orange-white -> cool ionized blue-white charged dust lifting away!
-        cr_v = lerp(1.00, 0.62, u_lift)
-        cg_v = lerp(0.76, 0.84, u_lift)
-        cb_v = lerp(0.42, 1.00, u_lift)
+        cr_v, cg_v, cb_v = lerp(1.00, 0.62, u_lift), lerp(0.76, 0.84, u_lift), lerp(0.42, 1.00, u_lift)
         col_v = np.tile(np.array([[cr_v, cg_v, cb_v]], dtype=np.float32), (nv, 1))
-
         pos_all = np.vstack([pos_r, pos_v])
         sc_all = np.vstack([sc_r, sc_v])
         col_all = np.vstack([col_r, col_v])
-        rot_all = rng_v.uniform(0, 6.28, (n_r + nv, 3)).astype(np.float32)
-        fb.render_rock_instances(cam, SUN_DIR, sat_dir, pos_all, rot_all, sc_all, col_all,
-                                 rng_v.integers(0, 12, n_r + nv, dtype=np.int32), sat_bounce=0.50)
+        rot_all = np.vstack([(imp["rot0"][:n_r] + imp["omega"][:n_r] * t), (vf["rot0"] + 0.4 * t)]).astype(np.float32)
+        arch_all = np.concatenate([imp["arch"][:n_r], vf["arch"]])
+        fb.render_rock_instances(cam, SUN_DIR, sat_dir, pos_all, rot_all, sc_all, col_all, arch_all, sat_bounce=0.50)
 
         # Hot impact flash peaking at t=149.8s
         if 148.0 < t < 154.5:
@@ -437,7 +425,7 @@ def _render_p3_seq04_seq05(fb, ov, t, w, h):
 
         a_mag = fade_env(t, 160.8, 167.2, fi=0.40, fo=0.45)
         if a_mag > 0.01:
-            ov.label("Charged dust swept out of the rings", w * 0.5, h * 0.86, size_1080=54, weight="medium", color=COL_WHITE, alpha=a_mag)
+            pass  # V3: removed redundant label
 
 
 def _render_p3_seq06(fb, ov, t, w, h):
@@ -502,12 +490,12 @@ def _render_p3_seq06(fb, ov, t, w, h):
 
         a_sim = fade_env(t, 188.6, 194.0, fi=0.35, fo=0.45)
         if a_sim > 0.01:
-            ov.label("Computer simulation: icy moon collision", w * 0.5, h * 0.14, size_1080=52, weight="medium", color=COL_MUTED, alpha=a_sim)
+            pass  # V3: removed redundant label
     else:
         # 03:31.00-04:07.88: Ride ice-rich debris stream down close to Saturn -> Tidal disruption (Roche limit)!
         u = (t - 211.00) / (247.88 - 211.00)
-        u_roche = smootherstep(t, 224.0, 244.0)
-        cam_pos = v3(lerp(36.0, 12.0, u), lerp(24.0, 10.0, u), lerp(-58.0, -34.0, u))
+        u_roche = smootherstep(t, 212.0, 244.0)
+        cam_pos = v3(lerp(42.0, 10.0, u), lerp(28.0, 9.0, u), lerp(-66.0, -30.0, u))
         look = v3(lerp(-8.0, -14.0, u), 0.0, lerp(10.0, 4.0, u))
         cam = Camera(cam_pos, look, fov_deg=48.0)
 
@@ -530,7 +518,7 @@ def _render_p3_seq06(fb, ov, t, w, h):
 
         a_tide = fade_env(t, 225.0, 236.5, fi=0.40, fo=0.45)
         if a_tide > 0.01:
-            ov.label("Tidal forces tear loose clumps apart", w * 0.5, h * 0.86, size_1080=56, weight="medium", color=COL_WHITE, alpha=a_tide)
+            pass  # V3: removed redundant label
 
 
 def _render_p3_seq07_seq08(fb, ov, t, w, h):
@@ -585,7 +573,7 @@ def _render_p3_seq07_seq08(fb, ov, t, w, h):
             p_r = cam.project(v3(+600.0, 0.0, 0.0), w, h)
             if p_l and p_r:
                 ov.measure_span((p_l[0], p_l[1]), (p_r[0], p_r[1]), "Diffuse core: ~60% of diameter",
-                                subtext="No sharp boundary", alpha=a_core, color=COL_AMBER, offset_y_1080=-60,
+                                subtext="", alpha=a_core, color=COL_AMBER, offset_y_1080=-60,
                                 progress=smoothstep(t, 307.5, 309.0))
 
 
@@ -643,7 +631,7 @@ def _render_p3_seq09(fb, ov, t, w, h):
         ov.label("April 2017 — Cassini Grand Finale", w * 0.5, h * 0.14, size_1080=58, weight="medium", color=COL_WHITE, alpha=a_apr)
     a_rain = fade_env(t, 349.8, 356.0, fi=0.40, fo=0.45)
     if a_rain > 0.01:
-        ov.label("Ring rain into Saturn's atmosphere", w * 0.5, h * 0.86, size_1080=54, weight="medium", color=COL_WHITE, alpha=a_rain)
+        pass  # V3: removed redundant label
 
 
 def _render_p3_seq10(fb, ov, t, w, h):
@@ -675,15 +663,17 @@ def _render_p3_seq10(fb, ov, t, w, h):
         rr = _get_ring_rain()
         z_m = ((rr["z"] - 0.06 * rr["x"] * (t - 363.84) + 50.0) % 160.0) - 50.0
         pos_f = np.stack([rr["x"], rr["y"] * 0.12, z_m], axis=1).astype(np.float32)
+        pos_f = clear_sphere_corridor(pos_f, pos_in, 3.2)
+        pos_f = clear_sphere_corridor(pos_f, pos_out, 2.8)
         fb.render_rock_instances(cam, SUN_DIR, norm(v3(-0.5, 0, 0.8)), pos_f, (rr["rot0"] + rr["omega"] * t).astype(np.float32),
                                  rr["scales"] * 0.9, rr["cols"], rr["arch"], sat_bounce=0.55)
 
         fb.render_mesh(cam, SUN_DIR, norm(v3(-0.5, 0, 0.8)), a.hero_rock,
                        mat4_trs(pos_in, (0.3 + 0.18 * t, 0.7 + 0.22 * t, 0.1), (1.75, 1.45, 1.60)),
-                       tex=a.ice_tex, tint=(0.98, 1.00, 1.04), rough=0.44, sat_bounce=0.60)
+                       tex=a.ice_tex, tint=(0.91, 0.94, 0.98), rough=0.50, sat_bounce=0.60)
         fb.render_mesh(cam, SUN_DIR, norm(v3(-0.5, 0, 0.8)), a.hero_rock_right,
                        mat4_trs(pos_out, (0.8 - 0.20 * t, 1.3 + 0.25 * t, 0.3), (1.20, 1.08, 1.15)),
-                       tex=a.ice_tex, tint=(0.94, 0.98, 1.04), rough=0.48, sat_bounce=0.55)
+                       tex=a.ice_tex, tint=(0.88, 0.92, 0.97), rough=0.52, sat_bounce=0.55)
 
         a_line = fade_env(t, 370.8, 388.2, fi=0.35, fo=0.40)
         if a_line > 0.01:
@@ -740,16 +730,16 @@ def _render_p3_seq10(fb, ov, t, w, h):
 
         a_3h = fade_env(t, 398.0, 402.5, fi=0.30, fo=0.35)
         if a_3h > 0.01:
-            ov.label("3 hours later", w * 0.5, h * 0.87, size_1080=58, weight="medium", color=COL_WHITE, alpha=a_3h)
+            pass  # V3: removed redundant label
         a_days = fade_env(t, 403.0, 408.8, fi=0.30, fo=0.40)
         if a_days > 0.01:
-            ov.label("A few days later: inner edge laps the outer rim", w * 0.5, h * 0.87, size_1080=52, weight="medium", color=COL_WHITE, alpha=a_days)
+            pass  # V3: removed redundant label
 
 
 def render_frame(t_sec, width=1920, height=None):
     if height is None:
         height = width * 9 // 16
-    t = clamp(float(t_sec), 0.0, DURATION_SEC)
+    t = clamp(float(t_sec), 0.0, AUDIO_DURATION_SEC)  # Exact 2.500s freeze hold on final serene frame
     fb = FrameBuffer(width, height)
     ov = Overlay(width, height)
 

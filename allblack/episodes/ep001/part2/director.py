@@ -26,7 +26,13 @@ from engine.engine import (
 )
 from engine.typography import Overlay, fade_env, COL_WHITE, COL_AMBER, COL_MUTED
 
-DURATION_SEC = 387.760
+from episodes.ep001.world_state import (
+    P2_AUDIO_SEC, P2_DURATION_SEC, P1_P2_HERO_CHUNK_POS,
+    get_keeler_multiscale_field, get_daphnis_jan2017_streamer, get_propeller_multiscale_field,
+    get_backlit_finale_field, get_cassini_div_field, clear_sphere_corridor
+)
+AUDIO_DURATION_SEC = P2_AUDIO_SEC
+DURATION_SEC = P2_DURATION_SEC
 FPS = 30
 SUN_DIR = norm(v3(0.76, 0.24, 0.60))
 SKY_DARK = 0.30
@@ -141,9 +147,9 @@ def _get_equinox_peaks():
     return data
 
 
-def _draw_keeler_scene(fb, cam, t, daph_z_eff, draw_daphnis=True, thread_alpha=0.0, daph_tint=(0.86, 0.85, 0.83), sun_override=None):
+def _draw_keeler_scene(fb, cam, t, daph_z_eff, draw_daphnis=True, thread_alpha=0.0, daph_tint=(0.86, 0.85, 0.83), sun_override=None, clear_pos=None):
     a = fb.assets
-    kr = _get_keeler_rocks()
+    kr = get_keeler_multiscale_field()
     gap_hw = 21.0
     sat_radius = 60268.0
     sat_dir = norm(v3(-0.98, -0.02, 0.14))
@@ -173,6 +179,9 @@ def _draw_keeler_scene(fb, cam, t, daph_z_eff, draw_daphnis=True, thread_alpha=0
     x_rocks = side * (gap_hw + kr["depth"]) + wave_disp + arc_curve
     pos_kr = np.stack([x_rocks, kr["y"], kr["z"]], axis=1).astype(np.float32)
     rot_kr = (kr["rot0"] + kr["omega"] * (269.66 + t)).astype(np.float32)
+    if clear_pos is not None:
+        pos_kr = clear_sphere_corridor(pos_kr, clear_pos, 3.2)
+    pos_kr = clear_sphere_corridor(pos_kr, v3(0.0, 0.0, daph_z_eff), 6.2)
     fb.render_rock_instances(cam, sun_d, sat_dir, pos_kr, rot_kr, kr["scales"], kr["cols"], kr["arch"], sat_bounce=0.56)
 
     if draw_daphnis:
@@ -183,23 +192,11 @@ def _draw_keeler_scene(fb, cam, t, daph_z_eff, draw_daphnis=True, thread_alpha=0
                        double_sided=True, ambient=0.03)
 
     if thread_alpha > 0.01:
-        rng_th = np.random.default_rng(20170116)
-        nt = 340
-        u_th = np.power(rng_th.uniform(0.0, 1.0, size=nt), 1.15)
-        # Subtle outward dispersion drift over time so thread feels physically alive
-        disp_drift = 0.08 * max(0.0, t - 92.0)
-        tz = daph_z_eff - 3.6 - u_th * (38.0 + disp_drift * 1.5)
-        spread_x = 0.22 + (3.2 + disp_drift * 0.25) * (u_th ** 1.45)
-        tx = rng_th.normal(0.0, spread_x, size=nt) - 0.8 * (u_th ** 1.2)
-        ty = rng_th.normal(0.0, 0.18 + 0.55 * u_th, size=nt)
-        tr = (0.09 + 0.20 * (1.0 - 0.55 * u_th) * rng_th.uniform(0.5, 1.2, size=nt)).astype(np.float32)
-        t_pos = np.stack([tx, ty, tz], axis=1).astype(np.float32)
-        t_sc = np.stack([tr, tr * 0.7, tr], axis=1).astype(np.float32)
-        t_rot = (rng_th.uniform(0.0, 6.28, size=(nt, 3)) + 0.22 * t).astype(np.float32)
-        fade_c = (thread_alpha * (0.88 - 0.45 * u_th))[:, None].astype(np.float32)
-        t_col = np.clip(np.hstack([fade_c * 0.96, fade_c * 0.99, fade_c * 1.05]), 0.15, 0.98).astype(np.float32)
-        t_arch = rng_th.integers(0, 12, size=nt, dtype=np.int32)
-        fb.render_rock_instances(cam, sun_d, sat_dir, t_pos, t_rot, t_sc, t_col, t_arch, sat_bounce=0.50)
+        st = get_daphnis_jan2017_streamer()
+        t_pos = np.stack([st["x"], st["y"], daph_z_eff + st["z_rel"]], axis=1).astype(np.float32)
+        t_rot = (st["rot0"] + 0.14 * t).astype(np.float32)
+        t_col = (st["cols"] * float(thread_alpha)).astype(np.float32)
+        fb.render_rock_instances(cam, sun_d, sat_dir, t_pos, t_rot, st["scales"], t_col, st["arch"], sat_bounce=0.45)
 
 
 # ==============================================================================
@@ -253,18 +250,18 @@ def _render_p2_seq01_seq02(fb, ov, t, w, h):
         fov = lerp(46.0, 50.0, u_back)
 
     cam = Camera(cam_pos, look, fov_deg=fov)
-    _draw_keeler_scene(fb, cam, t, daph_z0, draw_daphnis=True)
+    _draw_keeler_scene(fb, cam, t, daph_z0, draw_daphnis=True, clear_pos=chunk_pos)
 
     fb.render_mesh(cam, SUN_DIR, sat_dir, a.hero_rock,
                    mat4_trs(chunk_pos, (0.3 + 0.14 * t, 0.7 + 0.18 * t, 0.1), (1.35, 1.15, 1.25)),
-                   tex=a.ice_tex, tint=(0.98, 1.00, 1.05), rough=0.42, sat_bounce=0.60)
+                   tex=a.ice_tex, tint=(0.91, 0.94, 0.98), rough=0.50, sat_bounce=0.58)
 
     a_rw = fade_env(t, 8.24, 11.40, fi=0.25, fo=0.35)
     if a_rw > 0.01:
-        ov.label("Rewinding a few hours", w * 0.5, h * 0.12, size_1080=52, weight="medium", color=COL_MUTED, alpha=a_rw)
+        pass  # V3: removed redundant label
     a_in = fade_env(t, 21.84, 27.50, fi=0.35, fo=0.45)
     if a_in > 0.01:
-        ov.label("Inside lane: closer to Saturn", w * 0.5, h * 0.87, size_1080=56, weight="medium", color=COL_WHITE, alpha=a_in)
+        pass  # V3: removed redundant label
 
 
 def _render_p2_seq03_seq04(fb, ov, t, w, h):
@@ -291,7 +288,7 @@ def _render_p2_seq03_seq04(fb, ov, t, w, h):
         if a_dir > 0.01:
             ov.line((w * 0.42, h * 0.84), (w * 0.58, h * 0.84), color=COL_AMBER, alpha=a_dir * 0.90, width_1080=3.0)
             ov.dot((w * 0.58, h * 0.84), r_1080=7.0, color=COL_AMBER, alpha=a_dir)
-            ov.label("Direction of travel", w * 0.5, h * 0.90, size_1080=52, weight="medium", color=COL_WHITE, alpha=a_dir)
+            pass  # V3: removed redundant label
     else:
         # SEQ04 V2 (01:32.24-02:15.42): Continuous orbital arc from t=92.24 all the way to t=135.42 (ZERO waits or freezes!)
         if t < 104.00:
@@ -333,7 +330,7 @@ def _render_p2_seq03_seq04(fb, ov, t, w, h):
             ov.label("January 2017", w * 0.5, h * 0.14, size_1080=62, weight="medium", color=COL_WHITE, alpha=a_jan)
         a_seam = fade_env(t, 125.50, 134.50, fi=0.40, fo=0.45)
         if a_seam > 0.01:
-            ov.label("Equatorial ridge", w * 0.5, h * 0.87, size_1080=54, weight="medium", color=COL_WHITE, alpha=a_seam)
+            pass  # V3: removed redundant label
 
 
 def _render_p2_seq05_seq06(fb, ov, t, w, h):
@@ -344,21 +341,32 @@ def _render_p2_seq05_seq06(fb, ov, t, w, h):
     Ch3 (166.50-186.80): Tilted low-angle sweep across offset unseen center into Blade 2
     Ch4 (186.80-221.07): Continuously orbiting elevated pull-back showing fast inner ice streaming out of frame & tips healing
     """
-    pr = _get_propeller_rocks()
+    if t < 145.60:
+        # EXACT DIRECTIONAL SYNC (02:23.12 'We'll leave the gap on our right'):
+        # Looking -Z from X < 0 puts cam.right = (+1, 0, 0), so the dark Keeler Gap (X=0) recedes cleanly on SCREEN-RIGHT!
+        u_lv = smootherstep(t, 135.42, 145.60)
+        daph_z0 = 6.1504
+        cam_pos = v3(lerp(-18.0, -76.0, u_lv), lerp(6.0, 26.0, u_lv), lerp(daph_z0 + 18.0, daph_z0 - 22.0, u_lv))
+        look = v3(lerp(-8.0, -56.0, u_lv), 0.0, lerp(daph_z0 - 18.0, daph_z0 - 85.0, u_lv))
+        cam = Camera(cam_pos, look, fov_deg=lerp(42.0, 50.0, u_lv))
+        _draw_keeler_scene(fb, cam, t, daph_z0, draw_daphnis=True, thread_alpha=0.0)
+        return
+
+    pr = get_propeller_multiscale_field()
     sat_dir = norm(v3(-0.92, -0.05, 0.38))
 
-    if t < 154.80:
-        u = smootherstep(t, 135.42, 154.80)
-        cam_pos = v3(lerp(42.0, -6.5, u), lerp(58.0, 10.5, u), lerp(95.0, 72.0, u))
-        look = v3(lerp(2.0, -6.5, u), 0.0, lerp(28.0, 12.0, u))
-        fov = lerp(52.0, 46.0, u)
-    elif t < 166.50:
-        u = smootherstep(t, 154.80, 166.50)
+    if t < 156.50:
+        u = smootherstep(t, 145.60, 156.50)
+        cam_pos = v3(lerp(-34.0, -6.5, u), lerp(28.0, 10.5, u), lerp(88.0, 72.0, u))
+        look = v3(lerp(-12.0, -6.5, u), 0.0, lerp(24.0, 12.0, u))
+        fov = lerp(50.0, 46.0, u)
+    elif t < 168.00:
+        u = smootherstep(t, 156.50, 168.00)
         cam_pos = v3(lerp(-6.5, -3.5, u), lerp(10.5, 6.5, u), lerp(72.0, 2.0, u))
         look = v3(lerp(-6.5, 4.0, u), -0.5, lerp(12.0, -28.0, u))
         fov = 46.0
     elif t < 186.80:
-        u = smootherstep(t, 166.50, 186.80)
+        u = smootherstep(t, 168.00, 186.80)
         ang = lerp(0.15, -0.85, u)
         rad = lerp(24.0, 52.0, u)
         cam_pos = v3(rad * math.sin(ang), lerp(9.5, 36.0, u), -rad * math.cos(ang))
@@ -395,7 +403,7 @@ def _render_p2_seq05_seq06(fb, ov, t, w, h):
     a_bl = fade_env(t, 175.00, 184.00, fi=0.35, fo=0.45)
     if a_bl > 0.01:
         ov.label("Blériot", w * 0.5, h * 0.85, size_1080=72, weight="medium", color=COL_WHITE, alpha=a_bl)
-        ov.label("Propeller structure — A ring", w * 0.5, h * 0.915, size_1080=46, weight="regular", color=COL_MUTED, alpha=a_bl * 0.90)
+        pass  # V3: removed redundant label
 
 
 def _render_p2_seq07(fb, ov, t, w, h):
@@ -431,7 +439,7 @@ def _render_p2_seq07(fb, ov, t, w, h):
                            mat4_trs(merc_pos, (0.0, 0.8 + 0.30 * (t - 236.0), 0.0), merc_r),
                            tex=a.mercury_tex, tint=(0.94 * a_merc, 0.93 * a_merc, 0.91 * a_merc),
                            metal=0.02, rough=0.88, sat_bounce=0.15, ambient=0.06)
-            ov.label("Mercury: 3,032 miles (scale reference)", w * 0.5, h * 0.87, size_1080=52, weight="medium", color=COL_WHITE, alpha=a_merc)
+            ov.label("Mercury: 3,032 miles", w * 0.5, h * 0.87, size_1080=52, weight="medium", color=COL_WHITE, alpha=a_merc)
     else:
         u_in = smootherstep(t, 241.00, 254.48)
         cam_pos = v3(lerp(-18.0, 18.0, u_in), lerp(18.0, 7.5, u_in), lerp(-2024.0, -1942.0, u_in))
@@ -442,22 +450,9 @@ def _render_p2_seq07(fb, ov, t, w, h):
             draw_saturn=True, draw_rings=True, sky_gain=SKY_DARK,
             ring_half_thick=0.0014, ring_alpha_scale=0.92,
         )
-        rng_d = np.random.default_rng(202607)
-        nd = 950
-        rib = rng_d.integers(0, 3, size=nd)
-        dz_pos = np.where(rib == 0, rng_d.normal(-2006.0, 2.2, nd),
-                 np.where(rib == 1, rng_d.normal(-1982.0, 2.0, nd),
-                          rng_d.uniform(-1975.0, -1952.0, nd))).astype(np.float32)
-        dx_pos = rng_d.uniform(-90.0, 90.0, nd).astype(np.float32)
-        dy_pos = rng_d.normal(0.0, 0.8, nd).astype(np.float32)
-        dr = (0.20 + 0.55 * np.power(rng_d.uniform(0, 1, nd), 2.5)).astype(np.float32)
-        pos_d = np.stack([dx_pos, dy_pos, dz_pos], axis=1).astype(np.float32)
-        sc_d = np.stack([dr, dr * 0.65, dr], axis=1).astype(np.float32)
-        rot_d = (rng_d.uniform(0, 6.28, (nd, 3)) + 0.18 * t).astype(np.float32)
-        lum = rng_d.uniform(0.66, 0.92, (nd, 1)).astype(np.float32)
-        col_d = np.clip(np.hstack([lum * 0.96, lum * 0.99, lum * 1.04]), 0.50, 0.98).astype(np.float32)
-        arch_d = rng_d.integers(0, 12, size=nd, dtype=np.int32)
-        fb.render_rock_instances(cam, SUN_DIR, v3(0, 0, 1), pos_d, rot_d, sc_d, col_d, arch_d, sat_bounce=0.45)
+        cd = get_cassini_div_field()
+        rot_d = (cd["rot0"] + 0.18 * t).astype(np.float32)
+        fb.render_rock_instances(cam, SUN_DIR, v3(0, 0, 1), cd["pos"], rot_d, cd["scales"], cd["cols"], cd["arch"], sat_bounce=0.45)
 
 
 def _render_p2_seq08(fb, ov, t, w, h):
@@ -554,7 +549,7 @@ def _render_p2_seq08(fb, ov, t, w, h):
 
         a_half = fade_env(t, 275.80, 278.50, fi=0.25, fo=0.35)
         if a_half > 0.01:
-            ov.label("1 lap — Mimas halfway", w * 0.5, h * 0.87, size_1080=58, weight="medium", color=COL_WHITE, alpha=a_half)
+            pass  # V3: removed redundant label
         a_res = fade_env(t, 281.20, 298.40, fi=0.40, fo=0.50)
         if a_res > 0.01:
             ov.label("2:1 orbital resonance", w * 0.5, h * 0.87, size_1080=68, weight="medium", color=COL_WHITE, alpha=a_res)
@@ -622,8 +617,8 @@ def _render_p2_seq09(fb, ov, t, w, h):
                        mat4_trs(h_world, (0.0, 0.45 + 0.18 * (t - 333.0), 0.0), 4.8),
                        tint=(0.56 * house_u, 0.64 * house_u, 0.74 * house_u),
                        metal=0.05, rough=0.78, sat_bounce=0.14, double_sided=True, ambient=0.10)
-        ov.label("30-ft house", div_x * 0.5, h * 0.24, size_1080=46, weight="regular", color=COL_MUTED, alpha=house_u)
-        ov.label(">250 stacked", div_x * 0.5, h * 0.78, size_1080=52, weight="medium", color=COL_WHITE, alpha=house_u)
+        pass  # V3: removed redundant label
+        pass  # V3: removed redundant label
 
 
 def _render_p2_seq10(fb, ov, t, w, h):
@@ -687,15 +682,19 @@ def _render_p2_seq10(fb, ov, t, w, h):
                        mat4_trs(v3(9.2, 0.2, 27.0), (0.4, 0.3, 0.2), (4.5, 2.3, 2.5)),
                        tex=a.ice_tex, tint=(0.32, 0.35, 0.39), rough=0.55, sat_bounce=0.10, ambient=0.02)
 
-        # Circular Sun glow (v1.0.3 fix!) + luminous forward-scattered bright streak!
-        fb.render_occulted_star(cam, eq_sun, color=(1.0, 0.92, 0.78), intensity=5.2, radius_px=9.5)
-        fb.render_backlit_streak(cam, streak_y=6.8, streak_z=115.0, streak_len=46.0, intensity=0.15 + 1.18 * u_streak)
+        # Shared persistent 3D ice sea + sunlit streak grains (matches Part 3 frame 0 with MAD = 0.0000!)
+        bf = get_backlit_finale_field()
+        pos_bf = np.stack([bf["x"], bf["y"], bf["z"]], axis=1).astype(np.float32)
+        rot_bf = (bf["rot0"] + bf["omega"] * (t - 387.76)).astype(np.float32)
+        fb.render_rock_instances(cam, eq_sun, v3(0, 1, 0), pos_bf, rot_bf, bf["scales"], bf["cols"], bf["arch"], sat_bounce=0.35)
+        fb.render_occulted_star(cam, eq_sun, color=(1.0, 0.92, 0.78), intensity=4.5, radius_px=9.0)
+        fb.render_backlit_streak(cam, streak_y=6.8, streak_z=115.0, streak_len=46.0, intensity=0.15 + 1.10 * u_streak)
 
 
 def render_frame(t_sec, width=1920, height=None):
     if height is None:
         height = width * 9 // 16
-    t = clamp(float(t_sec), 0.0, DURATION_SEC)
+    t = clamp(float(t_sec), 0.0, AUDIO_DURATION_SEC)  # Exact 2.500s freeze hold on final audio frame X2
     fb = FrameBuffer(width, height)
     ov = Overlay(width, height)
 

@@ -1,9 +1,9 @@
 {
   "studio": "ALLBLACK",
-  "engine_version": "1.0.4",
+  "engine_version": "2.0.0",
   "audio_engine_version": "1.0.1",
   "asset_library_version": "1.1.0",
-  "renderer": "C++17 + OpenMP 3D PBR Space Engine v1.0.4 (C-Ring Seismology + Diffuse 60% Core) + 48kHz Audio v1.0.1",
+  "renderer": "C++17 + OpenMP 3D PBR Space Engine v2.0.0 (Multiscale Ring LOD + Persistent FrameBuffer + Unified Ice PBR) + 48kHz Audio v1.0.1",
   "modules": [
     "allblack/engine/space_render.cpp",
     "allblack/engine/build.sh",

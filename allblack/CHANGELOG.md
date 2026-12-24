@@ -37,3 +37,24 @@
 - **Seamless Continuity:** Opens directly on Part 2 V2's locked backlit streak finale and closes full-circle back on Part 1's opening two A-ring water-ice chunks and the Keplerian A-ring spiral.
 - **Engine `v1.0.4` Additions:** `render_c_ring_ripples` (translucent C-ring seismology waves over Saturn's clouds) and `render_saturn_cutaway` (shifting internal mass waves + diffuse 60%-diameter core with no sharp boundary).
 - **Audio `v1.0.1` Additions:** `cassini_hiss_pops` (April 2017 Grand Finale radio hiss + crisp dust pops at `05:37.71–05:41.28`), `impact_meteor`, and `magnetic_vapor`.
+
+## ALLBLACK Studio v2.0.0 + EP001 V3 Master (Animation + Pipeline Complete Overhaul)
+### Engine & Visual Overhaul (`Engine v2.0.0` + `world_state.py`)
+- **Multiscale Ring LOD (`space_render.cpp`):** Distance-based close-range dissolution of flat ring sheets across Keeler Gap, Blériot propeller, and Equinox/backlit horizons — zero flat close-up ring floors anywhere.
+- **Persistent World & Zero Popping (`world_state.py`):** Eliminated all 7 per-frame `default_rng()` calls; added dense 5,200-particle Keeler Gap, 4,200-particle Blériot sea, and 2,400-particle Backlit Finale sea.
+- **Trajectory Clearance (`clear_sphere_corridor`):** Hero stones, Daphnis, and Cassini carve deterministic safety corridors so rocks never ghost through each other.
+- **Accurate Jan 2017 Daphnis Streamer (`PIA21056`):** Replaced chunky comet-tail boulders with a delicate, fine-grained wispy dust streamer curving from the disturbed inner wave crest.
+- **Directional Narration Sync (`02:23.12`):** Keeler Gap physically recedes on **screen-right** as narration says *"We'll leave the gap on our right."*
+- **Restrained Documentary Typography:** Stripped all 28 redundant/PowerPoint labels across all 3 parts; kept only essential scientific measurements, dates, and object names.
+- **Bit-Exact Cross-Part Continuity + `2.500s` End-Holds:**
+  - Part 1: `269.660s` audio + `2.500s` hold = `272.160s` (`8,165` frames @ 30 FPS) → **MAD = `0.000000`** into Part 2 start.
+  - Part 2: `387.760s` audio + `2.500s` hold = `390.260s` (`11,708` frames @ 30 FPS) → **MAD = `0.000000`** into Part 3 start.
+  - Part 3: `416.920s` audio + `2.500s` hold = `419.420s` (`12,583` frames @ 30 FPS).
+- **Zero-Downgrade Performance (`engine.py`):** Reusable `FrameBuffer` memory pool + unified water-ice PBR material constants.
+
+### Production Pipeline Overhaul (`Pipeline v2.0.0`)
+- **Decoupled Merge (`render.py`, `validate.py`):** `merge` uses pure JSON metadata + `ffprobe` — zero `cv2`, `director.py`, `engine.py`, or `space_render.so` imports on the merge runner.
+- **Zero Frame Loss:** Removed `-shortest` permanently; `render_audio.py` locks WAV duration to exact `n_frames / fps` and FFmpeg pads/trims audio explicitly (`apad,atrim=0:exact_dur`) with lossless `-c:v copy`.
+- **Fast Cached Environments:** Separate lightweight `requirements-render.txt` and `requirements-merge.txt` cached with `actions/cache@v5`; skips slow `apt-get` whenever `ffmpeg`/`g++` are preinstalled on `ubuntu-24.04`.
+- **Complexity-Weighted Parallel Segments:** Heavy sequences automatically get fewer frames so all 20 runners finish together.
+- **Automated Recovery & Storage Safety:** Built-in `recovery_run_id` workflow input (`check_segments.py` re-renders only missing/corrupted segments), `recover_local.sh` Codespaces fallback, 1-day retention + safe post-merge cleanup of current run's intermediate segment artifacts, Node 24 native actions (`checkout@v6`, `upload-artifact@v6`, `download-artifact@v7`), and `GITHUB_STEP_SUMMARY` performance telemetry.

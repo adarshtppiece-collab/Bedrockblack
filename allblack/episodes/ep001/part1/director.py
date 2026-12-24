@@ -19,7 +19,12 @@ from engine.engine import (
 )
 from engine.typography import Overlay, fade_env, COL_WHITE, COL_AMBER, COL_MUTED
 
-DURATION_SEC = 269.660
+from episodes.ep001.world_state import (
+    P1_AUDIO_SEC, P1_DURATION_SEC, P1_P2_HERO_CHUNK_POS,
+    get_keeler_multiscale_field, get_p1_seq03_pixel_field, get_p1_seq05_star_field, clear_sphere_corridor
+)
+AUDIO_DURATION_SEC = P1_AUDIO_SEC
+DURATION_SEC = P1_DURATION_SEC
 FPS = 30
 SUN_DIR = norm(v3(0.76, 0.24, 0.60))
 SKY_DARK = 0.30
@@ -203,13 +208,15 @@ def _hero_chunks_state(t):
     )
 
 
-def _draw_local_ring_instances(fb, cam, t, sat_dir, shear_rate=0.055, time_offset=0.0, y_scale=1.0, z_shift=0.0):
+def _draw_local_ring_instances(fb, cam, t, sat_dir, shear_rate=0.055, time_offset=0.0, y_scale=1.0, z_shift=0.0, clear_spheres=()):
     rf = _get_ring_field()
     tt = t + time_offset
     dz = -shear_rate * rf["x"] * tt
     z_mod = ((rf["z"] + dz + z_shift + 90.0) % 245.0) - 90.0
     pos = np.stack([rf["x"], rf["y"] * y_scale, z_mod], axis=1).astype(np.float32)
     rot = (rf["rot0"] + rf["omega"] * tt).astype(np.float32)
+    for _c_pos, _c_rad in clear_spheres:
+        pos = clear_sphere_corridor(pos, _c_pos, _c_rad)
     fb.render_rock_instances(cam, SUN_DIR, sat_dir, pos, rot, rf["scales"], rf["cols"], rf["arch"], sat_bounce=0.55)
 
 
@@ -271,17 +278,17 @@ def _render_seq01_seq02(fb, ov, t, w, h):
 
     if t > 25.0:
         _draw_mid_bridge(fb, cam, t, sat_dir, z_offset=120.0, y_offset=-3.0, scale_mult=1.0)
-    _draw_local_ring_instances(fb, cam, t, sat_dir, shear_rate=0.055 + 0.22 * shear_boost)
+    _draw_local_ring_instances(fb, cam, t, sat_dir, shear_rate=0.055 + 0.22 * shear_boost, clear_spheres=[(l_pos, 3.2), (r_pos, 2.5), (f_pos, 5.2)])
 
     fb.render_mesh(cam, SUN_DIR, sat_dir, a.hero_rock,
                    mat4_trs(l_pos, l_rot, (1.75, 1.45, 1.60)),
-                   tex=a.ice_tex, tint=(0.98, 1.00, 1.04), rough=0.44, sat_bounce=0.58)
+                   tex=a.ice_tex, tint=(0.91, 0.94, 0.98), rough=0.50, sat_bounce=0.58)
     fb.render_mesh(cam, SUN_DIR, sat_dir, a.hero_rock_right,
                    mat4_trs(r_pos, r_rot, (1.15, 1.05, 1.10)),
-                   tex=a.ice_tex, tint=(0.94, 0.98, 1.04), rough=0.48, sat_bounce=0.52)
+                   tex=a.ice_tex, tint=(0.88, 0.92, 0.97), rough=0.52, sat_bounce=0.52)
     fb.render_mesh(cam, SUN_DIR, sat_dir, a.hero_rock_fridge,
                    mat4_trs(f_pos, f_rot, (3.25, 3.85, 2.75)),
-                   tex=a.ice_tex, tint=(0.96, 0.99, 1.04), rough=0.45, sat_bounce=0.62)
+                   tex=a.ice_tex, tint=(0.90, 0.93, 0.98), rough=0.50, sat_bounce=0.62)
 
     a_span = fade_env(t, 6.75, 13.85, fi=0.35, fo=0.40)
     if a_span > 0.01:
@@ -301,7 +308,7 @@ def _render_seq01_seq02(fb, ov, t, w, h):
         pr = cam.project(r_pos + v3(0, 1.3, 0), w, h)
         if pl:
             ov.dot((pl[0], pl[1]), r_1080=7.0, color=COL_AMBER, alpha=a_id)
-            ov.label("Closer to Saturn", pl[0], pl[1] - 48 * ov.s, size_1080=48, weight="medium", color=COL_WHITE, alpha=a_id)
+            pass  # V3: removed redundant label
         if pr:
             ov.dot((pr[0], pr[1]), r_1080=6.0, color=COL_WHITE, alpha=a_id * 0.85)
 
@@ -337,18 +344,10 @@ def _render_seq03(fb, ov, t, w, h):
         _draw_mid_bridge(fb, cam, t, sat_dir, z_offset=20.0, y_offset=0.0, scale_mult=0.75)
         _draw_local_ring_instances(fb, cam, t, sat_dir, shear_rate=0.04)
 
-        rng_px = np.random.default_rng(5178)
-        n_px = 140
-        px_x = rng_px.normal(0.0, 2.6, n_px).astype(np.float32)
-        px_y = rng_px.normal(0.0, 0.9, n_px).astype(np.float32)
-        px_z = (12.0 + rng_px.normal(0.0, 3.2, n_px) - 0.06 * px_x * dt).astype(np.float32)
-        px_r = (0.14 + 0.42 * np.power(rng_px.uniform(0, 1, n_px), 2.2)).astype(np.float32)
-        px_sc = np.stack([px_r * rng_px.uniform(0.75, 1.3, n_px), px_r * rng_px.uniform(0.7, 1.2, n_px), px_r * rng_px.uniform(0.75, 1.3, n_px)], axis=1).astype(np.float32)
-        px_rot = (rng_px.uniform(0, 6.28, (n_px, 3)) + rng_px.uniform(-0.3, 0.3, (n_px, 3)) * t).astype(np.float32)
-        px_lum = rng_px.uniform(0.70, 0.97, (n_px, 1)).astype(np.float32)
-        px_col = np.clip(np.hstack([px_lum * 0.97, px_lum * 1.00, px_lum * 1.05]), 0.55, 0.99).astype(np.float32)
-        px_arch = rng_px.integers(0, 12, size=n_px, dtype=np.int32)
-        fb.render_rock_instances(cam, SUN_DIR, sat_dir, np.stack([px_x, px_y, px_z], axis=1), px_rot, px_sc, px_col, px_arch, sat_bounce=0.58)
+        pf = get_p1_seq03_pixel_field()
+        px_z = (pf["z0"] - 0.06 * pf["x"] * dt).astype(np.float32)
+        px_rot = (pf["rot0"] + pf["om"] * t).astype(np.float32)
+        fb.render_rock_instances(cam, SUN_DIR, sat_dir, np.stack([pf["x"], pf["y"], px_z], axis=1), px_rot, pf["sc"], pf["col"], pf["arch"], sat_bounce=0.58)
 
         a_grid = fade_env(t, 48.6, 55.1, fi=0.5, fo=0.45)
         if a_grid > 0.01:
@@ -368,7 +367,7 @@ def _render_seq03(fb, ov, t, w, h):
             a_px = fade_env(t, 51.35, 55.0, fi=0.30, fo=0.40)
             if a_px > 0.01:
                 ov.label("1 pixel", cx, cy - h_c - 56 * ov.s, size_1080=68, weight="medium", color=COL_WHITE, alpha=a_px)
-                ov.label("Dozens of ice chunks inside", cx, cy + h_c + 56 * ov.s, size_1080=46, weight="regular", color=COL_MUTED, alpha=a_px * 0.94)
+                pass  # V3: removed redundant label
 
 
 def _render_seq04(fb, ov, t, w, h):
@@ -417,7 +416,7 @@ def _render_seq04(fb, ov, t, w, h):
         occ_pos = v3(0.58, -0.06, 11.5)
         fb.render_mesh(cam, SUN_DIR, sat_dir, a.hero_rock,
                        mat4_trs(occ_pos, (0.4 + 0.14 * t, 0.9 + 0.18 * t, 0.2), (2.15, 1.85, 1.95)),
-                       tex=a.ice_tex, tint=(0.96, 0.99, 1.04), rough=0.45, sat_bounce=0.58)
+                       tex=a.ice_tex, tint=(0.90, 0.93, 0.98), rough=0.50, sat_bounce=0.58)
         fb.render_mesh(cam, SUN_DIR, sat_dir, a.hero_rock_right,
                        mat4_trs(v3(8.4, 0.10, 13.0), (0.7 - 0.15 * t, 1.2 + 0.2 * t, 0.3), (1.95, 1.75, 1.80)),
                        tex=a.ice_tex, tint=(0.94, 0.98, 1.04), rough=0.47, sat_bounce=0.55)
@@ -436,24 +435,9 @@ def _render_seq05(fb, ov, t, w, h):
         cam = Camera(cam_pos, cam_pos + star_dir * 40.0, fov_deg=44.0)
         fb.render_sky_and_saturn(cam, SUN_DIR, draw_saturn=False, draw_rings=False, sky_gain=SKY_DARK)
 
-        rng = np.random.default_rng(7711)
-        pos_list, sc_list = [], []
-        n1, n2, n3 = 120, 280, 520
-        pos_list.append(np.stack([rng.uniform(-34, -6, n1), rng.normal(0, 2.8, n1), rng.uniform(0, 24, n1)], axis=1))
-        sc_list.append(np.tile(rng.uniform(0.35, 0.85, (n1, 1)), (1, 3)))
-        pos_list.append(np.stack([rng.uniform(-6, 9, n2), rng.normal(0, 2.2, n2), rng.uniform(-2, 22, n2)], axis=1))
-        sc_list.append(np.tile(rng.uniform(0.55, 1.15, (n2, 1)), (1, 3)))
-        pos_list.append(np.stack([rng.uniform(9, 32, n3), rng.normal(0, 1.9, n3), rng.uniform(-4, 20, n3)], axis=1))
-        sc_list.append(np.tile(rng.uniform(0.85, 1.65, (n3, 1)), (1, 3)))
-
-        pos_all = np.vstack(pos_list).astype(np.float32)
-        sc_all = np.vstack(sc_list).astype(np.float32)
-        n_tot = len(pos_all)
-        rot_all = (rng.uniform(0, 6.28, (n_tot, 3)) + rng.uniform(-0.2, 0.2, (n_tot, 3)) * t).astype(np.float32)
-        lum = rng.uniform(0.68, 0.96, (n_tot, 1)).astype(np.float32)
-        col_all = np.clip(np.hstack([lum * 0.97, lum * 1.00, lum * 1.05]), 0.50, 0.99).astype(np.float32)
-        arch_all = rng.integers(0, 12, size=n_tot, dtype=np.int32)
-        fb.render_rock_instances(cam, SUN_DIR, sat_dir, pos_all, rot_all, sc_all, col_all, arch_all, sat_bounce=0.50)
+        sf = get_p1_seq05_star_field()
+        rot_all = (sf["rot0"] + sf["om"] * t).astype(np.float32)
+        fb.render_rock_instances(cam, SUN_DIR, sat_dir, sf["pos"], rot_all, sf["sc"], sf["col"], sf["arch"], sat_bounce=0.50)
 
         vis, sxy = fb.render_occulted_star(cam, star_dir, color=(0.82, 0.93, 1.0), intensity=3.8, radius_px=4.8)
 
@@ -501,7 +485,7 @@ def _render_seq05(fb, ov, t, w, h):
         if a_ang > 0.01:
             aligned = 1.0 - min(1.0, abs(az_deg - 22.0) / 45.0)
             lbl = "Looking along the gaps: starlight passes through" if aligned > 0.55 else "Looking across the ice: starlight blocked"
-            ov.label(lbl, w * 0.5, h * 0.88, size_1080=52, weight="medium", color=COL_WHITE, alpha=a_ang * 0.94)
+            pass  # V3: removed redundant label
 
 
 def _render_seq06(fb, ov, t, w, h):
@@ -581,7 +565,7 @@ def _render_seq07(fb, ov, t, w, h):
 
     a_tl = fade_env(t, 123.5, 128.0, fi=0.35, fo=0.40)
     if a_tl > 0.01:
-        ov.label("Time-compressed simulation", w * 0.5, h * 0.10, size_1080=46, weight="regular", color=COL_MUTED, alpha=a_tl * 0.90)
+        pass  # V3: removed redundant label
 
     a_sh = fade_env(t, 140.5, 154.0, fi=0.45, fo=0.50)
     if a_sh > 0.01:
@@ -590,8 +574,7 @@ def _render_seq07(fb, ov, t, w, h):
         if p_in0 and p_in1:
             ov.line((p_in0[0], p_in0[1]), (p_in1[0], p_in1[1]), color=COL_AMBER, alpha=a_sh * 0.9, width_1080=3.0)
             ov.dot((p_in1[0], p_in1[1]), r_1080=6.5, color=COL_AMBER, alpha=a_sh)
-            ov.label("Inner orbit: faster", max(w * 0.06, p_in1[0] - 28 * ov.s), p_in1[1] - 36 * ov.s,
-                     size_1080=48, weight="medium", color=COL_WHITE, alpha=a_sh, anchor="rm")
+            pass  # V3: removed redundant label
         a_out = fade_env(t, 149.8, 154.0, fi=0.40, fo=0.45)
         if a_out > 0.01:
             p_out0 = cam.project(v3(7.0, 1.0, -4.0), w, h)
@@ -599,8 +582,7 @@ def _render_seq07(fb, ov, t, w, h):
             if p_out0 and p_out1:
                 ov.line((p_out0[0], p_out0[1]), (p_out1[0], p_out1[1]), color=COL_WHITE, alpha=a_out * 0.85, width_1080=2.6)
                 ov.dot((p_out1[0], p_out1[1]), r_1080=6.0, color=COL_WHITE, alpha=a_out)
-                ov.label("Outer orbit: slower", min(w * 0.94, p_out1[0] + 28 * ov.s), p_out1[1] + 28 * ov.s,
-                         size_1080=48, weight="medium", color=COL_WHITE, alpha=a_out, anchor="lm")
+                pass  # V3: removed redundant label
 
 
 def _render_seq08(fb, ov, t, w, h):
@@ -635,15 +617,15 @@ def _render_seq08(fb, ov, t, w, h):
 
     fb.render_mesh(cam, SUN_DIR, sat_dir, a.hero_rock,
                    mat4_trs(pos_a, a_rot, (1.45, 1.32, 1.38)),
-                   tex=a.ice_tex, tint=(0.98, 1.00, 1.04), rough=0.44, sat_bounce=0.60)
+                   tex=a.ice_tex, tint=(0.91, 0.94, 0.98), rough=0.50, sat_bounce=0.60)
     fb.render_mesh(cam, SUN_DIR, sat_dir, a.hero_rock_right,
                    mat4_trs(pos_b, b_rot, (1.15, 1.08, 1.12)),
-                   tex=a.ice_tex, tint=(0.94, 0.98, 1.04), rough=0.48, sat_bounce=0.55)
+                   tex=a.ice_tex, tint=(0.88, 0.92, 0.97), rough=0.52, sat_bounce=0.55)
 
     a_spd = fade_env(t, 174.40, 178.40, fi=0.35, fo=0.40)
     if a_spd > 0.01:
         ov.label("Orbital speed: ~10 miles/sec", w * 0.5, h * 0.84, size_1080=68, weight="medium", color=COL_WHITE, alpha=a_spd)
-        ov.label("Outer A ring", w * 0.5, h * 0.91, size_1080=46, weight="regular", color=COL_MUTED, alpha=a_spd * 0.92)
+        pass  # V3: removed redundant label
 
 
 def _render_seq09(fb, ov, t, w, h):
@@ -663,10 +645,10 @@ def _render_seq09(fb, ov, t, w, h):
     _draw_local_ring_instances(fb, cam, t, sat_dir, shear_rate=0.05, y_scale=1.0)
     fb.render_mesh(cam, SUN_DIR, sat_dir, a.hero_rock,
                    mat4_trs(v3(6.5 + 0.4 * (t - 195.0), 1.4, -4.0), (0.3 + 0.2 * t, 0.5 + 0.18 * t, 0.1), 1.35),
-                   tex=a.ice_tex, tint=(0.98, 1.00, 1.04), rough=0.44)
+                   tex=a.ice_tex, tint=(0.91, 0.94, 0.98), rough=0.50)
     fb.render_mesh(cam, SUN_DIR, sat_dir, a.hero_rock_right,
                    mat4_trs(v3(14.5 - 0.35 * (t - 195.0), -1.8, -2.0), (0.6 - 0.15 * t, 1.1 + 0.22 * t, 0.2), 1.15),
-                   tex=a.ice_tex, tint=(0.94, 0.98, 1.04), rough=0.48)
+                   tex=a.ice_tex, tint=(0.88, 0.92, 0.97), rough=0.52)
 
     p_top = cam.project(v3(2.0, +4.5, 0.0), w, h)
     p_bot = cam.project(v3(2.0, -4.5, 0.0), w, h)
@@ -683,10 +665,8 @@ def _render_seq09(fb, ov, t, w, h):
         panel_w = int(round(w * 0.34))
         div_x = panel_w
         ov.line((div_x, h * 0.14), (div_x, h * 0.86), color=COL_AMBER, alpha=house_u * 0.45, width_1080=1.8)
-        ov.label("Scale reference", div_x * 0.5, p_top[1] - 58 * ov.s, size_1080=46, weight="regular",
-                 color=COL_MUTED, alpha=house_u * 0.94)
-        ov.label("Three-story house", div_x * 0.5, p_bot[1] + 58 * ov.s, size_1080=52, weight="medium",
-                 color=COL_WHITE, alpha=house_u * 0.96)
+        pass  # V3: removed redundant label
+        pass  # V3: removed redundant label
 
         x_cut = int(div_x)
         fb.hdr[:, :x_cut, :] *= (1.0 - 0.72 * house_u)
@@ -752,7 +732,7 @@ def _render_seq10(fb, ov, t, w, h):
 
 def _render_seq11_seq12(fb, ov, t, w, h):
     a = fb.assets
-    kr = _get_keeler_edge_rocks()
+    kr = get_keeler_multiscale_field()
 
     gap_hw = 21.0
     sat_radius = 60268.0
@@ -833,14 +813,21 @@ def _render_seq11_seq12(fb, ov, t, w, h):
     x_rocks = side * (gap_hw + kr["depth"]) + wave_disp + arc_curve
     pos_kr = np.stack([x_rocks, kr["y"], kr["z"]], axis=1).astype(np.float32)
     rot_kr = (kr["rot0"] + kr["omega"] * t).astype(np.float32)
+    if t >= 260.0:
+        pos_kr = clear_sphere_corridor(pos_kr, P1_P2_HERO_CHUNK_POS, 3.2)
+    pos_kr = clear_sphere_corridor(pos_kr, v3(0.0, 0.0, daph_z_eff), 6.2)
     fb.render_rock_instances(cam, SUN_DIR, sat_dir, pos_kr, rot_kr, kr["scales"], kr["cols"], kr["arch"], sat_bounce=0.56)
 
     if t >= 246.16:
         daph_pos = v3(0.0, 0.0, daph_z_eff)
         daph_mat = mat4_trs(daph_pos, (0.04, 0.35 + 0.08 * (t - 250.0), 0.02), (4.3, 3.3, 3.9))
         fb.render_mesh(cam, SUN_DIR, sat_dir, a.daphnis, daph_mat,
-                       tint=(0.90, 0.89, 0.87), metal=0.02, rough=0.88, sat_bounce=0.42,
-                       double_sided=True, ambient=0.04)
+                       tint=(0.86, 0.85, 0.83), metal=0.02, rough=0.90, sat_bounce=0.32,
+                       double_sided=True, ambient=0.03)
+        if t >= 260.0:
+            fb.render_mesh(cam, SUN_DIR, sat_dir, a.hero_rock,
+                           mat4_trs(P1_P2_HERO_CHUNK_POS, (0.3, 0.7, 0.1), (1.35, 1.15, 1.25)),
+                           tex=a.ice_tex, tint=(0.91, 0.94, 0.98), rough=0.50, sat_bounce=0.58)
 
     a_kg = fade_env(t, 226.40, 230.20, fi=0.35, fo=0.40)
     if a_kg > 0.01:
@@ -871,26 +858,24 @@ def _render_seq11_seq12(fb, ov, t, w, h):
             ov.measure_span((p0[0], p0[1]), (p1[0], p1[1]), "Diameter: ~5 miles", alpha=a_5m, color=COL_AMBER,
                             offset_y_1080=60, progress=smoothstep(t, 256.20, 257.10))
 
-    a_tr = fade_env(t, 261.20, 269.66, fi=0.45, fo=0.0)
+    a_tr = fade_env(t, 261.20, 269.00, fi=0.45, fo=0.45)
     if a_tr > 0.01:
         pt = cam.project(v3(+22.0, 1.0, daph_z_eff - 18.0), w, h)
         if pt:
             ov.dot((pt[0], pt[1]), r_1080=6.5, color=COL_WHITE, alpha=a_tr * 0.95)
-            ov.label("Far edge: trailing wake", max(w*0.05, pt[0]), min(h*0.87, pt[1] + 52 * ov.s), size_1080=50, weight="medium",
-                     color=COL_WHITE, alpha=a_tr * 0.96, anchor="lm")
-    a_ld = fade_env(t, 266.80, 269.66, fi=0.45, fo=0.0)
+            pass  # V3: removed redundant label
+    a_ld = fade_env(t, 266.20, 269.20, fi=0.40, fo=0.40)
     if a_ld > 0.01:
         pl = cam.project(v3(-22.0, 1.0, daph_z_eff + 26.0), w, h)
         if pl:
             ov.dot((pl[0], pl[1]), r_1080=7.0, color=COL_AMBER, alpha=a_ld)
-            ov.label("Near edge: leading wake", min(w*0.95, pl[0] - 16 * ov.s), max(h*0.13, pl[1] - 52 * ov.s), size_1080=50, weight="medium",
-                     color=COL_WHITE, alpha=a_ld, anchor="rm")
+            pass  # V3: removed redundant label
 
 
 def render_frame(t_sec, width=1920, height=None):
     if height is None:
         height = width * 9 // 16
-    t = clamp(float(t_sec), 0.0, DURATION_SEC)
+    t = clamp(float(t_sec), 0.0, AUDIO_DURATION_SEC)  # Exact 2.500s freeze hold on final audio frame X1
     fb = FrameBuffer(width, height)
     ov = Overlay(width, height)
 
@@ -915,6 +900,6 @@ def render_frame(t_sec, width=1920, height=None):
     else:
         _render_seq11_seq12(fb, ov, t, width, height)
 
-    rgb = fb.finalize(exposure=1.06, bloom_strength=0.14, vignette=0.20)
+    rgb = fb.finalize(exposure=1.06, bloom_strength=0.15, vignette=0.20)
     rgb = ov.composite(rgb)
     return rgb

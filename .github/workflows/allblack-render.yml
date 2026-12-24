@@ -8,7 +8,7 @@ on:
         required: true
         default: 'ep001'
       part:
-        description: 'Part to render'
+        description: 'Part to render (part1, part2, part3, both, or all)'
         type: choice
         options:
           - part1
@@ -16,11 +16,11 @@ on:
           - part3
           - both
           - all
-        default: part3
+        default: part1
       version:
-        description: 'Installed episode version label (e.g. V2)'
+        description: 'Episode version label (e.g. V3)'
         required: true
-        default: 'V1'
+        default: 'V3'
       quality:
         description: 'Render quality (production = 1920x1080 30fps CRF 16, preview = 854x480 24fps)'
         type: choice
@@ -29,11 +29,11 @@ on:
           - preview
         default: production
       include_audio:
-        description: 'Render continuous 48kHz soundscape WAV and mux 192kbps AAC (-c:v copy)'
+        description: 'Render continuous 48kHz soundscape WAV and mux 192kbps AAC (-c:v copy, exact frame lock)'
         type: boolean
         default: true
       segments:
-        description: 'Number of parallel segments per part'
+        description: 'Number of parallel complexity-weighted segments per part'
         type: choice
         options: ['20', '16', '24', '8', '4', '2']
         default: '20'
@@ -42,6 +42,14 @@ on:
         type: choice
         options: ['12', '16', '8', '4', '2', '1']
         default: '12'
+      recovery_run_id:
+        description: 'Optional: GitHub workflow run ID to recover (merge-only; re-renders only missing/bad segments)'
+        required: false
+        default: ''
+      cleanup_segments:
+        description: 'Delete THIS run intermediate segment artifacts after final video upload succeeds'
+        type: boolean
+        default: true
       start_sec:
         description: 'Optional start offset in seconds (0 = beginning)'
         default: '0'
@@ -51,47 +59,79 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   validate:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     outputs:
       sha: ${{ steps.pin.outputs.sha }}
       matrix_json: ${{ steps.plan.outputs.matrix_json }}
+      is_recovery: ${{ steps.plan.outputs.is_recovery }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - id: pin
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - run: sudo apt-get update -qq && sudo apt-get install -y python3-numpy
       - id: plan
         run: |
+          T0=$(date +%s)
           python3 allblack/tools/validate.py "${{ inputs.episode }}" "${{ inputs.part }}"
           python3 - << 'PY'
           import json, os
           part = "${{ inputs.part }}"
           segs = int("${{ inputs.segments }}")
+          rec = "${{ inputs.recovery_run_id }}".strip()
           parts = ["part1", "part2", "part3"] if part == "all" else (["part1", "part2"] if part == "both" else [part])
-          jobs = [{"part": p, "job": i} for p in parts for i in range(segs)]
+          jobs = [] if rec else [{"part": p, "job": i} for p in parts for i in range(segs)]
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("is_recovery=" + ("true" if rec else "false") + "\n")
               f.write("matrix_json=" + json.dumps(jobs) + "\n")
           PY
+          echo "Validate completed in $(( $(date +%s) - T0 ))s"
 
   render:
     needs: validate
+    if: needs.validate.outputs.is_recovery == 'false'
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(inputs.max_parallel) }}
       matrix:
         include: ${{ fromJSON(needs.validate.outputs.matrix_json) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ needs.validate.outputs.sha }}
-      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg g++ python3-numpy python3-opencv python3-pil
-      - run: |
+      - uses: actions/cache@v5
+        id: venv-cache
+        with:
+          path: .venv-render
+          key: allblack-render-venv-v2-${{ runner.os }}-${{ hashFiles('allblack/requirements-render.txt') }}
+      - name: Fast dependency setup & engine compile
+        id: setup
+        run: |
+          T0=$(date +%s)
+          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v g++ >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg g++
+          fi
+          if [ ! -x ".venv-render/bin/python" ]; then
+            python3 -m venv .venv-render
+            .venv-render/bin/pip install --no-cache-dir -q -r allblack/requirements-render.txt
+          fi
+          .venv-render/bin/python -c "import numpy, PIL, cv2"
+          T1=$(date +%s)
           bash allblack/engine/build.sh
-          python3 allblack/tools/render.py \
+          T2=$(date +%s)
+          echo "dep_sec=$((T1 - T0))" >> "$GITHUB_OUTPUT"
+          echo "compile_sec=$((T2 - T1))" >> "$GITHUB_OUTPUT"
+          echo "Render env ready: deps=$((T1 - T0))s | compile=$((T2 - T1))s"
+      - name: Render complexity-weighted segment
+        env:
+          OMP_NUM_THREADS: "4"
+        run: |
+          .venv-render/bin/python allblack/tools/render.py \
             --action render \
             --episode "${{ inputs.episode }}" \
             --part "${{ matrix.part }}" \
@@ -101,42 +141,129 @@ jobs:
             --job "${{ matrix.job }}" \
             --start-sec "${{ inputs.start_sec }}" \
             --duration-sec "${{ inputs.duration_sec }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: allblack-${{ inputs.episode }}-${{ matrix.part }}-${{ inputs.version }}-seg-${{ matrix.job }}
-          path: allblack_out/segments/*.mp4
+          path: |
+            allblack_out/segments/*.mp4
+            allblack_out/segments/*.stats.json
           overwrite: true
-          retention-days: 5
+          retention-days: 1
           if-no-files-found: error
 
   merge:
     needs: [validate, render]
+    if: always() && needs.validate.result == 'success' && (needs.render.result == 'success' || needs.validate.outputs.is_recovery == 'true')
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ needs.validate.outputs.sha }}
-      - uses: actions/download-artifact@v4
+
+      - name: Download segments from current run
+        if: needs.validate.outputs.is_recovery == 'false'
+        uses: actions/download-artifact@v7
         with:
           path: allblack_out/segments
           pattern: allblack-${{ inputs.episode }}-*-${{ inputs.version }}-seg-*
           merge-multiple: true
-      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg python3-numpy python3-scipy python3-opencv python3-pil
-      - run: |
-          AUDIO_ARG=""
-          if [ "${{ inputs.include_audio }}" = "true" ] && [ "${{ inputs.part }}" != "both" ] && [ "${{ inputs.part }}" != "all" ]; then
-            CUES="allblack/episodes/${{ inputs.episode }}/${{ inputs.part }}/sound_cues.json"
-            if [ -f "$CUES" ]; then
-              WAV="allblack_out/final/ALLBLACK_${{ inputs.episode }}_${{ inputs.part }}_${{ inputs.version }}_Soundscape.wav"
-              python3 allblack/tools/render_audio.py \
-                --episode "${{ inputs.episode }}" \
-                --part "${{ inputs.part }}" \
-                --version "${{ inputs.version }}" \
-                --out "$WAV"
-              AUDIO_ARG="--audio $WAV"
-            fi
+
+      - name: Download existing segments from recovery_run_id
+        if: needs.validate.outputs.is_recovery == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p allblack_out/segments
+          gh run download "${{ inputs.recovery_run_id }}" \
+            --pattern "allblack-${{ inputs.episode }}-*-${{ inputs.version }}-seg-*" \
+            --dir allblack_out/segments || true
+          find allblack_out/segments -mindepth 2 \( -name "*.mp4" -o -name "*.stats.json" \) -exec mv -f {} allblack_out/segments/ \;
+
+      - uses: actions/cache@v5
+        with:
+          path: .venv-merge
+          key: allblack-merge-venv-v2-${{ runner.os }}-${{ hashFiles('allblack/requirements-merge.txt') }}
+
+      - name: Lightweight merge environment setup (NO OpenCV / NO engine compile needed!)
+        id: deps
+        run: |
+          T0=$(date +%s)
+          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
           fi
-          python3 allblack/tools/render.py \
+          if [ ! -x ".venv-merge/bin/python" ]; then
+            python3 -m venv .venv-merge
+            .venv-merge/bin/pip install --no-cache-dir -q -r allblack/requirements-merge.txt
+          fi
+          .venv-merge/bin/python -c "import numpy, scipy"
+          echo "dep_sec=$(( $(date +%s) - T0 ))" >> "$GITHUB_OUTPUT"
+          echo "Merge env ready in $(( $(date +%s) - T0 ))s"
+
+      - name: Recovery check — regenerate ONLY missing or invalid segments (if any)
+        if: needs.validate.outputs.is_recovery == 'true'
+        env:
+          OMP_NUM_THREADS: "4"
+        run: |
+          REPORT="$(python3 allblack/tools/check_segments.py \
+            --episode "${{ inputs.episode }}" \
+            --part "${{ inputs.part }}" \
+            --quality "${{ inputs.quality }}" \
+            --segments "${{ inputs.segments }}" \
+            --seg-dir allblack_out/segments \
+            --start-sec "${{ inputs.start_sec }}" \
+            --duration-sec "${{ inputs.duration_sec }}")"
+          echo "Recovery inspection: $REPORT"
+          MISSING="$(echo "$REPORT" | python3 -c "import sys,json; print(len(json.load(sys.stdin)['missing']))")"
+          if [ "$MISSING" -gt 0 ]; then
+            echo "Regenerating $MISSING missing/invalid segments..."
+            python3 -m venv .venv-render
+            .venv-render/bin/pip install --no-cache-dir -q -r allblack/requirements-render.txt
+            bash allblack/engine/build.sh
+            echo "$REPORT" | python3 -c "import sys,json; [print(m['part'], m['job']) for m in json.load(sys.stdin)['missing']]" | while read -r PT JB; do
+              .venv-render/bin/python allblack/tools/render.py \
+                --action render \
+                --episode "${{ inputs.episode }}" \
+                --part "$PT" \
+                --version "${{ inputs.version }}" \
+                --quality "${{ inputs.quality }}" \
+                --segments "${{ inputs.segments }}" \
+                --job "$JB" \
+                --start-sec "${{ inputs.start_sec }}" \
+                --duration-sec "${{ inputs.duration_sec }}"
+            done
+          fi
+
+      - name: Render exact frame-locked 48kHz soundscapes & lossless merge
+        id: assemble
+        run: |
+          mkdir -p allblack_out/final
+          T_AUD0=$(date +%s)
+          AUDIO_DIR_ARG=""
+          if [ "${{ inputs.include_audio }}" = "true" ]; then
+            PARTS="${{ inputs.part }}"
+            [ "$PARTS" = "all" ] && PARTS="part1 part2 part3"
+            [ "$PARTS" = "both" ] && PARTS="part1 part2"
+            for PT in $PARTS; do
+              CUES="allblack/episodes/${{ inputs.episode }}/${PT}/sound_cues.json"
+              WAV="allblack_out/final/ALLBLACK_${{ inputs.episode }}_${PT}_${{ inputs.version }}_Soundscape.wav"
+              if [ -f "$CUES" ] && [ ! -f "$WAV" ]; then
+                .venv-merge/bin/python allblack/tools/render_audio.py \
+                  --episode "${{ inputs.episode }}" \
+                  --part "$PT" \
+                  --version "${{ inputs.version }}" \
+                  --quality "${{ inputs.quality }}" \
+                  --start-sec "${{ inputs.start_sec }}" \
+                  --duration-sec "${{ inputs.duration_sec }}" \
+                  --out "$WAV"
+              fi
+            done
+            AUDIO_DIR_ARG="--audio-dir allblack_out/final"
+          fi
+          T_AUD1=$(date +%s)
+
+          T_MRG0=$(date +%s)
+          .venv-merge/bin/python allblack/tools/render.py \
             --action merge \
             --episode "${{ inputs.episode }}" \
             --part "${{ inputs.part }}" \
@@ -145,10 +272,53 @@ jobs:
             --segments "${{ inputs.segments }}" \
             --start-sec "${{ inputs.start_sec }}" \
             --duration-sec "${{ inputs.duration_sec }}" \
-            $AUDIO_ARG
-      - uses: actions/upload-artifact@v4
+            $AUDIO_DIR_ARG
+          T_MRG1=$(date +%s)
+          echo "audio_sec=$((T_AUD1 - T_AUD0))" >> "$GITHUB_OUTPUT"
+          echo "merge_sec=$((T_MRG1 - T_MRG0))" >> "$GITHUB_OUTPUT"
+
+      - name: Upload validated final artifact
+        id: upload
+        uses: actions/upload-artifact@v6
         with:
           name: ALLBLACK-${{ inputs.episode }}-${{ inputs.part }}-${{ inputs.version }}-${{ inputs.quality }}-FINAL
           path: allblack_out/final/*
           overwrite: true
+          retention-days: 14
           if-no-files-found: error
+
+      - name: Safe post-merge cleanup (THIS run intermediate segments only)
+        if: inputs.cleanup_segments == true && needs.validate.outputs.is_recovery == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.name | startswith("allblack-${{ inputs.episode }}-") and contains("-seg-")) | .id' | while read -r AID; do
+              [ -n "$AID" ] && gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/${AID}" || true
+          done
+
+      - name: Write Performance Telemetry Summary
+        run: |
+          python3 - << 'PY'
+          import glob, json, os
+          stats = [json.load(open(p)) for p in sorted(glob.glob("allblack_out/segments/*.stats.json"))]
+          finals = sorted(glob.glob("allblack_out/final/*"))
+          lines = [
+              "## ALLBLACK Production Run Telemetry",
+              f"- **Episode / Part / Version / Quality:** `${{ inputs.episode }}` / `${{ inputs.part }}` / `${{ inputs.version }}` / `${{ inputs.quality }}`",
+              f"- **Merge Dependency Setup:** `${{ steps.deps.outputs.dep_sec }}s`",
+              f"- **Audio Generation:** `${{ steps.assemble.outputs.audio_sec }}s`",
+              f"- **Lossless Merge & Validation:** `${{ steps.assemble.outputs.merge_sec }}s`",
+              "",
+              "### Final Deliverables",
+          ]
+          for fp in finals:
+              lines.append(f"- `{os.path.basename(fp)}` — **{os.path.getsize(fp)/1e6:.2f} MB**")
+          if stats:
+              slow = sorted(stats, key=lambda x: x["render_sec"], reverse=True)[:5]
+              lines += ["", "### Slowest 5 Segments", "| Part | Job | Frames | Range | Render (s) | ms/frame |", "| :--- | :---: | :---: | :---: | :---: | :---: |"]
+              for s in slow:
+                  lines.append(f"| {s['part']} | {s['job']:02d} | {s['frames']} | {s['t_start']:.1f}–{s['t_end']:.1f}s | {s['render_sec']:.1f}s | {s['ms_per_frame']} |")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("\n".join(lines) + "\n")
+          PY

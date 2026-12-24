@@ -1,16 +1,25 @@
 {
   "episode": "ep001",
   "part": "part1",
-  "version": "2.0.0",
-  "required_engine_version": "1.0.1",
-  "required_asset_version": "1.0.0",
-  "width": 1920,
-  "height": 1080,
+  "version": "3.0.0",
+  "audio_duration_sec": 269.66,
+  "hold_sec": 2.5,
+  "duration_sec": 272.16,
   "fps": 30,
+  "total_frames": 8165,
   "crf": 16,
-  "pix_fmt": "yuv420p",
-  "duration_sec": 269.66,
-  "total_frames": 8090,
-  "default_segments": 20,
-  "seed": 20050501
+  "required_engine_version": "2.0.0",
+  "required_asset_version": "1.1.0",
+  "complexity_windows": [
+    [
+      0,
+      210,
+      1.0
+    ],
+    [
+      210,
+      272.16,
+      1.55
+    ]
+  ]
 }
