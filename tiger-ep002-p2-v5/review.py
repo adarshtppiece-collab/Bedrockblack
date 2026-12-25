@@ -13,7 +13,7 @@ def piece(item):
  name=f'{tmp}/{i:02d}.mp4'
  print('Review',i+1,'of',len(steps),'cue',k,flush=True)
  with sp.Popen(['./film',str(w),str(fps),str(n),str(m)],stdout=sp.PIPE) as f:
-  run('ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{w}x{w*9//16}','-framerate',str(fps),'-i','-','-c:v','libx264','-threads','1','-crf','19','-preset','veryfast','-pix_fmt','yuv520p',name,stdin=f.stdout)
+  run('ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{w}x{w*9//16}','-framerate',str(fps),'-i','-','-c:v','libx264','-threads','1','-crf','19','-preset','veryfast','-pix_fmt','yuv420p',name,stdin=f.stdout)
   if f.wait():raise RuntimeError('frame render failed')
  return (name,n/fps,(m-n)/fps)
 with tempfile.TemporaryDirectory() as tmp:
