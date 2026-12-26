@@ -21,7 +21,7 @@ if [[ "${INCLUDE_NARRATION:-false}" == true ]]; then
   fi
 fi
 
-exact_dur=$(python3 -c 'print(f"{int(open(\"frames.txt\").read())/30:.6f}")')
+exact_dur=$(python3 -c 'print("%.6f" % (int(open("frames.txt").read()) / 30))')
 
 if [[ "${SPACE_SOUND:-true}" == true ]]; then
   test -s titan_sound.wav
