@@ -1,0 +1,139 @@
+name: WHITE HOLE EP002 Titan Part 1 V4
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Output
+        type: choice
+        required: true
+        options:
+          - Full 1080p
+          - Motion review
+        default: Full 1080p
+      space_sound:
+        description: Generated Titan atmospheric ambience and effects
+        type: boolean
+        default: true
+      narration:
+        description: Mix narration.mp3, .m4a or .wav from the Titan folder (full film only)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: write
+defaults:
+  run:
+    shell: bash
+    working-directory: titan-ep002-p1-v1
+jobs:
+  review:
+    if: inputs.mode == 'Motion review'
+    name: Review key shots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: titan-ep002-p1-v1
+      - name: Setup, Draco-decompress official GLBs & render review
+        env:
+          SPACE_SOUND: ${{ inputs.space_sound }}
+        run: |
+          bash setup.sh
+          bash build
+          if [[ "$SPACE_SOUND" == true ]]; then python3 sound.py; fi
+          python3 review.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: WHITE_HOLE-Titan-EP002-P1-V4-Review
+          path: |
+            titan-ep002-p1-v1/WHITE_HOLE_EP002_Part1_V1_Samples.mp4
+            titan-ep002-p1-v1/timeline.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+  render:
+    if: inputs.mode == 'Full 1080p'
+    name: Render segment ${{ matrix.segment }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        segment: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: titan-ep002-p1-v1
+      - name: Setup, Draco-decompress official GLBs & render (multi-core)
+        env:
+          INCLUDE_NARRATION: ${{ inputs.narration }}
+        run: |
+          if [[ "$INCLUDE_NARRATION" == true && ! -s narration.mp3 && ! -s narration.wav && ! -s narration.m4a ]]; then
+            echo "Missing narration in Titan folder"; exit 1
+          fi
+          bash setup.sh
+          bash build
+          tail -2 cues.log
+          total=$(cat frames.txt)
+          i=${{ matrix.segment }}
+          start=$((total*i/16))
+          end=$((total*(i+1)/16))
+          output="p$(printf %02d "$i").mp4"
+          echo "Frames $start to $((end-1)) on $(nproc) cores"
+          bash render.sh 1920 30 "$start" "$end" "$output"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$output")" = "$((end-start))"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: titan-p1-v4-segment-${{ matrix.segment }}
+          path: titan-ep002-p1-v1/p*.mp4
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+  assemble:
+    name: Assemble master & auto-cleanup
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: titan-ep002-p1-v1
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: titan-p1-v4-segment-*
+          path: titan-ep002-p1-v1/parts
+          merge-multiple: true
+      - name: Verify frames and mix audio
+        env:
+          SPACE_SOUND: ${{ inputs.space_sound }}
+          INCLUDE_NARRATION: ${{ inputs.narration }}
+        run: |
+          bash setup.sh
+          python3 clock.py > cues.log
+          if [[ "$SPACE_SOUND" == true ]]; then python3 sound.py; fi
+          bash assemble.sh parts WHITE_HOLE_EP002_Part1_Titan_V4.mp4 16
+          expected=$(cat frames.txt)
+          actual=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 WHITE_HOLE_EP002_Part1_Titan_V4.mp4)
+          echo "Expected frames: $expected | Actual frames: $actual"
+          test "$actual" = "$expected"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: WHITE_HOLE-Titan-EP002-P1-V4-Full
+          path: |
+            titan-ep002-p1-v1/WHITE_HOLE_EP002_Part1_Titan_V4.mp4
+            titan-ep002-p1-v1/timeline.json
+            titan-ep002-p1-v1/HANDOFF.md
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+      - name: Auto-delete intermediate segment artifacts
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '.artifacts[] | select(.name | startswith("titan-p1-v4-segment-")) | .id'); do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true
+          done

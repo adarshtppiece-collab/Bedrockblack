@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -e
+python3 preprocess_assets.py
+python3 clock.py > cues.log
+g++ -std=c++17 -O3 -march=native -ffast-math -Wno-narrowing film.cpp -l:libcairo.so.2 -o film
