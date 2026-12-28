@@ -108,9 +108,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: WHITE_HOLE_EP002_Part2_Titan_V5_FINAL
-          path: |
-            titan-ep002-p2-v5/WHITE_HOLE_EP002_Part2_Titan_V5.mp4
-            titan-ep002-p2-v5/video_only.mp4
+          path: 'titan-ep002-p2-v5/WHITE_HOLE_EP002_Part2_Titan_V5.mp4'
           retention-days: 14
       - name: Safe automatic deletion of intermediate segment artifacts (ONLY after verified final upload)
         if: ${{ success() && !inputs.skip_render }}
