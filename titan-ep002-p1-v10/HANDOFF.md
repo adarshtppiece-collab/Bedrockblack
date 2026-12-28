@@ -1,0 +1,4 @@
+# WHITE HOLE • Titan Part 1 V10
+Review candidate. Production awaits approval. See README.md for workflow and installation and SCIENCE_NOTES.md for reconstruction limits. No voice file included. Keep timestamps.txt unchanged. clock.py creates the transcript and timeline. director.inc and extra.inc control motion, titles.inc controls overlays, film.cpp renders each absolute frame. Preserve opening.inc, both checksum manifests and continuity_reference.bgra. Assets are packaged locally. See CREDITS.md.
+
+At 30 fps the final visible frame is index 16597. The 1080p renderer pins it to the embedded Part 2 reference. If the next part changes, compare the boundary again. This package does not edit Parts 2 or 3. Next task is viewing the full preview, especially 01:09–01:29, 02:05–02:15 and 04:20–04:42.

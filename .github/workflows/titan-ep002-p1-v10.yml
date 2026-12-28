@@ -1,0 +1,135 @@
+name: WHITE HOLE EP002 Titan Part 1 V10
+
+on:
+  workflow_dispatch:
+    inputs:
+      preview_approved:
+        description: Confirm full 30 FPS preview has been approved
+        type: boolean
+        default: false
+      skip_render:
+        description: 'Merge-recovery only (reuse existing segments from a previous run)'
+        required: false
+        default: false
+        type: boolean
+      source_run_id:
+        description: 'Previous workflow run ID containing segment artifacts (only if skip_render=true)'
+        required: false
+        default: ''
+        type: string
+      include_sound:
+        description: 'Generate and mux procedural Titan soundscape (true/false)'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  render:
+    if: ${{ inputs.preview_approved && !inputs.skip_render }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        seg: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build & media dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq g++ libcairo2-dev ffmpeg fonts-dejavu-core python3-numpy
+      - name: Build engine & render segment ${{ matrix.seg }}
+        working-directory: titan-ep002-p1-v10
+        run: |
+          set -euo pipefail
+          bash build
+          TOTAL=$(cat frames.txt)
+          SEG=${{ matrix.seg }}
+          S=$(( TOTAL * SEG / 16 ))
+          E=$(( TOTAL * (SEG + 1) / 16 ))
+          OUT=$(printf "seg_%02d.mp4" "$SEG")
+          bash render.sh 1920 30 "$S" "$E" "$OUT"
+      - name: Upload segment ${{ matrix.seg }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: titan-p1-v10-seg-${{ matrix.seg }}
+          path: titan-ep002-p1-v10/seg_*.mp4
+          retention-days: 3
+
+  assemble:
+    needs: render
+    if: ${{ always() && inputs.preview_approved && (needs.render.result == 'success' || inputs.skip_render) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg & python3-numpy
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core python3-numpy
+      - name: Validate recovery input
+        env:
+          RECOVERY: ${{ inputs.skip_render }}
+          SOURCE: ${{ inputs.source_run_id }}
+        run: |
+          if [[ "$RECOVERY" == true ]]; then [[ "$SOURCE" =~ ^[0-9]+$ ]] || { echo "source_run_id required"; exit 1; }; fi
+      - name: Download all 16 segments (current run or recovery run)
+        uses: actions/download-artifact@v4
+        with:
+          pattern: titan-p1-v10-seg-*
+          merge-multiple: true
+          path: titan-ep002-p1-v10/segs
+          run-id: ${{ inputs.skip_render && inputs.source_run_id || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Assemble and strictly verify output
+        working-directory: titan-ep002-p1-v10
+        env:
+          INCLUDE_SOUND: ${{ inputs.include_sound }}
+        run: |
+          set -euo pipefail
+          TOTAL=$(cat frames.txt)
+          : > segs/list.txt
+          for ((i=0;i<16;i++)); do
+            base=$(printf "seg_%02d.mp4" "$i")
+            f="segs/$base"
+            test -s "$f"
+            expected=$(( TOTAL*(i+1)/16 - TOTAL*i/16 ))
+            actual=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$f")
+            fmt=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$f")
+            [[ "$actual" == "$expected" && "$fmt" == "1920,1080,30/1" ]]
+            printf "file '%s'\n" "$base" >> segs/list.txt
+          done
+          ffmpeg -loglevel error -y -f concat -safe 0 -i segs/list.txt -c copy -movflags +faststart video_only.mp4
+          if [[ "$INCLUDE_SOUND" == true ]]; then
+            python3 sound.py
+            test -s titan_sound.wav
+            EXACT_DUR=$(python3 -c 'print("%.6f" % (int(open("frames.txt").read()) / 30.0))')
+            ffmpeg -loglevel error -y -i video_only.mp4 -i titan_sound.wav               -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k               -af "apad,atrim=0:${EXACT_DUR}" -movflags +faststart               WHITE_HOLE_EP002_Part1_Titan_V10.mp4
+          else
+            cp video_only.mp4 WHITE_HOLE_EP002_Part1_Titan_V10.mp4
+          fi
+          EXPECTED=$(cat frames.txt)
+          ACTUAL=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 WHITE_HOLE_EP002_Part1_Titan_V10.mp4)
+          RES=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x WHITE_HOLE_EP002_Part1_Titan_V10.mp4)
+          echo "Verified frames: $ACTUAL / $EXPECTED | Resolution: $RES"
+          test "$ACTUAL" = "$EXPECTED"
+          test "$RES" = "1920x1080"
+          ffmpeg -v error -i WHITE_HOLE_EP002_Part1_Titan_V10.mp4 -f null -
+      - name: Upload final production video (single MP4)
+        uses: actions/upload-artifact@v4
+        with:
+          name: WHITE_HOLE_EP002_Part1_Titan_V10_FINAL
+          path: |
+            titan-ep002-p1-v10/WHITE_HOLE_EP002_Part1_Titan_V10.mp4
+          retention-days: 14
+      - name: Safe automatic deletion of intermediate segment artifacts (ONLY after verified final upload)
+        if: ${{ success() && !inputs.skip_render }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '.artifacts[] | select(.name | startswith("titan-p1-v10-seg-")) | .id' |           while read -r AID; do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$AID" || true
+          done

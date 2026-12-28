@@ -1,0 +1,5 @@
+# V10 local validation
+- Source timestamps matched the supplied file. 1,596 tokens. Last token ends at 553.240 seconds. Rounding up to a complete frame gives 16,598 frames or 553.267 seconds.
+- Preview rendered from native C++ in 64 local ranges, 640×360 H.264 30 fps with AAC effects only. Complete decode and adjacent decoded video frame checksum comparison found no consecutive duplicates. Low motion still occurs during tracking and on the final horizon. Reviewed selected contact sheets including release, entry, deployment, approach, collapse and canyon. This is not a manual real-time review of every frame.
+- Isolated frames 2337, 8123 and 16597 matched short sequential renders at 640. The final two 1080p BGRA frames differed by mean absolute byte value 0.00690 on a 255 scale. The final frame is explicitly pinned to the supplied reference. Actual Part 2 video and narration were not supplied for this test.
+- Original opening.inc and asset checksums passed. Workflow parsed locally. Installation tested with a local Git remote and duplicate-style ZIP filename. Live GitHub jobs and full 1080p production render remain untested. Review before production.

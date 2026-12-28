@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+sha256sum -c ASSET_SHA256SUMS
+sha256sum -c APPROVED_HUYGENS_SHA256
+python3 clock.py > cues.log
+g++ -std=c++17 -O3 -march=native -Wno-narrowing film.cpp -l:libcairo.so.2 -o film
