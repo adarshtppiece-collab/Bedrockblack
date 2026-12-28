@@ -1,0 +1,5 @@
+# WHITE HOLE — EP002 Titan Part 1 V8 — Production & Continuity Handoff
+- **Protected Assets:** `opening.inc` (`APPROVED_HUYGENS_SHA256`), `huygens.bin`, `cassini.bin`, and all 15 binary assets in `ASSET_SHA256SUMS` are verified byte-identical to V6/V7. The approved golden disk, exposed Huygens probe, landed geometry, and sequential parachute staging are untouched.
+- **Authoritative Timing:** `timestamps.txt` (`white_hole_v2p1f_timestamps.txt`), `553.240 s` narration (`16,598` frames @ 30 FPS, `553.267 s`).
+- **Part 2 V5 Continuity (Verified at 1920x1080):** Frame `16597` matches `continuity_reference.bgra` byte-for-byte (`True`), with frame `16596 -> 16597` step difference `0.0115 / 255` (zero seam or brightness jump). Parts 2 V5 and 3 V2 are untouched.
+- **Workflow:** `WHITE HOLE EP002 Titan Part 1 V8` (`.github/workflows/titan-ep002-p1-v8.yml`), 16 parallel segments, `1920x1080 @ 30 FPS`, H.264 `CRF 17` `yuv420p`, optional procedural sound (`SPACE_SOUND`) and narration (`INCLUDE_NARRATION`), merge-recovery (`skip_render` + `source_run_id`), and safe artifact cleanup only after verified final upload.
