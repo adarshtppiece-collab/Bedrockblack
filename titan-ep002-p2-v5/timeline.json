@@ -1,0 +1,356 @@
+[
+  {
+    "start": 0.0,
+    "end": 6.72,
+    "action": "Vid opening",
+    "whisper": " The narrow channel of vid flumina opens into an expansive liquid, stretching far beyond the horizon"
+  },
+  {
+    "start": 6.72,
+    "end": 23.92,
+    "action": "Ligeia coast",
+    "whisper": ". This is Legia Mare. Covering approximately 126,000 square kilometers, it is larger than Lake Superior and Lake Huron combined. More than 2,000 kilometers of irregular coastlines surround a sea made predominantly of liquid methane."
+  },
+  {
+    "start": 23.92,
+    "end": 31.26,
+    "action": "surface skim",
+    "whisper": " From 20 meters above the surface, it resembles an enormous sheet of black glass. During several observations,"
+  },
+  {
+    "start": 31.26,
+    "end": 38.32,
+    "action": "Cassini pass",
+    "whisper": " Cassini's radar detected remarkably smooth surfaces, with estimated roughness measured in millimeters or less."
+  },
+  {
+    "start": 38.32,
+    "end": 56.42,
+    "action": "approach the bays",
+    "whisper": " For a world with a substantial atmosphere, Titan seas appeared unusually calm. Yet the surrounding coastline tells a different story. Deeply indented bays cut into the frozen landscape. Flooded river valleys extend inland, forming intricate networks of channels and peninsulas."
+  },
+  {
+    "start": 56.42,
+    "end": 64.24,
+    "action": "aerial shoreline",
+    "whisper": " In June 2024, researchers at MIT published a study comparing different mechanisms that could have shaped these shorelines."
+  },
+  {
+    "start": 64.24,
+    "end": 70.0,
+    "action": "uniform retreat",
+    "whisper": " Uniform erosion gradually wears away exposed material, regardless of its orientation."
+  },
+  {
+    "start": 70.0,
+    "end": 85.86,
+    "action": "wave erosion",
+    "whisper": " Wave-driven erosion behaves differently. Coastlines facing large expanses of open liquid experience greater exposure, while sheltered bays remain comparatively protected. Over thousands of years, these differences produce distinctive geographical patterns."
+  },
+  {
+    "start": 85.86,
+    "end": 103.76,
+    "action": "exposed promontories",
+    "whisper": " Of the mechanisms investigated, wave-driven erosion offered a particularly compelling match for the shape Cassini observed. Titan seas may be calm during certain seasons, yet powerful enough at other times to reshape entire coastlines. But waves are not the only evidence of activity."
+  },
+  {
+    "start": 103.76,
+    "end": 130.88,
+    "action": "radar change",
+    "whisper": " In July 2013, Cassini detected an unusual bright feature within Legia Mare. Earlier radar images showed nothing at that location. Subsequent observations revealed changes in its shape and brightness. Eventually, the feature disappeared. Scientists nicknamed these temporary formations \"magic islands.\" Their brightness did not mean they emitted light. Something had changed the way the sea reflected Cassini's radar signals."
+  },
+  {
+    "start": 130.88,
+    "end": 141.71,
+    "action": "haze ascent",
+    "whisper": " One possible explanation begins high above the surface, inside Titan's atmosphere. Sunlight, interacting with methane and nitrogen, produces complex organic compounds."
+  },
+  {
+    "start": 141.71,
+    "end": 148.4,
+    "action": "grains settling",
+    "whisper": " These particles gradually descend through the haze, accumulating across the landscape and falling into the northern seas."
+  },
+  {
+    "start": 148.4,
+    "end": 159.36,
+    "action": "drift at meniscus",
+    "whisper": " In January 2024, planetary scientists Shinting Yu and her colleagues investigated whether accumulated organic material could form temporary floating structures."
+  },
+  {
+    "start": 159.36,
+    "end": 165.04,
+    "action": "dense grains sink",
+    "whisper": " Most solid organic particles would struggle to remain afloat in Titan's liquid hydrocarbons."
+  },
+  {
+    "start": 165.04,
+    "end": 169.86,
+    "action": "accumulation",
+    "whisper": " But when enough particles accumulate, they may form irregular aggregates containing"
+  },
+  {
+    "start": 169.86,
+    "end": 175.44,
+    "action": "porous macro",
+    "whisper": " networks of microscopic cavities, resembling the porous structure of volcanic pumice."
+  },
+  {
+    "start": 175.44,
+    "end": 180.8,
+    "action": "trapped gas",
+    "whisper": " Gas trapped within those cavities could temporarily reduce the aggregate's effective density."
+  },
+  {
+    "start": 180.8,
+    "end": 188.24,
+    "action": "afloat",
+    "whisper": " For a time, the structure remains near the surface, presenting an irregular target capable of scattering radar signals."
+  },
+  {
+    "start": 188.24,
+    "end": 197.47,
+    "action": "infiltration",
+    "whisper": " As liquid gradually penetrates its internal pores, the trapped gas escapes. The aggregate becomes denser, eventually losing its buoyancy and"
+  },
+  {
+    "start": 197.47,
+    "end": 203.04,
+    "action": "sinking",
+    "whisper": " sinking. An apparent island disappears without leaving a permanent geographical feature."
+  },
+  {
+    "start": 203.04,
+    "end": 216.72,
+    "action": "dissolved nitrogen",
+    "whisper": " Another explanation requires no solid material at all. Titan's seas contain dissolved nitrogen. Changes in temperature, pressure, or liquid composition can alter how much nitrogen the liquid is capable of holding."
+  },
+  {
+    "start": 216.72,
+    "end": 224.66,
+    "action": "nucleation",
+    "whisper": " Laboratory experiments have demonstrated that under certain conditions, nitrogen can escape from liquid hydrocarbons and form bubbles."
+  },
+  {
+    "start": 224.66,
+    "end": 228.88,
+    "action": "rising bubbles",
+    "whisper": " As these bubbles rise, they disturb the otherwise smooth surface."
+  },
+  {
+    "start": 228.88,
+    "end": 239.12,
+    "action": "surface disturbances",
+    "whisper": " A sufficiently concentrated region of bubbles could produce a temporary increase in radar brightness. Once the bubbles disperse, the sea returns to its previous appearance."
+  },
+  {
+    "start": 239.12,
+    "end": 250.16,
+    "action": "calm sea",
+    "whisper": " Neither explanation has been conclusively established. Both suggest that beneath Titan's seemingly motionless seas, physical and chemical processes may be constantly at work."
+  },
+  {
+    "start": 250.16,
+    "end": 261.2,
+    "action": "polar aerial",
+    "whisper": " The liquid itself holds another surprise. Before Cassini investigated these northern basins, scientists expected substantial quantities of ethane to accumulate on Titan's surface."
+  },
+  {
+    "start": 261.2,
+    "end": 269.76,
+    "action": "flyby",
+    "whisper": " But during a flyby in 2013, the spacecraft transmitted radar pulses toward Lijaya Mare and received two distinct reflections."
+  },
+  {
+    "start": 269.76,
+    "end": 272.16,
+    "action": "surface echo",
+    "whisper": " The first came from the liquid surface."
+  },
+  {
+    "start": 272.16,
+    "end": 274.24,
+    "action": "floor echo",
+    "whisper": " The second came from the seabed."
+  },
+  {
+    "start": 274.24,
+    "end": 283.76,
+    "action": "echo delay",
+    "whisper": " The interval between these echoes allowed scientists to calculate the depth of the sea. The strength of the returning signal also revealed something about its composition."
+  },
+  {
+    "start": 283.76,
+    "end": 299.36,
+    "action": "transmission",
+    "whisper": " The liquid absorbed remarkably little radar energy. These measurements supported a sea dominated by methane, with relatively small quantities of ethane and other dissolved substances. For radar, Lijaya Mare was extraordinarily transparent."
+  },
+  {
+    "start": 299.36,
+    "end": 309.76,
+    "action": "optical surface",
+    "whisper": " Visible light is a different matter. No spacecraft has ever explored beneath Titan's liquid surface, and the precise appearance of its underwater environment remains unknown."
+  },
+  {
+    "start": 309.76,
+    "end": 314.72,
+    "action": "submerged reconstruction",
+    "whisper": " Any journey into these depths is necessarily a scientific reconstruction."
+  },
+  {
+    "start": 314.72,
+    "end": 328.08,
+    "action": "rippled window",
+    "whisper": " As the surface recedes overhead, the already weakened sunlight would gradually diminish. Titan receives only a fraction of the sunlight reaching Earth, and much of that illumination is scattered by its thick atmospheric haze."
+  },
+  {
+    "start": 328.08,
+    "end": 334.08,
+    "action": "suspended grains",
+    "whisper": " Beneath the liquid, available light would depend on its composition, suspended material, and depth."
+  },
+  {
+    "start": 334.08,
+    "end": 348.88,
+    "action": "shelf descent",
+    "whisper": " The pressure increases with every meter of descent, but far more slowly than in Earth's oceans. Liquid methane has less than half the density of water. Combined with Titan's weaker gravity, this produces a remarkably small pressure increase."
+  },
+  {
+    "start": 348.88,
+    "end": 356.96,
+    "action": "pressure depth",
+    "whisper": " At a depth of 100 meters, the additional pressure would be comparable to descending approximately 6 meters into an ocean on Earth."
+  },
+  {
+    "start": 356.96,
+    "end": 364.48,
+    "action": "deep floor approach",
+    "whisper": " Cassini's measurements revealed that parts of Lijaya Mare reached approximately 160 to 170 meters deep."
+  },
+  {
+    "start": 364.48,
+    "end": 371.84,
+    "action": "scale model",
+    "whisper": " The entire 50-story skyscraper that could fit inside vid-fluminous canyon would almost disappear beneath this sea."
+  },
+  {
+    "start": 371.84,
+    "end": 377.92,
+    "action": "sediment basin",
+    "whisper": " At the bottom lies another potential destination for the organic material produced in Titan's atmosphere."
+  },
+  {
+    "start": 377.92,
+    "end": 392.0,
+    "action": "settling grains",
+    "whisper": " Particles that fail to dissolve or remain afloat can gradually settle through the liquid, accumulating across the basin. Radar observations are consistent with a relatively smooth seabed, potentially covered by fine organic sediment."
+  },
+  {
+    "start": 392.0,
+    "end": 402.8,
+    "action": "ice outcrops",
+    "whisper": " Beneath these deposits, the underlying crust is expected to consist largely of water ice. At Titan's surface temperature, water ice behaves like solid geological rock."
+  },
+  {
+    "start": 402.8,
+    "end": 420.96,
+    "action": "inland valleys",
+    "whisper": " Methane occupies the role that liquid water plays on Earth, flowing through valleys, collecting in basins, and interacting with a frozen landscape. The chemistry is different. The geography is strangely familiar. Yet, Lijaya Mare represents only a fraction of Titan's northern liquid reserves."
+  },
+  {
+    "start": 420.96,
+    "end": 428.48,
+    "action": "crossing",
+    "whisper": " Beyond its southwestern coastline, a network of channels and flooded valleys leads toward a much larger body of liquid."
+  },
+  {
+    "start": 428.48,
+    "end": 435.76,
+    "action": "Kraken",
+    "whisper": " Kraken Mare Spanning roughly half a million square kilometers, Kraken is larger than Earth's caspian sea."
+  },
+  {
+    "start": 435.76,
+    "end": 444.08,
+    "action": "narrow passage",
+    "whisper": " Its enormous northern and southern basins are connected by a narrow passage known as selden freedom, sometimes called the throat of Kraken."
+  },
+  {
+    "start": 444.08,
+    "end": 461.52,
+    "action": "orbit model",
+    "whisper": " Here, the gravitational influence of Saturn becomes particularly important. Titan completes an orbit around Saturn approximately every 16 Earth days. Because that orbit is slightly elliptical, the strength and distribution of Saturn's tidal influence change throughout the orbital cycle."
+  },
+  {
+    "start": 461.52,
+    "end": 477.92,
+    "action": "flowing strait",
+    "whisper": " These variations can drive liquid between Kraken's interconnected basins. Models suggest that tidal currents could become concentrated within narrow passages such as selden freedom, potentially transporting sediment and contributing to the gradual erosion of the surrounding ice."
+  },
+  {
+    "start": 477.92,
+    "end": 491.36,
+    "action": "bank current",
+    "whisper": " An alien sea, hundreds of millions of kilometers from Earth, may possess currents and tides governed by the same fundamental physics as our own oceans, but its greatest mystery lies beneath the surface."
+  },
+  {
+    "start": 491.36,
+    "end": 502.03,
+    "action": "Cassini T104",
+    "whisper": " In August 2014, during Cassini's T-104 flyby, the spacecraft collected radar measurements over a northern inlet of Kraken Mare, known as Mare Sinus."
+  },
+  {
+    "start": 502.03,
+    "end": 510.48,
+    "action": "Moray echo",
+    "whisper": " Here, the radar detected a recognizable reflection from the seabed. The measurements revealed depths reaching approximately 85 meters."
+  },
+  {
+    "start": 510.48,
+    "end": 514.32,
+    "action": "shelf edge",
+    "whisper": " Beyond this inlet, however, the results changed dramatically."
+  },
+  {
+    "start": 514.32,
+    "end": 522.48,
+    "action": "no echo",
+    "whisper": " Across parts of Kraken's main basin, Cassini detected reflections from the liquid surface, but no identifiable echo from the bottom."
+  },
+  {
+    "start": 522.48,
+    "end": 536.4,
+    "action": "attenuation",
+    "whisper": " The absence of a returning signal presented scientists with two possibilities, either the liquid absorbed too much radar energy for the seabed reflection to remain detectable, or the basin extended beyond the effective reach of the instrument."
+  },
+  {
+    "start": 536.4,
+    "end": 552.24,
+    "action": "descent estimate",
+    "whisper": " Using measurements from Mare Sinus and estimates of radar attenuation, researchers led by Valerio Poggioli calculated that parts of Kraken's central basin could extend to depths of at least 300 meters. That is nearly a thousand feet beneath the surface."
+  },
+  {
+    "start": 552.24,
+    "end": 562.96,
+    "action": "paired scale models",
+    "whisper": " Two 50-story buildings stacked vertically would still be comparable to the estimated depth of this enormous reservoir, but 300 meters is not a confirmed measurement of the bottom."
+  },
+  {
+    "start": 562.96,
+    "end": 580.16,
+    "action": "unknown depth",
+    "whisper": " The actual depth remains unknown. Somewhere beneath this vast expanse of methane and ethane lies a landscape that no camera has photographed and no spacecraft has reached. Its precise contours, sediment distribution, and geological formations remain concealed."
+  },
+  {
+    "start": 580.16,
+    "end": 586.96,
+    "action": "reconstructed floor",
+    "whisper": " A reconstruction can suggest what that environment might look like, but Cassini's instruments could not reveal it directly."
+  },
+  {
+    "start": 586.96,
+    "end": 597.44,
+    "action": "ice crust",
+    "whisper": " And beneath the deepest hydrocarbon basins lies something potentially even more extraordinary. The frozen crust of Titan is not necessarily the end of its liquid world."
+  }
+]

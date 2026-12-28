@@ -1,0 +1,2 @@
+# V5
+Replaced old cue schedule, director, diagrams and title sequence. Added water.inc for projected grains, bubbles, haze and terrain details. Revised motion.inc and film.cpp for shore retreat, scattering, matched opening and absolute-time shot transitions. Preserved assets, 16-way partition, merge recovery and optional audio bed. Retimed sound.py. Added opening reference and Part 3 export. See QC_REPORT.md.

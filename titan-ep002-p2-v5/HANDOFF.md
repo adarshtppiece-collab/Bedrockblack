@@ -1,0 +1,6 @@
+# Titan handoff
+Part 1 V6 ends on frame 11054. The raw 1080p frame in join.bgra is used for step zero at production size. The low resolution opening uses matching camera and Part 1 material. Refresh the reference if Part 1 changes. The renderer uses world coordinates for each shot with absolute time, cuts and brief dissolves between scales. See timeline.json for anchored shot cues and raw Whisper text. clock.py checks all cue anchors. Source timing ends at 597.440. Leave the 27 ms production frame rounding intact.
+
+Part 3 starts from continuity_last_frame.png and final_state_p3.json. Use the last director branch with T=17923/30, including procedural noise, sediment and lights. Extend the time function for P3. Keep the floor hypothetical. All scene geography except the credited radar images is interpretive. Orbit and sonar-like radar wavefronts are illustrations with altered scales. Material accumulation and bubble motion are procedural, with no hydrodynamic solver. Scale-model shots use the inherited skyscraper. Visual comparisons and pressure discussion use narration with minimal labels. No camera directions are spoken by the engine.
+
+Next task is editorial preview review, then correct the voice comparison and perform a new sync check before triggering production.
