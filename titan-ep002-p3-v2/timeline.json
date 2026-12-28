@@ -1,0 +1,272 @@
+[
+  {
+    "start": 0,
+    "end": 6.74,
+    "action": "Seabed continuation",
+    "whisper": " The Nith Titan's deepest hydrocarbon seas lies a material that would be instantly recognizable on Earth."
+  },
+  {
+    "start": 6.74,
+    "end": 22.24,
+    "action": "Water-ice",
+    "whisper": " Water. At minus 179 degrees Celsius, however, water forms the rigid foundation of an entire landscape. It supports mountains, confines rivers, and provides the geological bedrock beneath Titan's northern seas."
+  },
+  {
+    "start": 22.24,
+    "end": 29.69,
+    "action": "Inside Titan",
+    "whisper": " Deeper inside the moon, temperatures gradually increase, while the weight of the overlying ice creates enormous pressure."
+  },
+  {
+    "start": 29.69,
+    "end": 39.98,
+    "action": "Earlier ocean model",
+    "whisper": " For more than a decade, scientists believed that somewhere beneath this frozen crust lay a continuous ocean of liquid water, completely surrounding Titan's deeper interior."
+  },
+  {
+    "start": 39.98,
+    "end": 45.9,
+    "action": "Orbital tides",
+    "whisper": " The evidence came from something Cassini could measure without ever touching the surface. Gravity."
+  },
+  {
+    "start": 45.9,
+    "end": 58.05,
+    "action": "Orbital motion",
+    "whisper": " Titan completes an orbit around Saturn approximately every 16 Earth days. Because its orbit is slightly elliptical, the gravitational forces acting across the moon change throughout each revolution."
+  },
+  {
+    "start": 58.05,
+    "end": 63.38,
+    "action": "Tidal deformation",
+    "whisper": " These forces repeatedly deform Titan, altering its shape and gravitational field."
+  },
+  {
+    "start": 63.38,
+    "end": 83.45,
+    "action": "Cassini radio tracking",
+    "whisper": " During close flybys, Cassini transmitted radio signals back to Earth. Small changes in the spacecraft's velocity produced measurable shifts in the frequency of those signals. By analyzing these variations, scientists discovered that Titan was deforming considerably more than expected from early models of a completely solid moon."
+  },
+  {
+    "start": 83.45,
+    "end": 101.54,
+    "action": "Earlier ocean explanation",
+    "whisper": " A global underground ocean offered a convincing explanation. A continuous liquid layer would mechanically separate the outer ice shell from the deeper interior, allowing the shell to deform more readily under Saturn's gravitational influence. But the magnitude of this deformation was only part of the evidence."
+  },
+  {
+    "start": 101.54,
+    "end": 120.42,
+    "action": "Tidal lag",
+    "whisper": " Its timing contained another important piece of information. Materials do not necessarily respond to external forces instantaneously. Some continue deforming even as the forces acting upon them begin to change. This delay reveals how mechanical energy is being absorbed and converted into heat."
+  },
+  {
+    "start": 120.42,
+    "end": 135.49,
+    "action": "2025 reanalysis",
+    "whisper": " In December 2025, researchers led by Flavio Petrika at NASA's Jet Propulsion Laboratory published a new analysis of Cassini's radio tracking measurements in the journal Nature. Their calculations indicated that Titan was dissipating approximately"
+  },
+  {
+    "start": 135.49,
+    "end": 166.37,
+    "action": "Tidal dissipation",
+    "whisper": " three to four terawatts of energy through tidal deformation. Trillions of jewels of energy were being converted into heat every second. The result presented a fundamental problem for the conventional ocean model. A continuous liquid layer would reduce the transmission of tidal stresses into the deeper interior, making it difficult to explain the enormous amount of energy being dissipated. Titan needed an interior capable of deforming substantially, while simultaneously generating considerable internal heat."
+  },
+  {
+    "start": 166.37,
+    "end": 175.46,
+    "action": "Proposed slush interior",
+    "whisper": " The researchers identified a configuration that could satisfy both conditions without requiring a global ocean. Its principal component was ice."
+  },
+  {
+    "start": 175.46,
+    "end": 183.14,
+    "action": "Molecular packing",
+    "whisper": " Under ordinary atmospheric pressure, water molecules formed the familiar crystal and structure found in glaciers and frozen lakes"
+  },
+  {
+    "start": 183.14,
+    "end": 201.85,
+    "action": "Pressure",
+    "whisper": ". Under extreme pressure, however, those molecules reorganized into different arrangements. Some occupy considerably less volume than ordinary ice and become denser than liquid water. Hundreds of kilometers beneath Titan's surface, conditions could support several of these unusual crystalline phases, including"
+  },
+  {
+    "start": 201.85,
+    "end": 204.02,
+    "action": "Ice V and VI",
+    "whisper": " ice-five and ice-six."
+  },
+  {
+    "start": 204.02,
+    "end": 217.14,
+    "action": "Ice flow",
+    "whisper": " Although predominantly solid, warm ice can gradually deform and flow over geological time scales. Repeated tidal stresses could maintain extensive regions of this high-pressure ice near their melting temperatures."
+  },
+  {
+    "start": 217.14,
+    "end": 232.18,
+    "action": "Interstitial liquid",
+    "whisper": " Liquid water may accumulate between crystals, forming pockets and networks of partially melted material. Instead of a single underground ocean, Titan could contain an enormous interior of slowly-deforming ice interspersed with liquid water."
+  },
+  {
+    "start": 232.18,
+    "end": 257.86,
+    "action": "Convection",
+    "whisper": " Warmer material gradually rises while colder material descends, redistributing heat through a process known as convection. A similar mechanism operates within Earth's mantle, where predominantly solid rock moves over millions of years. Inside Titan, convection could transport internally-generated heat without requiring the entire region to become liquid. The implications extend beyond planetary geology."
+  },
+  {
+    "start": 257.86,
+    "end": 269.06,
+    "action": "Surface organics",
+    "whisper": " Titan's atmosphere continuously produces complex organic compounds, which accumulate across its surface. Its rocky interior provides another potential source of chemical ingredients."
+  },
+  {
+    "start": 269.06,
+    "end": 289.62,
+    "action": "Water pockets",
+    "whisper": " For potentially habitable environments to develop, these substances must come together under suitable conditions. Within smaller reservoirs of meltwater, dissolved compounds could become concentrated rather than dispersed throughout an enormous ocean. Movement within the icy interior might also transport heat and chemical ingredients between different depths."
+  },
+  {
+    "start": 289.62,
+    "end": 309,
+    "action": "Temperature",
+    "whisper": " The new model suggests that some underground water pockets could reach temperatures approaching 20 degrees Celsius. Above them lies a landscape cold enough to freeze water into mountains. Hundreds of kilometers below, liquid water might exist at temperatures comparable to those inside an ordinary room on Earth. These"
+  },
+  {
+    "start": 309,
+    "end": 331.06,
+    "action": "Uncertainty",
+    "whisper": " environments remain theoretical. Their dimensions, composition, and connectivity have not been directly measured, and there is no evidence that organisms inhabit them. Nevertheless, the absence of a global ocean would not necessarily eliminate Titan's potential for habitability. Distinguishing between these competing models will require a new generation of measurements."
+  },
+  {
+    "start": 331.06,
+    "end": 340.82,
+    "action": "Shangri-La dunes",
+    "whisper": " Thousands of kilometers south of the northern methane seas lie Shangri-La, an equatorial region covered by extensive fields of dark organic dunes."
+  },
+  {
+    "start": 340.82,
+    "end": 349.46,
+    "action": "Future arrival",
+    "whisper": " In 2034, if the current mission schedule holds, a spacecraft unlike any previous planetary lander will descend into this landscape."
+  },
+  {
+    "start": 349.46,
+    "end": 351.41,
+    "action": "Dragonfly",
+    "whisper": " NASA's Dragonfly."
+  },
+  {
+    "start": 351.41,
+    "end": 371.22,
+    "action": "Eight rotors",
+    "whisper": " Equipped with eight rotors, Dragonfly is designed to travel through Titan's atmosphere, crossing terrain that would be inaccessible to a conventional rover. The Moon provides unusually favorable conditions for powered flight. Its dense atmosphere makes generating lift easier, while its weak gravity reduces the force required to remain airborne."
+  },
+  {
+    "start": 371.22,
+    "end": 380.69,
+    "action": "Power",
+    "whisper": " A radio isotope power system will supply energy far from the sun, allowing Dragonfly to operate independently of the weak sunlight reaching Titan's surface."
+  },
+  {
+    "start": 380.69,
+    "end": 386.9,
+    "action": "Sampling",
+    "whisper": " Between flights, the spacecraft will collect samples and investigate the chemical composition of its surroundings."
+  },
+  {
+    "start": 386.9,
+    "end": 390.26,
+    "action": "Selk",
+    "whisper": " One of its principal destinations is Selk Crater."
+  },
+  {
+    "start": 390.26,
+    "end": 408.13,
+    "action": "Impact melt",
+    "whisper": " The collision that formed this crater released enough energy to melt portions of Titan's icy crust. For a period following the impact, liquid water could have interacted directly with organic compounds accumulated on the surface. The resulting chemical products may still be preserved within the frozen deposits."
+  },
+  {
+    "start": 408.13,
+    "end": 418.58,
+    "action": "Crater field science",
+    "whisper": " Dragonfly will investigate these materials for evidence of chemical processes relevant to the emergence of life, but its scientific reach will extend far beyond the immediate landing site."
+  },
+  {
+    "start": 418.58,
+    "end": 436.53,
+    "action": "Seismology",
+    "whisper": " The spacecraft will also carry instruments capable of detecting seismic vibrations. When geological activity or an impact generates vibrations inside Titan, seismic waves travel through the surrounding material. Their speed and direction depend on the physical properties of the structures they encounter."
+  },
+  {
+    "start": 436.53,
+    "end": 440.34,
+    "action": "P waves",
+    "whisper": " Compression waves can propagate through both solids and liquids."
+  },
+  {
+    "start": 440.34,
+    "end": 445.06,
+    "action": "S waves",
+    "whisper": " Ordinary shear waves, however, cannot travel through a fully liquid region."
+  },
+  {
+    "start": 445.06,
+    "end": 454,
+    "action": "Compare models",
+    "whisper": " A continuous underground ocean would therefore influence seismic signals differently from a predominantly solid interior containing pockets of meltwater. By"
+  },
+  {
+    "start": 454,
+    "end": 470.26,
+    "action": "Station observations",
+    "whisper": " recording these vibrations, Dragonfly could obtain evidence about geological structures hundreds of kilometers beneath its landing site. Whether the mission can resolve Titan's internal structure will depend on the seismic activity it encounters and the quality of its measurements."
+  },
+  {
+    "start": 470.26,
+    "end": 477.86,
+    "action": "Huygens",
+    "whisper": " When hoigens landed in January 2005, it revealed rounded ice fragments and channels carved by flowing liquid."
+  },
+  {
+    "start": 477.86,
+    "end": 487.33,
+    "action": "Cassini",
+    "whisper": " Cassini subsequently discovered flooded canyons, enormous dune fields, and seas extending across hundreds of thousands of square kilometers."
+  },
+  {
+    "start": 487.33,
+    "end": 497.06,
+    "action": "Canyons",
+    "whisper": " These discoveries establish Titan as a world shaped by processes remarkably familiar to us, operating under conditions profoundly different from those on earth."
+  },
+  {
+    "start": 497.06,
+    "end": 505.78,
+    "action": "Seas",
+    "whisper": " Methane circulates through its atmosphere, falls as rain, and gathers in northern basins, organic particles accumulate across its landscape."
+  },
+  {
+    "start": 505.78,
+    "end": 517.14,
+    "action": "Unresolved interior",
+    "whisper": " Beneath it all, an immense frozen interior repeatedly deforms under Saturn's gravitational influence, and somewhere within that interior, water may become liquid again."
+  },
+  {
+    "start": 517.14,
+    "end": 519.62,
+    "action": "Huygens",
+    "whisper": " Hoigens revealed the surface of Titan."
+  },
+  {
+    "start": 519.62,
+    "end": 522.34,
+    "action": "Cassini",
+    "whisper": " Cassini revealed the scale of its world."
+  },
+  {
+    "start": 522.34,
+    "end": 527.46,
+    "action": "Dragonfly",
+    "whisper": " Dragonfly may finally reveal what that world is made of."
+  }
+]
