@@ -1,0 +1,86 @@
+name: ECONOVA EP005 Part 1 V6
+on:
+  workflow_dispatch:
+    inputs:
+      approved:
+        description: I approved the full V6 preview
+        required: true
+        type: boolean
+        default: false
+      recovery:
+        description: Optional previous run ID for merge only, identical source required
+        type: string
+        default: ''
+permissions:
+  contents: read
+  actions: write
+defaults:
+  run:
+    shell: bash
+    working-directory: eco05
+jobs:
+  render:
+    if: inputs.approved && inputs.recovery == ''
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        id: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: eco05
+          persist-credentials: false
+      - run: |
+          bash setup.sh
+          bash segment.sh ${{ matrix.id }}
+          sha256sum manifest > seg${{ matrix.id }}.version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eco05-p1-v6-part-${{ matrix.id }}
+          path: |
+            eco05/seg*.mp4
+            eco05/seg*.sha
+            eco05/seg*.version
+          compression-level: 0
+          retention-days: 5
+          overwrite: true
+  assemble:
+    needs: render
+    if: always() && !cancelled() && inputs.approved && (needs.render.result == 'success' || inputs.recovery != '')
+    runs-on: ubuntu-24.04
+    env:
+      RUN: ${{ inputs.recovery || github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: eco05
+          persist-credentials: false
+      - run: |
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          bash setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: eco05-p1-v6-part-*
+          run-id: ${{ env.RUN }}
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: eco05
+      - run: |
+          for i in {0..11}; do sha256sum -c "seg$i.version"; done
+          bash assemble.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ECONOVA_EP005_Part1_V6
+          path: eco05/ECONOVA_EP005_Part1_V6.mp4
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+      - name: Clear temporary fragments after verified upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" --jq '.artifacts[] | select(.name | startswith("eco05-p1-v6-part-")) | .id' > ids
+          while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done < ids

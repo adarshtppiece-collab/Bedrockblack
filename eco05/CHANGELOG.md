@@ -1,0 +1,3 @@
+# V6
+- Expanded character roster from 5 recycled avatars to 20 unique characters: main couple and Parcel 101 neighbor appear only in their own present-day scenes; separate 1994 school teacher and backpack-wearing students; separate 1994 Proposal A voters and poll worker; distinct real estate agent, bank loan officer, county clerk, county tax officials, electrical inspector, insurance underwriter, illustrative retired homeowner, new-build couple, and shopping district crowd.
+- Replaced floating 2D school and storefront labels with true 3D extruded architectural signboards (PUBLIC SCHOOL on the school portico fascia; MARKET, CAFE, PHARMACY on storefront fascias) aligned in real 3D perspective with the buildings.
