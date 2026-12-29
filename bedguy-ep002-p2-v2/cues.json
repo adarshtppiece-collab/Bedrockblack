@@ -1,0 +1,682 @@
+[
+ {
+  "id": 1,
+  "start": 0.15,
+  "end": 6.32,
+  "local_frame": 5,
+  "combined_frame": 17492,
+  "anchor": "Fast - moving water can generate turbulent currents powerful enough to disl odge particles from a river bed ."
+ },
+ {
+  "id": 2,
+  "start": 6.32,
+  "end": 13.02,
+  "local_frame": 190,
+  "combined_frame": 17677,
+  "anchor": "Around a structure , the shape of its walls and foundations can concentrate those currents in particular locations ."
+ },
+ {
+  "id": 3,
+  "start": 13.02,
+  "end": 16.24,
+  "local_frame": 391,
+  "combined_frame": 17878,
+  "anchor": "As sediment is removed , a depression develops ."
+ },
+ {
+  "id": 4,
+  "start": 16.24,
+  "end": 22.61,
+  "local_frame": 488,
+  "combined_frame": 17975,
+  "anchor": "Continued turbulence can deepen and widen it , undermining material that previously supported the structure ."
+ },
+ {
+  "id": 5,
+  "start": 22.61,
+  "end": 24.96,
+  "local_frame": 679,
+  "combined_frame": 18166,
+  "anchor": "Engineers call this process \" sc our .\""
+ },
+ {
+  "id": 6,
+  "start": 24.96,
+  "end": 31.6,
+  "local_frame": 749,
+  "combined_frame": 18236,
+  "anchor": "During the 1973 flood , sc our undermined the southern wing wall of the low - se al structure ."
+ },
+ {
+  "id": 7,
+  "start": 31.6,
+  "end": 37.6,
+  "local_frame": 948,
+  "combined_frame": 18435,
+  "anchor": "Its collapse left the remaining structure vulnerable , while a cavity developed in front of and beneath it ."
+ },
+ {
+  "id": 8,
+  "start": 37.6,
+  "end": 41.36,
+  "local_frame": 1128,
+  "combined_frame": 18615,
+  "anchor": "The steel piles supporting the concrete were 90 feet long ."
+ },
+ {
+  "id": 9,
+  "start": 41.36,
+  "end": 47.84,
+  "local_frame": 1241,
+  "combined_frame": 18728,
+  "anchor": "With much of the surrounding soil removed , sections of piling lost the lateral support that the ground had provided ."
+ },
+ {
+  "id": 10,
+  "start": 47.84,
+  "end": 51.58,
+  "local_frame": 1436,
+  "combined_frame": 18923,
+  "anchor": "Emergency rock placement prevented the structure from collapsing ."
+ },
+ {
+  "id": 11,
+  "start": 51.58,
+  "end": 58.4,
+  "local_frame": 1548,
+  "combined_frame": 19035,
+  "anchor": "After the flood , the failed wall was replaced with a rock barrier , and gr out was injected into the void beneath the concrete ."
+ },
+ {
+  "id": 12,
+  "start": 58.4,
+  "end": 64.6,
+  "local_frame": 1752,
+  "combined_frame": 19239,
+  "anchor": "Oper ators also changed how they distributed water among the gates to reduce the risk of concentrated erosion ."
+ },
+ {
+  "id": 13,
+  "start": 64.6,
+  "end": 67.62,
+  "local_frame": 1938,
+  "combined_frame": 19425,
+  "anchor": "The damage permanently weakened the foundation ."
+ },
+ {
+  "id": 14,
+  "start": 67.62,
+  "end": 74.47,
+  "local_frame": 2029,
+  "combined_frame": 19516,
+  "anchor": "Before the flood , the structure had been designed for a 37 - foot difference between the upstream and downstream water levels ."
+ },
+ {
+  "id": 15,
+  "start": 74.47,
+  "end": 78.56,
+  "local_frame": 2235,
+  "combined_frame": 19722,
+  "anchor": "Engineers subsequently reduced the safe limit to 22 feet ."
+ },
+ {
+  "id": 16,
+  "start": 78.56,
+  "end": 82.66,
+  "local_frame": 2357,
+  "combined_frame": 19844,
+  "anchor": "A second major control structure was completed in 1986 ."
+ },
+ {
+  "id": 17,
+  "start": 82.66,
+  "end": 88.66,
+  "local_frame": 2480,
+  "combined_frame": 19967,
+  "anchor": "Its separate channel and six gates gave operators another way to transfer water between the rivers ."
+ },
+ {
+  "id": 18,
+  "start": 88.66,
+  "end": 95.75999999999999,
+  "local_frame": 2660,
+  "combined_frame": 20147,
+  "anchor": "A hydro electric facility also became part of the complex , using the difference in water elevation to generate electricity ."
+ },
+ {
+  "id": 19,
+  "start": 95.75999999999999,
+  "end": 99.06,
+  "local_frame": 2873,
+  "combined_frame": 20360,
+  "anchor": "These additions reduced dependence on the original gates ."
+ },
+ {
+  "id": 20,
+  "start": 99.06,
+  "end": 102.24000000000001,
+  "local_frame": 2972,
+  "combined_frame": 20459,
+  "anchor": "They did not stop the river bed s from evolving ."
+ },
+ {
+  "id": 21,
+  "start": 102.24000000000001,
+  "end": 105.6,
+  "local_frame": 3068,
+  "combined_frame": 20555,
+  "anchor": "Water and sediment behave differently at a river junction ."
+ },
+ {
+  "id": 22,
+  "start": 105.6,
+  "end": 111.92,
+  "local_frame": 3168,
+  "combined_frame": 20655,
+  "anchor": "Fine particles can remain suspended in the current , while c ors or grains tend to move along or near the bottom ."
+ },
+ {
+  "id": 23,
+  "start": 111.92,
+  "end": 115.78999999999999,
+  "local_frame": 3358,
+  "combined_frame": 20845,
+  "anchor": "The geometry of the junction influences which channel receives them ."
+ },
+ {
+  "id": 24,
+  "start": 115.78999999999999,
+  "end": 121.62,
+  "local_frame": 3474,
+  "combined_frame": 20961,
+  "anchor": "Consequently , the proportion of sediment entering a branch need not match its proportion of the water ."
+ },
+ {
+  "id": 25,
+  "start": 121.62,
+  "end": 126.42,
+  "local_frame": 3649,
+  "combined_frame": 21136,
+  "anchor": "If a reach receives more sediment than it can transport , deposits can accumulate ."
+ },
+ {
+  "id": 26,
+  "start": 126.42,
+  "end": 131.1,
+  "local_frame": 3793,
+  "combined_frame": 21280,
+  "anchor": "If its transport capacity exceeds the incoming supply , it may er ode its bed ."
+ },
+ {
+  "id": 27,
+  "start": 131.1,
+  "end": 136.78,
+  "local_frame": 3933,
+  "combined_frame": 21420,
+  "anchor": "These changes affect the depth and shape of the channels that the control complex must regulate ."
+ },
+ {
+  "id": 28,
+  "start": 136.78,
+  "end": 149.92000000000002,
+  "local_frame": 4104,
+  "combined_frame": 21591,
+  "anchor": "A major failure could allow additional water to enter the E ch aph yl ia , particularly during a flood , but a damaged structure would not necessarily cause the entire Mississippi to abandon its existing course immediately ."
+ },
+ {
+  "id": 29,
+  "start": 149.92000000000002,
+  "end": 158.24,
+  "local_frame": 4498,
+  "combined_frame": 21985,
+  "anchor": "In 2012 , ge os cient ist Douglas Ed monds published a numerical study of how the two rivers might evolve without the control structure ."
+ },
+ {
+  "id": 30,
+  "start": 158.24,
+  "end": 163.03,
+  "local_frame": 4748,
+  "combined_frame": 22235,
+  "anchor": "His model revealed a complication in the apparent advantage of the shorter route ."
+ },
+ {
+  "id": 31,
+  "start": 163.03,
+  "end": 167.38,
+  "local_frame": 4891,
+  "combined_frame": 22378,
+  "anchor": "At high discharge , the E ch aph yl ia tended to gain flow over time ."
+ },
+ {
+  "id": 32,
+  "start": 167.38,
+  "end": 170.64,
+  "local_frame": 5022,
+  "combined_frame": 22509,
+  "anchor": "At sufficiently low discharge , the trend reversed ."
+ },
+ {
+  "id": 33,
+  "start": 170.64,
+  "end": 178.57,
+  "local_frame": 5120,
+  "combined_frame": 22607,
+  "anchor": "The changing water surface profiles of the two rivers altered their relative slopes , temporarily favoring the Mississippi instead ."
+ },
+ {
+  "id": 34,
+  "start": 178.57,
+  "end": 187.2,
+  "local_frame": 5358,
+  "combined_frame": 22845,
+  "anchor": "Using historical discharge records and the assumptions of that model , Ed monds estimated that capture could take approximately 300 years ."
+ },
+ {
+  "id": 35,
+  "start": 187.2,
+  "end": 194.93,
+  "local_frame": 5616,
+  "combined_frame": 23103,
+  "anchor": "The result was a projection of channel evolution , not a prediction of how long a particular structural failure would take to develop ."
+ },
+ {
+  "id": 36,
+  "start": 194.93,
+  "end": 198.66,
+  "local_frame": 5848,
+  "combined_frame": 23335,
+  "anchor": "Even a partial redistribution could have serious consequences ."
+ },
+ {
+  "id": 37,
+  "start": 198.66,
+  "end": 204.69,
+  "local_frame": 5960,
+  "combined_frame": 23447,
+  "anchor": "During high water , increased discharge toward the E ch aph yl ia could raise flood levels along its route ."
+ },
+ {
+  "id": 38,
+  "start": 204.69,
+  "end": 212.72,
+  "local_frame": 6141,
+  "combined_frame": 23628,
+  "anchor": "During low water , reduced discharge toward the lower Mississippi could make navigation and freshwater supply more difficult to maintain ."
+ },
+ {
+  "id": 39,
+  "start": 212.72,
+  "end": 217.57999999999998,
+  "local_frame": 6382,
+  "combined_frame": 23869,
+  "anchor": "The ports along the Mississippi connect inland b arge traffic with ocean - going vessels ."
+ },
+ {
+  "id": 40,
+  "start": 217.57999999999998,
+  "end": 222.36,
+  "local_frame": 6528,
+  "combined_frame": 24015,
+  "anchor": "Grain arriving from the American interior can be transferred to ships for export ."
+ },
+ {
+  "id": 41,
+  "start": 222.36,
+  "end": 226.07999999999998,
+  "local_frame": 6671,
+  "combined_frame": 24158,
+  "anchor": "Industrial terminals depend on the same navig able channel ."
+ },
+ {
+  "id": 42,
+  "start": 226.07999999999998,
+  "end": 231.52,
+  "local_frame": 6783,
+  "combined_frame": 24270,
+  "anchor": "The depth available to a vessel determines how deeply its hull can safely sit in the water ."
+ },
+ {
+  "id": 43,
+  "start": 231.52,
+  "end": 237.99,
+  "local_frame": 6946,
+  "combined_frame": 24433,
+  "anchor": "If available depth decreases , ships may have to carry less cargo to maintain clearance beneath their hull s ."
+ },
+ {
+  "id": 44,
+  "start": 237.99,
+  "end": 243.41,
+  "local_frame": 7140,
+  "combined_frame": 24627,
+  "anchor": "Changes in river discharge and sediment deposition could also alter dred ging requirements ."
+ },
+ {
+  "id": 45,
+  "start": 243.41,
+  "end": 248.47,
+  "local_frame": 7303,
+  "combined_frame": 24790,
+  "anchor": "The severity would depend on how the channel responded to the redistribution of water ."
+ },
+ {
+  "id": 46,
+  "start": 248.47,
+  "end": 253.28,
+  "local_frame": 7455,
+  "combined_frame": 24942,
+  "anchor": "For communities farther downstream , a different hazard develops beneath the surface ."
+ },
+ {
+  "id": 47,
+  "start": 253.28,
+  "end": 257.24,
+  "local_frame": 7599,
+  "combined_frame": 25086,
+  "anchor": "Much of the lower Mississippi 's river bed lies below sea level ."
+ },
+ {
+  "id": 48,
+  "start": 257.24,
+  "end": 265.59,
+  "local_frame": 7718,
+  "combined_frame": 25205,
+  "anchor": "Sea water entering from the Gulf is dens er than freshwater and can travel inland along the bottom , forming a wedge beneath the outgoing river water ."
+ },
+ {
+  "id": 49,
+  "start": 265.59,
+  "end": 270.72,
+  "local_frame": 7968,
+  "combined_frame": 25455,
+  "anchor": "When freshwater discharge is strong , it limits the inland advance of that wedge ."
+ },
+ {
+  "id": 50,
+  "start": 270.72,
+  "end": 278.32,
+  "local_frame": 8122,
+  "combined_frame": 25609,
+  "anchor": "During prolonged low flow , salt water can penetrate farther upstream and threaten municipal and industrial water intakes ."
+ },
+ {
+  "id": 51,
+  "start": 278.32,
+  "end": 285.89,
+  "local_frame": 8350,
+  "combined_frame": 25837,
+  "anchor": "In July 20 23 , the Army Corps of Engineers constructed a submerged barrier using sediment dred ged from the Mississippi ."
+ },
+ {
+  "id": 52,
+  "start": 285.89,
+  "end": 292.32,
+  "local_frame": 8577,
+  "combined_frame": 26064,
+  "anchor": "The barrier was intended to delay the upstream movement of salt water by creating an obstruction along the river bed ."
+ },
+ {
+  "id": 53,
+  "start": 292.32,
+  "end": 295.75,
+  "local_frame": 8770,
+  "combined_frame": 26257,
+  "anchor": "By September 20 , the salt water had over - to pped it ."
+ },
+ {
+  "id": 54,
+  "start": 295.75,
+  "end": 300.56,
+  "local_frame": 8873,
+  "combined_frame": 26360,
+  "anchor": "Engineers began raising the barrier , but they could not simply close the channel ."
+ },
+ {
+  "id": 55,
+  "start": 300.56,
+  "end": 306.48,
+  "local_frame": 9017,
+  "combined_frame": 26504,
+  "anchor": "A navigation passage 620 feet wide had to remain deep enough for commercial vessels ."
+ },
+ {
+  "id": 56,
+  "start": 306.48,
+  "end": 310.0,
+  "local_frame": 9195,
+  "combined_frame": 26682,
+  "anchor": "The event occurred without any major diversion of the Mississippi ."
+ },
+ {
+  "id": 57,
+  "start": 310.0,
+  "end": 317.36,
+  "local_frame": 9300,
+  "combined_frame": 26787,
+  "anchor": "It demonstrates a vulnerability that could become more difficult to manage if the lower river received substantially less freshwater ."
+ },
+ {
+  "id": 58,
+  "start": 317.36,
+  "end": 324.52,
+  "local_frame": 9521,
+  "combined_frame": 27008,
+  "anchor": "Yet , along the western route , the water carries something that coastal Louisiana desperately needs ."
+ },
+ {
+  "id": 59,
+  "start": 324.52,
+  "end": 324.75,
+  "local_frame": 9736,
+  "combined_frame": 27223,
+  "anchor": "Sed iment ."
+ },
+ {
+  "id": 60,
+  "start": 324.75,
+  "end": 330.98,
+  "local_frame": 9743,
+  "combined_frame": 27230,
+  "anchor": "South of Morgan City , the E ch af ala ia delivers sediment into a shallow bay through two principal outlets ."
+ },
+ {
+  "id": 61,
+  "start": 330.98,
+  "end": 339.12,
+  "local_frame": 9930,
+  "combined_frame": 27417,
+  "anchor": "One of them , the wax lake outlet , is an artificial channel excav ated in 1941 to help reduce flooding around Morgan City ."
+ },
+ {
+  "id": 62,
+  "start": 339.12,
+  "end": 343.3,
+  "local_frame": 10174,
+  "combined_frame": 27661,
+  "anchor": "After the channel opened , sediment began accumulating near its mouth ."
+ },
+ {
+  "id": 63,
+  "start": 343.3,
+  "end": 347.2,
+  "local_frame": 10299,
+  "combined_frame": 27786,
+  "anchor": "For years , the developing delta remained largely submerged ."
+ },
+ {
+  "id": 64,
+  "start": 347.2,
+  "end": 353.28,
+  "local_frame": 10416,
+  "combined_frame": 27903,
+  "anchor": "The flood of 1973 delivered additional material and new land emerged above the water ."
+ },
+ {
+  "id": 65,
+  "start": 353.28,
+  "end": 357.05,
+  "local_frame": 10599,
+  "combined_frame": 28086,
+  "anchor": "As deposits grew , water divided around the developing islands ."
+ },
+ {
+  "id": 66,
+  "start": 357.05,
+  "end": 361.92,
+  "local_frame": 10712,
+  "combined_frame": 28199,
+  "anchor": "Br anch ing channels extended into the bay , carrying sediment toward new areas ."
+ },
+ {
+  "id": 67,
+  "start": 361.92,
+  "end": 368.12,
+  "local_frame": 10858,
+  "combined_frame": 28345,
+  "anchor": "Read s and will ows establish themselves on exposed surfaces , and their roots help stabilize the deposits ."
+ },
+ {
+  "id": 68,
+  "start": 368.12,
+  "end": 373.69,
+  "local_frame": 11044,
+  "combined_frame": 28531,
+  "anchor": "Lands at satellite imagery has recorded the expansion of this delta since the 1980 s ."
+ },
+ {
+  "id": 69,
+  "start": 373.69,
+  "end": 375.82,
+  "local_frame": 11211,
+  "combined_frame": 28698,
+  "anchor": "Its growth is not uninterrupted ."
+ },
+ {
+  "id": 70,
+  "start": 375.82,
+  "end": 382.06,
+  "local_frame": 11275,
+  "combined_frame": 28762,
+  "anchor": "Storm s can remove vegetation and redist ribute sediment , while subsequent floods can replen ish deposits ."
+ },
+ {
+  "id": 71,
+  "start": 382.06,
+  "end": 389.52,
+  "local_frame": 11462,
+  "combined_frame": 28949,
+  "anchor": "Nevertheless , the long - term record shows a coastline advancing in a region where extensive areas of land have disappeared ."
+ },
+ {
+  "id": 72,
+  "start": 389.52,
+  "end": 397.01,
+  "local_frame": 11686,
+  "combined_frame": 29173,
+  "anchor": "Else where in southern Louisiana , subs idence lowers the ground , while rising seas increase the water level relative to it ."
+ },
+ {
+  "id": 73,
+  "start": 397.01,
+  "end": 399.36,
+  "local_frame": 11911,
+  "combined_frame": 29398,
+  "anchor": "Storm s er ode exposed wetlands ."
+ },
+ {
+  "id": 74,
+  "start": 399.36,
+  "end": 408.64,
+  "local_frame": 11981,
+  "combined_frame": 29468,
+  "anchor": "D ams upstream have reduced sediment delivery , and leve es along the lower Mississippi prevent much of the remaining sediment from spreading across the surrounding flood plain ."
+ },
+ {
+  "id": 75,
+  "start": 408.64,
+  "end": 413.23,
+  "local_frame": 12260,
+  "combined_frame": 29747,
+  "anchor": "Keeping the river in its existing course protects infrastructure that depends on it ."
+ },
+ {
+  "id": 76,
+  "start": 413.23,
+  "end": 420.0,
+  "local_frame": 12397,
+  "combined_frame": 29884,
+  "anchor": "M aint aining coastal wetlands requires delivering enough sediment to offset the processes that destroy or submer ge them ."
+ },
+ {
+  "id": 77,
+  "start": 420.0,
+  "end": 423.83,
+  "local_frame": 12600,
+  "combined_frame": 30087,
+  "anchor": "Those objectives are connected , but they are not identical ."
+ },
+ {
+  "id": 78,
+  "start": 423.83,
+  "end": 429.97,
+  "local_frame": 12715,
+  "combined_frame": 30202,
+  "anchor": "Wax Lake provides a real example of how river sediment can build land when it reaches shallow coastal water ."
+ },
+ {
+  "id": 79,
+  "start": 429.97,
+  "end": 435.72,
+  "local_frame": 12900,
+  "combined_frame": 30387,
+  "anchor": "It does not establish that diver ting the entire Mississippi would restore Louisiana 's coastline ."
+ },
+ {
+  "id": 80,
+  "start": 435.72,
+  "end": 443.52,
+  "local_frame": 13072,
+  "combined_frame": 30559,
+  "anchor": "The location of sediment deposition , the depth of the receiving basin , and the rate of relative sea level rise all matter ."
+ },
+ {
+  "id": 81,
+  "start": 443.52,
+  "end": 449.6,
+  "local_frame": 13306,
+  "combined_frame": 30793,
+  "anchor": "The flood of 1973 demonstrated both sides of that process within the same river system ."
+ },
+ {
+  "id": 82,
+  "start": 449.6,
+  "end": 456.23,
+  "local_frame": 13488,
+  "combined_frame": 30975,
+  "anchor": "At Old River , engineers struggled to replace material that the current had removed from beneath their foundations ."
+ },
+ {
+  "id": 83,
+  "start": 456.23,
+  "end": 462.64,
+  "local_frame": 13687,
+  "combined_frame": 31174,
+  "anchor": "At Wax Lake , sediment delivered by the flood helped create land where there had previously been open water ."
+ },
+ {
+  "id": 84,
+  "start": 462.64,
+  "end": 466.47,
+  "local_frame": 13880,
+  "combined_frame": 31367,
+  "anchor": "One event exposed the steel beneath a concrete structure ."
+ },
+ {
+  "id": 85,
+  "start": 466.47,
+  "end": 470.32,
+  "local_frame": 13995,
+  "combined_frame": 31482,
+  "anchor": "The other raised a new delta above the surface of the gulf ."
+ }
+]

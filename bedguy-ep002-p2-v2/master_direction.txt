@@ -1,0 +1,351 @@
+BEDGUY EP002 — PART 2 — MASTER ANIMATION DIRECTION V1
+For the SAME Gemini conversation that built approved Part 1 V4.
+Source: bedguy_v2_p2_timestamps.txt. 1420 timestamp entries; final timestamp 00:07:50.320. 85 punctuation-delimited narration beats. Whisper splits words and misspells Atchafalaya/Low Sill; use approved narration spelling, never alter audio or timing.
+All times below are Part 2 local. End of each beat is next start; last ends 07:50.320. Initial 0.150 s continues Part 1 state. Use original word timestamps for individual action triggers inside each beat, not proportional timing. Numbers appear at spoken number. Verify actual audio duration externally if available; do not require audio to build SFX-only preview.
+
+NONNEGOTIABLE: inspect existing V4 source, assets, final state and reference frame. Do not replace engine or regress approved water, terrain, lighting or textures. Restore exact final camera, exposure, geometry, water phase, motion and seed; continue from next absolute frame. If state missing, reconstruct from V4 director and render boundary test; disclose mismatch. Historical flashbacks must be explicitly dated, not silent resets. All scenes 3D, cinematic, persistent. No flat map slideshow, dotted current lines, floating cubes, polygonal banks, straight tree rows, texture stretching, mesh intersections, dead holds, text spam or arbitrary morphs. Water uses Fresnel, roughness, reflections, multi-scale ripples, localized foam, sediment turbidity, shoreline interaction and wakes. Terrain irregular and georeferenced; verify actual infrastructure geometry, dates and scientific claims against USACE/NASA/USGS and Edmonds original study before asserting measured accuracy. This direction is illustrative where data unavailable; no fabricated exact values or citations. Preserve existing licensed assets and attribution; reject cartoon workers, use period-appropriate equipment. Use camera movement with purpose, meaningful development every 2–5 s, varied composition every 5–10 s, no repetitive orbit. No narration in render.
+
+BEAT DIRECTIONS (transcript anchors are raw Whisper fragments, not replacement narration)
+
+01 | 00:00:00.150 --> 00:00:06.320
+Anchor: Fast - moving water can generate turbulent currents powerful enough to disl odge particles from a river bed .
+Direction: Continue exact V4 closing frame and world state; track through turbulent water toward bed, show grains entrained in localized eddies, not floating cubes.
+
+02 | 00:00:06.320 --> 00:00:13.020
+Anchor: Around a structure , the shape of its walls and foundations can concentrate those currents in particular locations .
+Direction: Move beside existing wing wall and foundation; show flow separation and concentrated near-bed vortices at wall toe; preserve geometry.
+
+03 | 00:00:13.020 --> 00:00:16.240
+Anchor: As sediment is removed , a depression develops .
+Direction: Macro bed view: remove sediment progressively from a localized depression, advect removed mass downstream.
+
+04 | 00:00:16.240 --> 00:00:22.610
+Anchor: Continued turbulence can deepen and widen it , undermining material that previously supported the structure .
+Direction: Track along cavity as erosion deepens and widens; reveal unsupported foundation without moving intact concrete.
+
+05 | 00:00:22.610 --> 00:00:24.960
+Anchor: Engineers call this process " sc our ."
+Direction: Brief anchored label SCOUR over active erosion; no title card.
+
+06 | 00:00:24.960 --> 00:00:31.600
+Anchor: During the 1973 flood , sc our undermined the southern wing wall of the low - se al structure .
+Direction: Reframe actual southern wing wall in 1973 reconstruction; preserve Part 1 damage history, use explicitly marked earlier reconstruction if needed.
+
+07 | 00:00:31.600 --> 00:00:37.600
+Anchor: Its collapse left the remaining structure vulnerable , while a cavity developed in front of and beneath it .
+Direction: Show localized wall failure only if not already shown in continuity; otherwise reveal existing debris and cavity with camera move. Gravity and water drag, no whole dam collapse.
+
+08 | 00:00:37.600 --> 00:00:41.360
+Anchor: The steel piles supporting the concrete were 90 feet long .
+Direction: Reveal pile length with restrained dimension bracket 90 ft (27.4 m), full embedded length not exposed length.
+
+09 | 00:00:41.360 --> 00:00:47.840
+Anchor: With much of the surrounding soil removed , sections of piling lost the lateral support that the ground had provided .
+Direction: Cutaway shows soil contact lost around exposed pile sections; no arbitrary bending or snapping.
+
+10 | 00:00:47.840 --> 00:00:51.580
+Anchor: Emergency rock placement prevented the structure from collapsing .
+Direction: Rock placement from appropriate equipment above water; irregular rocks sink, tumble and settle into cavity, no instant fill.
+
+11 | 00:00:51.580 --> 00:00:58.400
+Anchor: After the flood , the failed wall was replaced with a rock barrier , and gr out was injected into the void beneath the concrete .
+Direction: Advance to post-flood repair via dated time transition; rock barrier replaces failed wall; close-up grout injected into void, opaque material fills from injection point.
+
+12 | 00:00:58.400 --> 00:01:04.600
+Anchor: Oper ators also changed how they distributed water among the gates to reduce the risk of concentrated erosion .
+Direction: Track across gate bays; show illustrative redistribution via changing jet intensity, not invented historical gate schedule.
+
+13 | 00:01:04.600 --> 00:01:07.620
+Anchor: The damage permanently weakened the foundation .
+Direction: Return to repaired foundation cutaway; distinguish repaired void from intact original support; no fabricated cracks.
+
+14 | 00:01:07.620 --> 00:01:14.470
+Anchor: Before the flood , the structure had been designed for a 37 - foot difference between the upstream and downstream water levels .
+Direction: Side section with common vertical datum; show upstream and downstream surfaces and bracket 37 ft at spoken number.
+
+15 | 00:01:14.470 --> 00:01:18.560
+Anchor: Engineers subsequently reduced the safe limit to 22 feet .
+Direction: Animate comparison to 22 ft at spoken number; label operating head limit, not dam height or actual flood level.
+
+16 | 00:01:18.560 --> 00:01:22.660
+Anchor: A second major control structure was completed in 1986 .
+Direction: Dated 1986 transition to actual Auxiliary Structure footprint, separate channel; no structure growing out of ground in real time.
+
+17 | 00:01:22.660 --> 00:01:28.660
+Anchor: Its separate channel and six gates gave operators another way to transfer water between the rivers .
+Direction: Fly along six distinct gate bays then reveal both transfer routes in same georeferenced world.
+
+18 | 00:01:28.660 --> 00:01:35.760
+Anchor: A hydro electric facility also became part of the complex , using the difference in water elevation to generate electricity .
+Direction: Move to hydroelectric facility; cutaway intake, turbine rotation and discharge driven by head; no invented exact internal geometry, mark schematic.
+
+19 | 00:01:35.760 --> 00:01:39.060
+Anchor: These additions reduced dependence on the original gates .
+Direction: Pull back to show multiple facilities operating together, retain original Low Sill.
+
+20 | 00:01:39.060 --> 00:01:42.240
+Anchor: They did not stop the river bed s from evolving .
+Direction: Dive toward bed; evolving sediment bars remain despite gate control.
+
+21 | 00:01:42.240 --> 00:01:45.600
+Anchor: Water and sediment behave differently at a river junction .
+Direction: Use same junction terrain; camera follows water into split, then underwater.
+
+22 | 00:01:45.600 --> 00:01:51.920
+Anchor: Fine particles can remain suspended in the current , while c ors or grains tend to move along or near the bottom .
+Direction: Fine suspended sediment advects in water column; coarse grains roll and saltate near bed, realistic scale or explicitly magnified.
+
+23 | 00:01:51.920 --> 00:01:55.790
+Anchor: The geometry of the junction influences which channel receives them .
+Direction: Oblique cutaway at junction shows bed geometry steering near-bed transport; no invented exact percentages.
+
+24 | 00:01:55.790 --> 00:02:01.620
+Anchor: Consequently , the proportion of sediment entering a branch need not match its proportion of the water .
+Direction: Show qualitative contrast of water and sediment pathways using subtle tracers, no dotted surface lines or arbitrary numeric ratios.
+
+25 | 00:02:01.620 --> 00:02:06.420
+Anchor: If a reach receives more sediment than it can transport , deposits can accumulate .
+Direction: Local deposition builds bed gradually from incoming sediment flux; no sudden island.
+
+26 | 00:02:06.420 --> 00:02:11.100
+Anchor: If its transport capacity exceeds the incoming supply , it may er ode its bed .
+Direction: Adjacent illustrative reach erodes when transport capacity exceeds supply; removed material advects away.
+
+27 | 00:02:11.100 --> 00:02:16.780
+Anchor: These changes affect the depth and shape of the channels that the control complex must regulate .
+Direction: Pull back to compare changed bathymetry with gate elevations fixed.
+
+28 | 00:02:16.780 --> 00:02:29.920
+Anchor: A major failure could allow additional water to enter the E ch aph yl ia , particularly during a flood , but a damaged structure would not necessarily cause the entire Mississippi to abandon its existing course immediately .
+Direction: Conditional failure scenario label; increased Atchafalaya discharge while Mississippi remains flowing; no instant capture, no upstream width shrink, no invented flood extent.
+
+29 | 00:02:29.920 --> 00:02:38.240
+Anchor: In 2012 , ge os cient ist Douglas Ed monds published a numerical study of how the two rivers might evolve without the control structure .
+Direction: Introduce 2012 Edmonds numerical study with small source label; use terrain-based conceptual model, not fake paper screenshot.
+
+30 | 00:02:38.240 --> 00:02:43.030
+Anchor: His model revealed a complication in the apparent advantage of the shorter route .
+Direction: Reveal both routes and their water-surface profiles with shared datum; shorter route alone not decisive.
+
+31 | 00:02:43.030 --> 00:02:47.380
+Anchor: At high discharge , the E ch aph yl ia tended to gain flow over time .
+Direction: High-discharge model: emphasize gradual relative flow gain toward Atchafalaya; preserve total inflow balance.
+
+32 | 00:02:47.380 --> 00:02:50.640
+Anchor: At sufficiently low discharge , the trend reversed .
+Direction: Low-discharge model: relative trend reverses, both rivers still flow downstream.
+
+33 | 00:02:50.640 --> 00:02:58.570
+Anchor: The changing water surface profiles of the two rivers altered their relative slopes , temporarily favoring the Mississippi instead .
+Direction: Show paired longitudinal profiles on terrain with exaggerated vertical scale disclosed; slope changes, not uphill flow.
+
+34 | 00:02:58.570 --> 00:03:07.200
+Anchor: Using historical discharge records and the assumptions of that model , Ed monds estimated that capture could take approximately 300 years .
+Direction: Show conditional ~300 years at number cue; accelerated conceptual evolution, no fabricated year-by-year values.
+
+35 | 00:03:07.200 --> 00:03:14.930
+Anchor: The result was a projection of channel evolution , not a prediction of how long a particular structural failure would take to develop .
+Direction: Remove estimate label after clarification; distinguish model evolution from structural failure duration.
+
+36 | 00:03:14.930 --> 00:03:18.660
+Anchor: Even a partial redistribution could have serious consequences .
+Direction: Return to conditional present-day consequences; no disaster spectacle.
+
+37 | 00:03:18.660 --> 00:03:24.690
+Anchor: During high water , increased discharge toward the E ch aph yl ia could raise flood levels along its route .
+Direction: Atchafalaya floodplain view: water spreads through connected low terrain only, no blanket rising plane.
+
+38 | 00:03:24.690 --> 00:03:32.720
+Anchor: During low water , reduced discharge toward the lower Mississippi could make navigation and freshwater supply more difficult to maintain .
+Direction: Lower Mississippi low-water scenario: exposed margins, navigable channel and intake; no invented exact depths.
+
+39 | 00:03:32.720 --> 00:03:37.580
+Anchor: The ports along the Mississippi connect inland b arge traffic with ocean - going vessels .
+Direction: Track realistic pushboat/barge tow toward grain terminal and ocean-going bulk carrier; correct heading and scale.
+
+40 | 00:03:37.580 --> 00:03:42.360
+Anchor: Grain arriving from the American interior can be transferred to ships for export .
+Direction: Show grain transfer through conveyor/loading spout into ship hold, no floating grain blocks.
+
+41 | 00:03:42.360 --> 00:03:46.080
+Anchor: Industrial terminals depend on the same navig able channel .
+Direction: Move along industrial terminal frontage, pipes, tanks and berths; no asset duplication in view.
+
+42 | 00:03:46.080 --> 00:03:51.520
+Anchor: The depth available to a vessel determines how deeply its hull can safely sit in the water .
+Direction: Waterline-to-underwater camera reveals draft and under-keel clearance, anchored dimension without invented values.
+
+43 | 00:03:51.520 --> 00:03:57.990
+Anchor: If available depth decreases , ships may have to carry less cargo to maintain clearance beneath their hull s .
+Direction: Show same vessel with less cargo and shallower draft in comparison; hull rises naturally, no scaling or teleport.
+
+44 | 00:03:57.990 --> 00:04:03.410
+Anchor: Changes in river discharge and sediment deposition could also alter dred ging requirements .
+Direction: Show dredger removing bed sediment with plausible equipment and localized plume.
+
+45 | 00:04:03.410 --> 00:04:08.470
+Anchor: The severity would depend on how the channel responded to the redistribution of water .
+Direction: Pull back to changing channel cross-section; label conditional response, no claimed dredging forecast.
+
+46 | 00:04:08.470 --> 00:04:13.280
+Anchor: For communities farther downstream , a different hazard develops beneath the surface .
+Direction: Follow river downstream to intake then descend beneath surface.
+
+47 | 00:04:13.280 --> 00:04:17.240
+Anchor: Much of the lower Mississippi 's river bed lies below sea level .
+Direction: Longitudinal cutaway with sea-level datum; bed below datum, not entire water surface below sea level.
+
+48 | 00:04:17.240 --> 00:04:25.590
+Anchor: Sea water entering from the Gulf is dens er than freshwater and can travel inland along the bottom , forming a wedge beneath the outgoing river water .
+Direction: Show denser saline water entering along bed beneath outward freshwater, diffuse interface and opposing currents; colors illustrative.
+
+49 | 00:04:25.590 --> 00:04:30.720
+Anchor: When freshwater discharge is strong , it limits the inland advance of that wedge .
+Direction: Increase freshwater discharge and show wedge retreat/limited advance, continuous interface.
+
+50 | 00:04:30.720 --> 00:04:38.320
+Anchor: During prolonged low flow , salt water can penetrate farther upstream and threaten municipal and industrial water intakes .
+Direction: Reduce freshwater discharge gradually; wedge advances toward realistic intake opening, no claim specific intake contamination.
+
+51 | 00:04:38.320 --> 00:04:45.890
+Anchor: In July 20 23 , the Army Corps of Engineers constructed a submerged barrier using sediment dred ged from the Mississippi .
+Direction: Dated July 2023 scene: dredger deposits sediment to form submerged sill; keep surface navigable.
+
+52 | 00:04:45.890 --> 00:04:52.320
+Anchor: The barrier was intended to delay the upstream movement of salt water by creating an obstruction along the river bed .
+Direction: Underwater longitudinal cutaway shows sill obstructing dense bottom layer while freshwater passes above.
+
+53 | 00:04:52.320 --> 00:04:55.750
+Anchor: By September 20 , the salt water had over - to pped it .
+Direction: September 20 cue: saline layer overtops crest, not a surface flood.
+
+54 | 00:04:55.750 --> 00:05:00.560
+Anchor: Engineers began raising the barrier , but they could not simply close the channel .
+Direction: Show additional sediment placement raising sill, retain navigable route.
+
+55 | 00:05:00.560 --> 00:05:06.480
+Anchor: A navigation passage 620 feet wide had to remain deep enough for commercial vessels .
+Direction: Oblique transverse section shows 620 ft (189 m) navigation passage at spoken number; ship passes with clearance; verify actual sill geometry.
+
+56 | 00:05:06.480 --> 00:05:10.000
+Anchor: The event occurred without any major diversion of the Mississippi .
+Direction: Pull back to normal river route, no diversion; remove conditional failure visuals.
+
+57 | 00:05:10.000 --> 00:05:17.360
+Anchor: It demonstrates a vulnerability that could become more difficult to manage if the lower river received substantially less freshwater .
+Direction: Illustrative lower freshwater scenario shows wedge farther inland, not a deterministic forecast.
+
+58 | 00:05:17.360 --> 00:05:24.520
+Anchor: Yet , along the western route , the water carries something that coastal Louisiana desperately needs .
+Direction: Geographic transition westward along Atchafalaya toward coastal bay, preserve orientation.
+
+59 | 00:05:24.520 --> 00:05:24.750
+Anchor: Sed iment .
+Direction: Close on suspended sediment plume entering shallow water.
+
+60 | 00:05:24.750 --> 00:05:30.980
+Anchor: South of Morgan City , the E ch af ala ia delivers sediment into a shallow bay through two principal outlets .
+Direction: Aerial reveal Morgan City, Atchafalaya and Wax Lake outlets with accurate coastline and restrained labels.
+
+61 | 00:05:30.980 --> 00:05:39.120
+Anchor: One of them , the wax lake outlet , is an artificial channel excav ated in 1941 to help reduce flooding around Morgan City .
+Direction: 1941 dated reconstruction: excavation of artificial channel using period-appropriate equipment or distant time-lapse, no modern excavator closeup.
+
+62 | 00:05:39.120 --> 00:05:43.300
+Anchor: After the channel opened , sediment began accumulating near its mouth .
+Direction: Follow sediment plume from outlet mouth; gradual deposition below water.
+
+63 | 00:05:43.300 --> 00:05:47.200
+Anchor: For years , the developing delta remained largely submerged .
+Direction: Underwater view shows submerged delta platform accumulating in shallow bay.
+
+64 | 00:05:47.200 --> 00:05:53.280
+Anchor: The flood of 1973 delivered additional material and new land emerged above the water .
+Direction: 1973 dated flood pulse adds sediment; land emerges through accumulation, not vertical lifting of prebuilt islands.
+
+65 | 00:05:53.280 --> 00:05:57.050
+Anchor: As deposits grew , water divided around the developing islands .
+Direction: Aerial low-angle track around newly emerged bars as flow divides.
+
+66 | 00:05:57.050 --> 00:06:01.920
+Anchor: Br anch ing channels extended into the bay , carrying sediment toward new areas .
+Direction: Branching distributaries extend as deposits build; conserve sediment, no sudden channel duplication.
+
+67 | 00:06:01.920 --> 00:06:08.120
+Anchor: Read s and will ows establish themselves on exposed surfaces , and their roots help stabilize the deposits .
+Direction: Time-lapse vegetation succession on exposed stable sediment: reeds first, willow growth over longer interval, roots in cutaway; no mature trees popping.
+
+68 | 00:06:08.120 --> 00:06:13.690
+Anchor: Lands at satellite imagery has recorded the expansion of this delta since the 1980 s .
+Direction: Use actual Landsat-derived shoreline dates if available; drape imagery on 3D terrain, label dates and sources; otherwise clearly illustrative, no fake satellite record.
+
+69 | 00:06:13.690 --> 00:06:15.820
+Anchor: Its growth is not uninterrupted .
+Direction: Hold geographic registration while showing interrupted growth.
+
+70 | 00:06:15.820 --> 00:06:22.060
+Anchor: Storm s can remove vegetation and redist ribute sediment , while subsequent floods can replen ish deposits .
+Direction: Storm waves erode margins and remove vegetation; later flood deposits material, distinct time transition.
+
+71 | 00:06:22.060 --> 00:06:29.520
+Anchor: Nevertheless , the long - term record shows a coastline advancing in a region where extensive areas of land have disappeared .
+Direction: Wide coastal comparison: growing Wax Lake vs documented loss elsewhere, no fabricated loss polygons.
+
+72 | 00:06:29.520 --> 00:06:37.010
+Anchor: Else where in southern Louisiana , subs idence lowers the ground , while rising seas increase the water level relative to it .
+Direction: Ground-level marsh section: subsidence lowers ground relative to sea, sea-level rise separately illustrated with common datum.
+
+73 | 00:06:37.010 --> 00:06:39.360
+Anchor: Storm s er ode exposed wetlands .
+Direction: Storm wave erosion at exposed marsh edge, no tsunami.
+
+74 | 00:06:39.360 --> 00:06:48.640
+Anchor: D ams upstream have reduced sediment delivery , and leve es along the lower Mississippi prevent much of the remaining sediment from spreading across the surrounding flood plain .
+Direction: Upstream dam traps sediment in reservoir; transition to leveed lower river where sediment stays in channel rather than spreading over floodplain.
+
+75 | 00:06:48.640 --> 00:06:53.230
+Anchor: Keeping the river in its existing course protects infrastructure that depends on it .
+Direction: Return to working ports and protected infrastructure, reuse same assets and routes.
+
+76 | 00:06:53.230 --> 00:07:00.000
+Anchor: M aint aining coastal wetlands requires delivering enough sediment to offset the processes that destroy or submer ge them .
+Direction: Marsh cross-section shows sediment accretion offsetting relative water rise; no invented rates.
+
+77 | 00:07:00.000 --> 00:07:03.830
+Anchor: Those objectives are connected , but they are not identical .
+Direction: Single geographic composition connects port corridor and wetlands; avoid false binary or policy recommendation.
+
+78 | 00:07:03.830 --> 00:07:09.970
+Anchor: Wax Lake provides a real example of how river sediment can build land when it reaches shallow coastal water .
+Direction: Return to Wax Lake shallow receiving basin; sediment deposition builds land, natural channels and vegetation.
+
+79 | 00:07:09.970 --> 00:07:15.720
+Anchor: It does not establish that diver ting the entire Mississippi would restore Louisiana 's coastline .
+Direction: Keep entire Mississippi route intact; conditional diversion not presented as restoration guarantee.
+
+80 | 00:07:15.720 --> 00:07:23.520
+Anchor: The location of sediment deposition , the depth of the receiving basin , and the rate of relative sea level rise all matter .
+Direction: Compare receiving depth, deposition location and relative sea-level rise through three successive camera focuses in one terrain model.
+
+81 | 00:07:23.520 --> 00:07:29.600
+Anchor: The flood of 1973 demonstrated both sides of that process within the same river system .
+Direction: Match-cut dated 1973 flood at Old River and Wax Lake; same event, distinct locations.
+
+82 | 00:07:29.600 --> 00:07:36.230
+Anchor: At Old River , engineers struggled to replace material that the current had removed from beneath their foundations .
+Direction: Close on rock settling around exposed foundations, reuse repair state.
+
+83 | 00:07:36.230 --> 00:07:42.640
+Anchor: At Wax Lake , sediment delivered by the flood helped create land where there had previously been open water .
+Direction: Match cut to sediment settling at Wax Lake and emerging land; reuse historical delta state.
+
+84 | 00:07:42.640 --> 00:07:46.470
+Anchor: One event exposed the steel beneath a concrete structure .
+Direction: Final close-up exposed steel in scour cavity, historically marked reconstruction.
+
+85 | 00:07:46.470 --> 00:07:50.320
+Anchor: The other raised a new delta above the surface of the gulf .
+Direction: Match cut to aerial delta above Gulf waters; slow cinematic pullback, no extra title, no black before final narration ends.
+SOUND: continuous river ambience across join; underwater low-pass and localized turbulence during scour; concrete fracture only on actual failure, rock impacts synchronized to contact, muted underwater settling, machinery and pump sounds during repairs, gate/turbine mechanical hum, ship engine and wake, conveyor grain, dredger pump, subtle underwater current at salt wedge, wind/reeds/waves at delta, storm intensity only during storm. No generic whooshes, explosions, sci-fi sounds, music or speech. Smooth perspective-dependent crossfades; avoid clipping and repetitive loops. Final natural ambience resolves at narration end.
+
+DELIVERY: targeted actual motion tests for continuity, scour/rock/grout, six gates, flow reversal, ship draft, salt wedge/sill, delta emergence and vegetation before full preview. Deliver complete GitHub-ready BEDGUY_EP002_Part2_V1.zip and actual full-duration Part 2 MP4 preview from identical code, installer, README, HANDOFF, licenses, cues.json, validation report and boundary frames. Preserve approved Part 1 V4 unchanged. User intends to render both parts together after approval; prepare one combined workflow, not two separate production runs. Use exact Part 1 production frame count as Part 2 offset (do not infer from preview). 30 fps Part 2 target ceil(470.320*30)=14110 frames, subject to actual audio duration verification. 12–24 deterministic independent segments across combined timeline, absolute frame indices, ~12 concurrency, recovery, validate no gaps/overlaps and audio/video duration. 1920x1080 30fps H264 CRF16–17 yuv420p AAC >=192kbps. ONE final combined SFX-only MP4, no narration, no duplicate silent export; intermediate files temporary, delete after validation, artifact retention 1 day. Installer handles Android duplicate names, sync main, validates ZIP, replaces managed obsolete files only, confirms active director/workflow and commits/pushes. Do not trigger production until preview approved. Report actual tests, untested scenes, source limitations and continuity errors honestly. No claim that a still montage is a motion test.

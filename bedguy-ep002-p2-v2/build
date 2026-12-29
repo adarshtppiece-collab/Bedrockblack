@@ -1,0 +1,3 @@
+#!/bin/bash
+set -eu
+g++ -std=c++17 -O3 -ffp-contract=off film.cpp -o film -l:libcairo.so.2

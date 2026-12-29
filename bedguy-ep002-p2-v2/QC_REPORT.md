@@ -1,0 +1,5 @@
+# BEDGUY EP002 Part 2 V2 — Validation Report
+- **Continuity (1920x1080):** `P1_DUP_CHECK=1` vs P1 V4 `continuity.png` = `MAD 0.000000 / 255`; P1 f17486 -> P2 V2 f0 step = `MAD 2.4474 / 255`.
+- **Targeted Visual & Motion QA:** Inspected 16-frame diagnostic sheet (`QC_contact_sheet.jpg`) and 4-panel polish check (`QC_polish_check.jpg`) — caught and fixed blocky grout cubes, occluded turbine pit front wall, detached dredger suction pipe, and oval delta lobes before packaging. Rendered 7-clip targeted motion test reel (`BEDGUY_EP002_P2_V2_MotionTest.mp4`).
+- **Pipeline Checks:** `sha256sum -c ASSET_SHA256SUMS`, `python3 clock.py | cmp - cues.json` (`85` beats, `14,110` frames), `sound.py` (`470.333 s`), `bash -n` on all 6 shell scripts, and 24-segment workflow YAML expression checks PASSED.
+- **Limitations:** Standalone `ffmpeg` is absent locally, so local preview & motion MP4s are silent OpenCV encodes (`AAC 192 kbps` SFX muxing runs in GitHub Actions); live 24-segment cloud run not executed from this offline sandbox; no external Landsat GeoTIFFs or DEM surveys were supplied, so 1980s+ Wax Lake expansion is labeled illustrative.

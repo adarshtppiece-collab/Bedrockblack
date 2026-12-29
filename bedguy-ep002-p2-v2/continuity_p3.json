@@ -1,0 +1,21 @@
+{
+  "version": "Part2_V2",
+  "part1_frames": 17487,
+  "part2_frames": 14110,
+  "fps": 30,
+  "p1_to_p2_dup_mad": 0.0,
+  "p1_to_p2_next_step_mad": 2.4474,
+  "p2_final_local_frame": 14109,
+  "p2_final_world": "WaxLakeDelta_Asymmetric7Lobe",
+  "camera": [
+    -16.0,
+    134.0,
+    126.0
+  ],
+  "target": [
+    -28.0,
+    0.0,
+    2.0
+  ],
+  "reference": "continuity_p2_last.png"
+}
