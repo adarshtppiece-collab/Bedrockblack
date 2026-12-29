@@ -1,0 +1,4 @@
+# BEDGUY EP002 Part 1 V4 — Validation Report
+- **Targeted Motion & Geometry Audit:** Verified 8-frame targeted validation sheet (`BEDGUY_EP002_Part1_V4_TargetedValidation.jpg`) covering the 1973 south inflow wing-wall fracture/topple (`00:32.5`, `00:34.8`, `00:35.8`, `00:40.0`), persistent pullback damage (`00:46.0`), continuous domain-warped riverbanks (`01:30.0`), diffusing Gulf delta water (`02:25.0`), and `Q_X = Q_Y + Q_Z` avulsion (`03:25.0`).
+- **Checksums & Scripts:** `sha256sum -c ASSET_SHA256SUMS`, `python3 clock.py | cmp - cues.json`, vectorized `sound.py` (`582.900 s`), `bash -n` on all 6 shell scripts, and workflow expression checks all PASSED.
+- **Limitations:** Local sandbox lacks standalone `ffmpeg`, so local preview MP4 is a silent OpenCV-encoded `640x360 @ 6 FPS` video (`3,498` frames); GitHub Actions runs full `1920x1080 @ 30 FPS` H.264 CRF 17 + AAC 192 kbps sound-effects assembly. Live cloud Actions run not executed from this offline sandbox.

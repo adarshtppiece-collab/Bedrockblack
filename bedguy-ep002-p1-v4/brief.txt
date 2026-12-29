@@ -1,0 +1,448 @@
+BEDGUY EP002 PART 1 — DIRECTOR MASTER / GEMINI IMPLEMENTATION BRIEF
+The River America Cannot Let Move
+Source: bedguy_v2_p1_timestamps.txt | last timestamp 00:09:42.880 (582.880 s).
+This is a production direction document, not narration. Do not send it to ElevenLabs.
+106 narration beats below, derived from actual timestamp file. Whisper splits words and misrecognizes Atchafalaya, avulsion, Shreve, width and punctuation; use approved narration for spelling and actual audio for alignment. Do not rewrite or re-record without approval. Sentence boundaries are editorial beats, not mandatory hard cuts. Internal cue times below are selected word anchors; verify any approximate anchor against original tokens. Keep motion continuous between beats. Audio duration must be measured with ffprobe; last timestamp is not proof of file duration.
+
+GEMINI: You are implementation engineer. Inspect existing adarshtppiece-collab/Bedrockblack repository first; preserve approved engine/assets and document changes. Build a cinematic 3D documentary, not a slideshow. Use existing Three.js/GLB or CPU pipeline as appropriate, no architecture replacement without reason. All world positions in meters, geospatial layers in a documented projected CRS, north and vertical datum consistent. Use USGS National Map elevation, historical USACE maps/photos and engineering drawings, NASA/USGS delta imagery and NOAA bathymetry where appropriate. Acquire only required tiles, cache and record sources, dates, licenses and resolution. Modern DEM is not historical truth: reconstruct historical channels separately, label reconstructions and conceptual simulations. Verify narration dimensions, dates, route endpoints and actual facility location/geometry against authoritative references; flag discrepancies to user rather than silently changing narration. No source research or repository inspection has been performed by the director in this turn.
+
+WORLD / RENDER RULES
+Build persistent regional Louisiana world, historical Turnbull world, delta process world, Low Sill detailed world, and conceptual hydraulic model. Shared geospatial anchors, materials and lighting. Use real terrain and irregular shorelines, no rectangular water, no generic mountain terrain, no glowing outlines or random particles. Brown turbid Mississippi water with directional flow, scale-dependent waves, foam generated at obstructions, depth absorption, contact shadows and stable reflections. Water must follow connected terrain; use deterministic heightfield/flow fields and precomputed erosion states or physically plausible authored morphs; label conceptual/time-compressed processes, do not claim CFD. Sediment mass and flow qualitatively consistent; no particles passing through solid concrete. Geometry changes continuous, fixed object IDs, vegetation seeded and anchored; no popping or intersecting assets. Realistic PBR concrete, rust, mud, gravel, wet timber, vegetation; texture mipmaps and LOD with hysteresis. Period-appropriate vehicles and buildings; no cartoon workers. Use supplied licensed GLBs where appropriate: paddle steamer, driftwood, bald cypress, willow, industrial assets; modern tug/bulk carrier/excavator only in appropriate era, not 1831 or 1973 unless verified. Reject cartoon worker models. Record original asset credits, CC BY 4.0 attribution and modifications; verify each license. Build actual Low Sill, Overbank, lock from reference, not generic dam. Later auxiliary/hydroelectric absent in 1973 and early 1960s scenes.
+Cinematography: 16:9, clear exposure, purposeful camera changes every 5–10 seconds, meaningful motion/development every 2–5 seconds. Use waterline, aerial, macro, underwater, cross-section and regional views; no repeated map zooms, no dead holds, no excessive subtitles. Use 24–70 mm equivalent for most shots, macro/telephoto where appropriate; smooth eased camera paths, stable horizon, no clipping. Labels sparse, mobile readable, anchored and occlusion-aware. Sound optional separate stems: river roar, gate rumble, rock impact, underwater muffled flow, wind, steamer, rain; no generic whooshes, no music drowning narration. Do not generate spoken audio. Preserve original narration.
+TIMELINE: each beat begins at listed source timestamp, ends at next beat start (tiny pauses continue prior motion). Absolute frame f at 30 fps, t=f/30; cue first frame at ceil(t*30). Render frame 0 onward; audio determines final frame count, expected ~17487 frames if duration equals 582.880 s. No independent segment simulation resets. All temporal state derived from absolute frame or cached deterministic snapshots. For every beat use supplied word-level file to build cues.json, validate exact tokens, resolve ASR splits and avoid arbitrary equal subdivisions.
+
+LINE-BY-LINE DIRECTION
+
+BEAT 001 | 00:00:00.110 – 00:00:08.880
+ASR anchor: In the spring of 1973 , the Mississippi River dug a hole underneath one of the most important pieces of infrastructure in the United States .
+Direction: Open already in motion: low waterline tracking toward Low Sill in overcast spring flood, cut below bed on 'dug' 00:03.380; reveal localized scour void, not entire dam collapse. Date small, no intro.
+
+BEAT 002 | 00:00:08.880 – 00:00:17.280
+ASR anchor: Above the surface , 11 enormous steel gates continued regulating the flow of water through a concrete structure in rural Louisiana .
+Direction: Cut above water on 'Above'; oblique lateral crane move along eleven individually modeled gates, muddy jets and downstream boil; show rural flat banks, no mountains.
+
+BEAT 003 | 00:00:17.280 – 00:00:21.200
+ASR anchor: Bene ath them , the river was dismantling its foundations .
+Direction: At 'Beneath' lower camera into registered cutaway of same structure; expose soil erosion around fixed piles, sediment carried downstream.
+
+BEAT 004 | 00:00:21.200 – 00:00:25.920
+ASR anchor: The steel piles supporting the structure extended 90 feet into the ground .
+Direction: Track down intact steel piles with a 90 ft (27.43 m) dimension at 00:24.150; cutaway scale consistent, actual pile layout requires reference.
+
+BEAT 005 | 00:00:26.030 – 00:00:30.320
+ASR anchor: In places , the current had exposed approximately 50 feet of them .
+Direction: At 00:27.530 reveal missing soil, 50 ft (15.24 m) exposed dimension at 00:28.940; retain remaining embedment and previous damage.
+
+BEAT 006 | 00:00:30.320 – 00:00:35.890
+ASR anchor: An entire concrete wall , 67 feet tall , had already collapsed .
+Direction: Pan to documented failed wall location; show already fallen concrete and 67 ft (20.42 m) dimension at 00:32.400; do not invent exact wall geometry or replay collapse as fact.
+
+BEAT 007 | 00:00:35.890 – 00:00:42.160
+ASR anchor: Emergency crews deposited rock into the damaged area while flood water continued pouring through the gates .
+Direction: Period-appropriate equipment deposits angular riprap at 00:37.450; rocks tumble and settle, displace muddy water; jets remain active, no modern machinery.
+
+BEAT 008 | 00:00:42.160 – 00:00:46.190
+ASR anchor: From an aircraft , the structure might have looked like an ordinary dam .
+Direction: Climb to oblique aircraft view of entire 1973 facility, maintain location and weather.
+
+BEAT 009 | 00:00:46.190 – 00:00:50.480
+ASR anchor: Except , the Mississippi River was flowing several miles away .
+Direction: Pull back eastward to reveal Mississippi main stem at 00:46.920; facility lies on connecting channel, not across main river.
+
+BEAT 010 | 00:00:50.480 – 00:00:53.360
+ASR anchor: This structure had been built to prevent it from moving there .
+Direction: Hold both routes in one geographic composition; flow continues through connector; no implication main channel already moved.
+
+BEAT 011 | 00:00:53.360 – 00:00:57.040
+ASR anchor: Several hundred miles before reaching the Gulf of Mexico .
+Direction: Match aerial to regional terrain with Gulf visible; maintain north orientation.
+
+BEAT 012 | 00:00:57.040 – 00:01:03.760
+ASR anchor: The Mississippi passes through a stretch of Louisiana , where another river offers it a much shorter journey to the ocean .
+Direction: Reveal Atchafalaya branch west of main stem, follow connected channels toward coast; no straight artificial shortcut.
+
+BEAT 013 | 00:01:03.760 – 00:01:09.840
+ASR anchor: Following its existing channel , the Mississippi travels roughly 315 miles to the Gulf .
+Direction: Trace actual Mississippi channel centerline downstream with restrained moving highlight; 315 mi label at 01:07.700, route ends at Gulf.
+
+BEAT 014 | 00:01:09.840 – 00:01:15.280
+ASR anchor: Through the neighboring A ch af al aya River , the journey is approximately 142 .
+Direction: Trace Atchafalaya route separately; 142 mi at 01:14.200; verify comparable endpoints, not straight-line distances.
+
+BEAT 015 | 00:01:15.280 – 00:01:20.000
+ASR anchor: Both routes begin at nearly the same elevation and finish at sea level .
+Direction: Tilt to paired longitudinal profiles on same vertical datum, sea level common; label vertical exaggeration if used.
+
+BEAT 016 | 00:01:20.000 – 00:01:22.160
+ASR anchor: One is less than half as long .
+Direction: Show both routes simultaneously, retain labels, emphasize relative length without rescaling.
+
+BEAT 017 | 00:01:22.270 – 00:01:28.470
+ASR anchor: The shorter route bypass es Baton Rouge , New Orleans , and an enormous concentration of American industry .
+Direction: At 01:23.720 Baton Rouge, 01:24.570 New Orleans; descend toward industrial corridor, actual route bypasses both; ports grounded on riverbank.
+
+BEAT 018 | 00:01:28.470 – 00:01:34.160
+ASR anchor: By the middle of the 20 th century , increasing amounts of Mississippi water were already taking it .
+Direction: Historical time-lapse toward mid-century, increasing western flow represented by proportional tracer density, not arbitrary percentages.
+
+BEAT 019 | 00:01:34.160 – 00:01:40.630
+ASR anchor: America has spent decades maintaining gates , channels , leve es , and locks to control that process .
+Direction: Return to facility network; reveal gates, channels, levees, lock in sequence at 01:36.560, 01:37.060, 01:37.840, 01:38.670; era transition labeled if modern view.
+
+BEAT 020 | 00:01:40.630 – 00:01:49.540
+ASR anchor: Yet , much of Southern Louisiana exists because earlier generations of the Mississippi were free to do exactly what engineers are now preventing .
+Direction: Match engineered banks to natural delta landscape; remove modern infrastructure only through explicit historical transition.
+
+BEAT 021 | 00:01:49.540 – 00:01:57.120
+ASR anchor: Across the wetlands surrounding New Orleans , long narrow rid ges curve around lakes and disappear into coastal mars hes .
+Direction: Low aerial glide over real wetland ridges, lakes, marsh; terrain relief subtle, not mountains.
+
+BEAT 022 | 00:01:57.120 – 00:02:00.710
+ASR anchor: Many mark the positions of rivers that no longer flow there .
+Direction: Reveal former channel alignment using restrained overlay on terrain; distinguish mapped paleochannels from interpretation.
+
+BEAT 023 | 00:02:00.710 – 00:02:13.520
+ASR anchor: Over thousands of years , the Mississippi transported sand , soil , and material eroded from distant hills ides toward the Gulf , where the river entered relatively still coastal waters its current slowed .
+Direction: Begin basin-scale sediment transport, cut to eroding hillside at 02:05.530, follow suspended load downstream; at 02:09.410 transition to river mouth and slower plume.
+
+BEAT 024 | 00:02:13.520 – 00:02:19.660
+ASR anchor: L arger grains settled near the mouth , finer material traveled farther before accumulating on the se ab ed .
+Direction: Underwater cutaway: coarse grains settle near mouth at 02:14.210, fine suspension continues farther at 02:15.470; deposition visible on bed, no glitter.
+
+BEAT 025 | 00:02:19.660 – 00:02:21.980
+ASR anchor: Eventually , new islands emerged .
+Direction: Sediment shoal reaches waterline then emerges as irregular island at 02:21.280; accelerated time labeled.
+
+BEAT 026 | 00:02:21.980 – 00:02:25.530
+ASR anchor: Veget ation trapped additional sediment during floods .
+Direction: Vegetation colonizes exposed stable sediment; flood deposits around stems, no instant mature trees.
+
+BEAT 027 | 00:02:25.530 – 00:02:31.210
+ASR anchor: Ch annels developed between the islands , distributing material across an increasingly broad area .
+Direction: Track branching distributaries between same islands; sediment spreads through connected flow.
+
+BEAT 028 | 00:02:31.210 – 00:02:32.880
+ASR anchor: The coastline advanced .
+Direction: Pull back to compare previous shoreline trace with advanced coastline, no whole-map morph.
+
+BEAT 029 | 00:02:32.880 – 00:02:38.000
+ASR anchor: As the Delta extended into the Gulf , the river acquired a longer route to the ocean .
+Direction: Continue same delta growth, trace channel extension toward Gulf; no claim every distributary lengthens equally.
+
+BEAT 030 | 00:02:38.000 – 00:02:45.810
+ASR anchor: Meanwhile , sediment accumulating within and alongside its channel altered its elevation relative to the surrounding flood plain .
+Direction: Cross-section through same channel, accumulate bed and bank sediment relative to floodplain; keep datum fixed.
+
+BEAT 031 | 00:02:45.810 – 00:02:51.350
+ASR anchor: During floods , water spilled over the banks , depos iting heavier sediment close to the river .
+Direction: Flood stage rises, overtops banks at 02:47.540; coarse sediment settles near bank, finer farther.
+
+BEAT 032 | 00:02:51.350 – 00:02:56.560
+ASR anchor: Repe ated thousands of times , this built natural leve es along both sides of the channel .
+Direction: Repeated flood cycles build natural levees as thin layers on both sides; label time compression.
+
+BEAT 033 | 00:02:56.560 – 00:03:00.810
+ASR anchor: Further away , the landscape often remained considerably lower .
+Direction: Camera moves laterally across lower floodplain; show elevation difference using same datum, no exaggerated cliffs.
+
+BEAT 034 | 00:03:00.810 – 00:03:07.860
+ASR anchor: Eventually , a flood could breach one of these barriers , allowing water to escape toward a st eeper route across the flood plain .
+Direction: At 03:02.260 localized breach erodes levee; water follows lower connected terrain at 03:04.720; no uniform blue sheet.
+
+BEAT 035 | 00:03:07.860 – 00:03:10.210
+ASR anchor: Most such passages were temporary .
+Direction: Show minor crevasse channels losing flow as flood recedes; retain deposits.
+
+BEAT 036 | 00:03:10.210 – 00:03:12.560
+ASR anchor: A few became permanent rivers .
+Direction: One connected breach remains active; cut to wider persistent channel.
+
+BEAT 037 | 00:03:12.670 – 00:03:20.000
+ASR anchor: As more water entered a new channel , the current excav ated a deeper passage , increasing its capacity during subsequent floods .
+Direction: Cross-section deepens through erosion at 03:15.430; next flood carries greater discharge; conserve water and sediment qualitatively.
+
+BEAT 038 | 00:03:20.000 – 00:03:22.640
+ASR anchor: The original channel received less water .
+Direction: Return to bifurcation, old branch visibly weaker; no instant drying.
+
+BEAT 039 | 00:03:22.640 – 00:03:30.000
+ASR anchor: Sed iment accumulated where the weakening current could no longer carry it away , making the older route increasingly difficult to follow .
+Direction: Sediment bars grow in old branch as velocity declines; channel remains connected until justified.
+
+BEAT 040 | 00:03:30.000 – 00:03:32.960
+ASR anchor: Ge ologists call this process an " ev ulsion ".
+Direction: Label AVULSION at 03:31.920, wide view of old/new channels with flow direction.
+
+BEAT 041 | 00:03:32.960 – 00:03:38.740
+ASR anchor: Success ive generations of the Mississippi have constructed different sections of Louisiana 's coastline this way .
+Direction: Regional delta-lobe time sequence based on sourced chronology; label approximate ages only if supported.
+
+BEAT 042 | 00:03:38.740 – 00:03:46.560
+ASR anchor: A region that once received enough sediment to build new land could eventually become disconnected from the river responsible for creating it .
+Direction: Follow abandoned lobe as upstream sediment supply shifts; retain landscape geometry.
+
+BEAT 043 | 00:03:46.560 – 00:03:50.240
+ASR anchor: The abandoned delta continued settling under its own weight .
+Direction: Cross-section compaction and subsidence with fixed sea-level reference; no sinking rigid island.
+
+BEAT 044 | 00:03:50.240 – 00:03:56.160
+ASR anchor: Waves and currents redistributed its sediment , while rising water levels invaded the lowest areas .
+Direction: Coastal wave erosion and low-area inundation; connected water mask, distinguish relative sea-level rise.
+
+BEAT 045 | 00:03:56.160 – 00:03:58.880
+ASR anchor: Else where , another delta was growing .
+Direction: Match cut to active growing delta with sediment plume; contrast same scale.
+
+BEAT 046 | 00:03:58.880 – 00:04:06.080
+ASR anchor: Along the western side of the modern Mississippi , another transformation was already developing when European settlers arrived .
+Direction: Travel upstream west of Mississippi, dissolve to sourced pre-1831 reconstruction; remove modern roads and levees.
+
+BEAT 047 | 00:04:06.080 – 00:04:12.860
+ASR anchor: Around 50 miles northwest of Baton Rouge , the river once followed an enormous curve known as Turnbull 's Bend .
+Direction: Reveal Turnbull's Bend from north-up oblique view; Baton Rouge reference and approximate distance only if verified.
+
+BEAT 048 | 00:04:12.860 – 00:04:19.520
+ASR anchor: Near the upper portion of that bend , the Red River delivered water from a separate drainage system into the Mississippi .
+Direction: Trace Red River inflow into upper bend at 04:15.220; separate drainage catchment indicated briefly.
+
+BEAT 049 | 00:04:19.520 – 00:04:24.200
+ASR anchor: Further downstream , some of their combined flow escaped south ward through the E ch aph yl ia .
+Direction: Trace combined flow south into Atchafalaya at 04:23.310; maintain same historical topology.
+
+BEAT 050 | 00:04:24.200 – 00:04:30.650
+ASR anchor: The current through certain connecting channels could reverse , depending on which river was experiencing a flood .
+Direction: Animate two explicitly labeled flood scenarios with reversible connector flow; never reverse entire Mississippi.
+
+BEAT 051 | 00:04:30.650 – 00:04:35.570
+ASR anchor: For 19 th century steam boat operators , the most obvious problem was the Bend itself .
+Direction: Descend to period paddle steamer navigating bend; correct scale, wake and direction.
+
+BEAT 052 | 00:04:35.570 – 00:04:43.040
+ASR anchor: Vessel s had to travel around a considerable loop to reach a location separated from their starting point by a narrow strip of land .
+Direction: Follow vessel around loop in accelerated travel; overhead view shows narrow neck and endpoints.
+
+BEAT 053 | 00:04:43.040 – 00:04:48.620
+ASR anchor: In 18 31 , steam boat Captain Henry Sh reve decided to remove the inconvenience .
+Direction: 1831 date on cue; show surveyed neck and period manual excavation, no invented portrait of Shreve.
+
+BEAT 054 | 00:04:48.620 – 00:04:52.770
+ASR anchor: His cruise excav ated a channel across the narrow neck of Turnbull 's Bend .
+Direction: Excavate narrow pilot channel across neck, using period-appropriate tools; water enters only after connection.
+
+BEAT 055 | 00:04:52.770 – 00:04:57.510
+ASR anchor: The Mississippi widened the shortcut and gradually abandoned its former route .
+Direction: Flow enlarges shortcut by bank erosion, former bend gradually loses throughflow; maintain sediment continuity.
+
+BEAT 056 | 00:04:57.510 – 00:05:00.720
+ASR anchor: For navigation , the operation was a success .
+Direction: Same steamer uses new route in later time state, wake follows hull; no teleport within shot.
+
+BEAT 057 | 00:05:00.720 – 00:05:06.560
+ASR anchor: For the geography of Louisiana , the consequences extended considerably farther downstream .
+Direction: Pull downstream toward changed junction, keep old bend visible as reference.
+
+BEAT 058 | 00:05:06.670 – 00:05:11.680
+ASR anchor: The upper portion of the abandoned Bend accumulated sediment and eventually closed .
+Direction: Upper abandoned limb fills progressively with sediment; no abrupt plug.
+
+BEAT 059 | 00:05:11.680 – 00:05:17.360
+ASR anchor: The lower portion remained open , preserving a connection between the Mississippi and the E ch aph yl ia .
+Direction: Lower limb remains wet and connected to Atchafalaya; use historical map to verify geometry.
+
+BEAT 060 | 00:05:17.360 – 00:05:20.850
+ASR anchor: This surviving section became known as Old River .
+Direction: Label OLD RIVER at 05:18.590 or exact token from source; show only surviving connection.
+
+BEAT 061 | 00:05:20.850 – 00:05:25.080
+ASR anchor: Under ordinary conditions , water traveled west ward from the Mississippi .
+Direction: Westward tracers through Old River, surface slope consistent.
+
+BEAT 062 | 00:05:25.080 – 00:05:28.840
+ASR anchor: When the Red River rose sufficiently high , the current could reverse .
+Direction: Red River flood scenario raises stage and reverses connector tracers; clearly mark changed conditions.
+
+BEAT 063 | 00:05:28.840 – 00:05:34.480
+ASR anchor: But a substantial obstacle still prevented the E ch aph yl ia from carrying much more water .
+Direction: Follow Atchafalaya upstream reach to obstruction; narrow channel and timber visible.
+
+BEAT 064 | 00:05:34.590 – 00:05:41.120
+ASR anchor: Near its upper reaches , fallen trees had accumulated into a log jam approximately 30 miles long .
+Direction: Reveal extensive logjam using aerial and local close-up; 30 mi label at 05:38.000 only after exact token check; avoid depicting continuous uniform solid dam.
+
+BEAT 065 | 00:05:41.120 – 00:05:47.340
+ASR anchor: Tr unks became lodged against one another , collecting branches , sediment , and additional trees during floods .
+Direction: Logs lodge against existing trunks, branches and sediment accumulate; buoyancy, collision, partial submergence.
+
+BEAT 066 | 00:05:47.340 – 00:05:51.680
+ASR anchor: In places , the accumulated timber supported growing vegetation .
+Direction: Vegetation on stable accumulated timber, time-lapse, not floating mature forest.
+
+BEAT 067 | 00:05:51.680 – 00:05:56.510
+ASR anchor: The obstruction restricted navigation and the movement of water downstream .
+Direction: Steamer approaches obstruction and slows; water seeps through gaps, no complete stoppage unless documented.
+
+BEAT 068 | 00:05:56.510 – 00:05:59.760
+ASR anchor: In 18 39 , Louisiana began clearing it .
+Direction: 1839 label on exact date token; period crews begin removal, no modern excavator.
+
+BEAT 069 | 00:05:59.870 – 00:06:04.880
+ASR anchor: As the channel opened , water gained access to a less ob structed route toward the Gulf .
+Direction: Remove individual logs in time-compressed sequence; connected open flow increases.
+
+BEAT 070 | 00:06:04.880 – 00:06:08.160
+ASR anchor: The E ch aph yl ia began growing deeper and wider .
+Direction: Cross-section and aerial show channel gradually deepening/widening, banks retreat.
+
+BEAT 071 | 00:06:08.160 – 00:06:11.720
+ASR anchor: That growth changed the behavior of the entire river system .
+Direction: Pull back to junction; changed flow partition visibly affects both branches.
+
+BEAT 072 | 00:06:11.720 – 00:06:18.400
+ASR anchor: When water divides between two channels , their lengths are only part of what determines how much each can carry .
+Direction: Use physically rendered two-channel demonstration, same upstream/downstream water levels; label conceptual model.
+
+BEAT 073 | 00:06:18.400 – 00:06:24.930
+ASR anchor: With depth , bed rough ness , bends , and differences in water elevation all influence the flow .
+Direction: Sequential close views of width, depth, roughness, bends and head; no unsupported numerical discharge.
+
+BEAT 074 | 00:06:24.930 – 00:06:30.830
+ASR anchor: A narrow , shallow shortcut might initially carry very little water , despite having a st eeper slope .
+Direction: Shorter steep but narrow channel carries less water initially; flow tracers show qualitative difference.
+
+BEAT 075 | 00:06:30.830 – 00:06:35.020
+ASR anchor: But a river flowing through loose sediment can modify its own channel .
+Direction: Bed erosion and bank retreat in loose sediment; particles advect downstream, not vanish.
+
+BEAT 076 | 00:06:35.020 – 00:06:39.090
+ASR anchor: As the E ch aph yl ia enlarged , more Mississippi water entered it .
+Direction: Return to actual Atchafalaya reconstruction; more water enters widened branch.
+
+BEAT 077 | 00:06:39.090 – 00:06:43.200
+ASR anchor: The additional current removed sediment , increasing its capacity further .
+Direction: Show feedback: stronger current removes more bed material, capacity increases; maintain same cross-section.
+
+BEAT 078 | 00:06:43.200 – 00:06:47.980
+ASR anchor: Over the following century , the division of water shifted steadily west ward .
+Direction: Historical time-lapse across century with date endpoints; no fabricated annual data curve.
+
+BEAT 079 | 00:06:47.980 – 00:06:54.670
+ASR anchor: By 1950 , approximately 30 % of the combined regional flow was traveling down the E ch aph yl ia .
+Direction: 1950 flow split; 30% label at exact token, tracer flux represents combined regional flow, not Mississippi alone.
+
+BEAT 080 | 00:06:54.670 – 00:06:58.640
+ASR anchor: The remaining 70 % continued along the lower Mississippi .
+Direction: 70% lower Mississippi label at exact token; both percentages visible together, sum 100.
+
+BEAT 081 | 00:06:58.750 – 00:07:03.920
+ASR anchor: For communities downstream , the danger lay and where that trend might eventually lead .
+Direction: Follow lower Mississippi toward communities; show conditional risk, not actual abandonment.
+
+BEAT 082 | 00:07:03.920 – 00:07:10.200
+ASR anchor: Baton Rouge and New Orleans had developed around a river capable of accommodating enormous quantities of cargo .
+Direction: Baton Rouge/New Orleans period port reconstruction, cargo vessels and docks; no modern skyline in 1950 scene.
+
+BEAT 083 | 00:07:10.200 – 00:07:12.930
+ASR anchor: Industrial facilities occupied its banks .
+Direction: Track riverbank industrial facilities, pipes and tanks, period appropriate.
+
+BEAT 084 | 00:07:12.930 – 00:07:17.130
+ASR anchor: Municipal water systems drew fresh water directly from its channel .
+Direction: Cut to freshwater intake with connected pipe and pump, no invented specific facility.
+
+BEAT 085 | 00:07:17.130 – 00:07:22.890
+ASR anchor: Rail ways , roads , and storage terminals conver ged where goods could be transferred onto ships .
+Direction: Follow cargo from rail/road to terminal and ship; realistic crane and vehicle motion.
+
+BEAT 086 | 00:07:22.890 – 00:07:27.850
+ASR anchor: The E ch aph yl ia basin contained communities that had developed around a much smaller river .
+Direction: Cut west to smaller Atchafalaya Basin settlements, cypress wetlands and modest docks.
+
+BEAT 087 | 00:07:27.850 – 00:07:33.330
+ASR anchor: A major redistribution of water threatened both sides of Louisiana simultaneously .
+Direction: Regional view juxtaposes conditional lower-river reduced flow and western increased flood exposure; label scenario, not prediction.
+
+BEAT 088 | 00:07:33.330 – 00:07:41.000
+ASR anchor: In 1953 , the Mississippi River Commission recommended a permanent system to regulate the connection between the rivers .
+Direction: 1953 date; period engineering survey and schematic of controlled connector, no fake archival document.
+
+BEAT 089 | 00:07:41.000 – 00:07:44.000
+ASR anchor: Congress authorized the project the following year .
+Direction: 1954 authorization date; transition from plan to surveyed site, no invented congressional footage.
+
+BEAT 090 | 00:07:44.000 – 00:07:47.940
+ASR anchor: Engineers were given an unusually specific objective .
+Direction: Engineers examine two-route model; focus on target split.
+
+BEAT 091 | 00:07:47.940 – 00:07:58.420
+ASR anchor: Pres erve , as closely as practical , the division of water that existed in 1950 , 70 % toward the lower Mississippi , 30 % toward the E ch aph yl ia .
+Direction: 1950 target diagram over actual terrain, reveal 70% then 30% at spoken tokens; retain combined-flow denominator.
+
+BEAT 092 | 00:07:58.420 – 00:08:06.960
+ASR anchor: The calculation included water arriving from the Red River , because both rivers contributed to the flow moving south through this part of Louisiana .
+Direction: Trace Red River and Mississippi inputs separately then sum; flow balance Q lower + Q Atchafalaya = Q inputs, conceptual steady state.
+
+BEAT 093 | 00:08:06.960 – 00:08:13.680
+ASR anchor: Simply sealing the connection would have reduced the E ch aph yl ia basin 's fresh water supply and disrupted navigation .
+Direction: Explicit hypothetical closure: stop connector flow, show reduced western supply and blocked navigation, then restore baseline before construction.
+
+BEAT 094 | 00:08:13.680 – 00:08:22.960
+ASR anchor: Instead , engineers excav ated new channels and constructed a concrete structure through which the Mississippi could continue supplying water to its neighboring river .
+Direction: Time-compressed excavation and construction of sourced Low Sill and channels; period machinery, no instant assembly.
+
+BEAT 095 | 00:08:22.960 – 00:08:28.720
+ASR anchor: 11 gates , each 44 feet wide , regulated the ordinary transfer of water .
+Direction: Count eleven gates visually, dimension 44 ft (13.41 m) on one clear opening at spoken number; actual gate design from references.
+
+BEAT 096 | 00:08:28.720 – 00:08:35.280
+ASR anchor: A much longer structure containing 73 separate b ays provided additional capacity during floods .
+Direction: Travel along Overbank structure; exactly 73 bays, show flood activation only when stage permits; no confusion with Low Sill.
+
+BEAT 097 | 00:08:35.280 – 00:08:41.640
+ASR anchor: A navigation lock allowed vessels to move between the two river systems after their natural connection was closed .
+Direction: Show lock cycle in compressed time: vessel enters, gates close, level equalizes, opposite gate opens; no simultaneous open gates under unequal head.
+
+BEAT 098 | 00:08:41.640 – 00:08:51.040
+ASR anchor: By the early 1960 s , America had acquired the ability to regulate a geographical transformation that had previously unfolded across centuries .
+Direction: Wide early-1960s system, operational routes and target split; no later Auxiliary or hydroelectric structures.
+
+BEAT 099 | 00:08:51.040 – 00:09:04.740
+ASR anchor: The quantity of water passing through the gates could be adjusted according to conditions in the surrounding rivers , but the Mississippi still had to deliver enormous volumes of water through a relatively small number of carefully controlled openings .
+Direction: Gate adjustment close-up then downstream jets and wide flow; actual gate motion constrained to documented mechanism; at 08:57.020 emphasize concentration through openings.
+
+BEAT 100 | 00:09:04.740 – 00:09:09.490
+ASR anchor: And on the opposite side of those openings , the water could be several feet lower .
+Direction: Side cutaway with upstream/downstream water surfaces on same datum; show head difference at 09:07.960, no invented exact value.
+
+BEAT 101 | 00:09:09.490 – 00:09:14.160
+ASR anchor: That difference in elevation supplied the energy driving water through the structure .
+Direction: At 09:10.400 show head dimension and accelerating flow through opening; optional qualitative energy annotation, not decorative arrows.
+
+BEAT 102 | 00:09:14.160 – 00:09:21.550
+ASR anchor: The greater the difference , the more demanding the conditions became for the concrete , the steel , and the ground supporting them .
+Direction: Increase head in conceptual cutaway, show jet turbulence and localized bed shear; concrete/steel remain intact, soil vulnerable; do not prematurely repeat collapse.
+
+BEAT 103 | 00:09:21.550 – 00:09:28.290
+ASR anchor: During the winter of 1972 , persistent rainfall was already filling rivers across the American interior .
+Direction: Winter 1972 regional basin rain, runoff enters tributaries; time-compressed weather reconstruction, no fabricated rainfall totals.
+
+BEAT 104 | 00:09:28.290 – 00:09:35.120
+ASR anchor: By the following spring , t ribut aries throughout the Mississippi and Ohio valleys were carrying flood water downstream .
+Direction: Spring 1973 tributary flows converge, Ohio joins Mississippi at correct location; track flood downstream, no instant flood wave.
+
+BEAT 105 | 00:09:35.120 – 00:09:37.560
+ASR anchor: Much of it was heading toward Louisiana .
+Direction: Follow rising muddy river into Louisiana, descend toward Old River.
+
+BEAT 106 | 00:09:37.560 – 00:09:42.880
+ASR anchor: And at Old River , the shorter route to the Gulf was about to receive an extraordinary amount of it .
+Direction: Return to pre-failure Low Sill, rising upstream stage and turbulent downstream jet; finish on fixed oblique downstream waterline/cutaway-ready camera, no fade, no collapse yet; save exact final state for Part 2.
+
+DELIVERY / ACCEPTANCE
+1. Inspect repository and assets, report missing references and unresolved factual issues. Do not invent geometry, download huge datasets to phone, or replace approved assets silently.
+2. Implement all 106 beats and test actual rendered critical shots: opening scour/piles/wall/riprap; two routes; delta deposition and avulsion; historical cutoff and logjam; 70/30 split; gate/lock/head; final flood. Check mobile legibility, no clipping, no flicker, no temporal resets. Provide actual frames and test results, not claims.
+3. Produce full-duration MP4 preview from identical source/director (480p or 720p acceptable, lower fps only if disclosed). Include narration if supplied, otherwise silent and disclose; do not fabricate audio. Do not run production Actions before user approves preview.
+4. Deliver BEDGUY_EP002_Part1_V1.zip and BEDGUY_EP002_Part1_V1_Preview.mp4, unique workflow BEDGUY EP002 PART 1 V1. ZIP includes engine, director, original timestamps, cues, config, assets/acquisition manifest, render and merge tools, workflow, installer, README, HANDOFF.md, ASSET_CREDITS.md, changelog and validation. No credentials, caches or old exports. Increment version on revision.
+5. Installer: one paste command for smartphone/Codespaces; sync main, locate archive including Android duplicate suffixes, validate archive, replace only managed obsolete files, preserve unrelated files, confirm active director/workflow, commit/push. Actions independent of Codespaces.
+6. Production 1920x1080 30fps H264 CRF16–17 yuv420p AAC >=192 kbps; 12–24 deterministic segments, concurrency ~12, absolute frame ranges [start,end), retry failed segments, merge sorted and verify no missing/duplicate frames, resolution, duration, audio sync. Retain failed artifacts; cleanup only after validation. Optional silent/SFX export.
+7. Save final PNG and serialized state: camera transform/lens, CRS, terrain version, gate positions, upstream/downstream stages, flow field/phase, foam seeds, weather/light/exposure, material versions, object IDs, erosion state and absolute time. Part 2 must open from that state, no brightness jump, no fade. Include exact continuation instructions in HANDOFF.md.
+8. Disclose all untested scenes, approximate reconstructions, unavailable assets, deviations and actual render limitations. No fake preview or promise of quality without evidence. User approves before production.

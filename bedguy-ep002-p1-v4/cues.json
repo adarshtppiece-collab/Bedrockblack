@@ -1,0 +1,744 @@
+[
+ {
+  "id": 1,
+  "start": 0.11,
+  "end": 8.88,
+  "frame": 4,
+  "anchor": "In the spring of 1973 , the Mississippi River dug a hole underneath one of the most important pieces of infrastructure in the United States ."
+ },
+ {
+  "id": 2,
+  "start": 8.88,
+  "end": 17.28,
+  "frame": 267,
+  "anchor": "Above the surface , 11 enormous steel gates continued regulating the flow of water through a concrete structure in rural Louisiana ."
+ },
+ {
+  "id": 3,
+  "start": 17.28,
+  "end": 21.2,
+  "frame": 519,
+  "anchor": "Bene ath them , the river was dismantling its foundations ."
+ },
+ {
+  "id": 4,
+  "start": 21.2,
+  "end": 25.92,
+  "frame": 636,
+  "anchor": "The steel piles supporting the structure extended 90 feet into the ground ."
+ },
+ {
+  "id": 5,
+  "start": 26.03,
+  "end": 30.32,
+  "frame": 781,
+  "anchor": "In places , the current had exposed approximately 50 feet of them ."
+ },
+ {
+  "id": 6,
+  "start": 30.32,
+  "end": 35.89,
+  "frame": 910,
+  "anchor": "An entire concrete wall , 67 feet tall , had already collapsed ."
+ },
+ {
+  "id": 7,
+  "start": 35.89,
+  "end": 42.16,
+  "frame": 1077,
+  "anchor": "Emergency crews deposited rock into the damaged area while flood water continued pouring through the gates ."
+ },
+ {
+  "id": 8,
+  "start": 42.16,
+  "end": 46.19,
+  "frame": 1265,
+  "anchor": "From an aircraft , the structure might have looked like an ordinary dam ."
+ },
+ {
+  "id": 9,
+  "start": 46.19,
+  "end": 50.48,
+  "frame": 1386,
+  "anchor": "Except , the Mississippi River was flowing several miles away ."
+ },
+ {
+  "id": 10,
+  "start": 50.48,
+  "end": 53.36,
+  "frame": 1515,
+  "anchor": "This structure had been built to prevent it from moving there ."
+ },
+ {
+  "id": 11,
+  "start": 53.36,
+  "end": 57.04,
+  "frame": 1601,
+  "anchor": "Several hundred miles before reaching the Gulf of Mexico ."
+ },
+ {
+  "id": 12,
+  "start": 57.04,
+  "end": 63.76,
+  "frame": 1712,
+  "anchor": "The Mississippi passes through a stretch of Louisiana , where another river offers it a much shorter journey to the ocean ."
+ },
+ {
+  "id": 13,
+  "start": 63.76,
+  "end": 69.84,
+  "frame": 1913,
+  "anchor": "Following its existing channel , the Mississippi travels roughly 315 miles to the Gulf ."
+ },
+ {
+  "id": 14,
+  "start": 69.84,
+  "end": 75.28,
+  "frame": 2096,
+  "anchor": "Through the neighboring A ch af al aya River , the journey is approximately 142 ."
+ },
+ {
+  "id": 15,
+  "start": 75.28,
+  "end": 80.0,
+  "frame": 2259,
+  "anchor": "Both routes begin at nearly the same elevation and finish at sea level ."
+ },
+ {
+  "id": 16,
+  "start": 80.0,
+  "end": 82.16,
+  "frame": 2400,
+  "anchor": "One is less than half as long ."
+ },
+ {
+  "id": 17,
+  "start": 82.27,
+  "end": 88.47,
+  "frame": 2469,
+  "anchor": "The shorter route bypass es Baton Rouge , New Orleans , and an enormous concentration of American industry ."
+ },
+ {
+  "id": 18,
+  "start": 88.47,
+  "end": 94.16,
+  "frame": 2655,
+  "anchor": "By the middle of the 20 th century , increasing amounts of Mississippi water were already taking it ."
+ },
+ {
+  "id": 19,
+  "start": 94.16,
+  "end": 100.63,
+  "frame": 2825,
+  "anchor": "America has spent decades maintaining gates , channels , leve es , and locks to control that process ."
+ },
+ {
+  "id": 20,
+  "start": 100.63,
+  "end": 109.53999999999999,
+  "frame": 3019,
+  "anchor": "Yet , much of Southern Louisiana exists because earlier generations of the Mississippi were free to do exactly what engineers are now preventing ."
+ },
+ {
+  "id": 21,
+  "start": 109.53999999999999,
+  "end": 117.12,
+  "frame": 3287,
+  "anchor": "Across the wetlands surrounding New Orleans , long narrow rid ges curve around lakes and disappear into coastal mars hes ."
+ },
+ {
+  "id": 22,
+  "start": 117.12,
+  "end": 120.71,
+  "frame": 3514,
+  "anchor": "Many mark the positions of rivers that no longer flow there ."
+ },
+ {
+  "id": 23,
+  "start": 120.71,
+  "end": 133.52,
+  "frame": 3622,
+  "anchor": "Over thousands of years , the Mississippi transported sand , soil , and material eroded from distant hills ides toward the Gulf , where the river entered relatively still coastal waters its current slowed ."
+ },
+ {
+  "id": 24,
+  "start": 133.52,
+  "end": 139.66,
+  "frame": 4006,
+  "anchor": "L arger grains settled near the mouth , finer material traveled farther before accumulating on the se ab ed ."
+ },
+ {
+  "id": 25,
+  "start": 139.66,
+  "end": 141.98,
+  "frame": 4190,
+  "anchor": "Eventually , new islands emerged ."
+ },
+ {
+  "id": 26,
+  "start": 141.98,
+  "end": 145.53,
+  "frame": 4260,
+  "anchor": "Veget ation trapped additional sediment during floods ."
+ },
+ {
+  "id": 27,
+  "start": 145.53,
+  "end": 151.21,
+  "frame": 4366,
+  "anchor": "Ch annels developed between the islands , distributing material across an increasingly broad area ."
+ },
+ {
+  "id": 28,
+  "start": 151.21,
+  "end": 152.88,
+  "frame": 4537,
+  "anchor": "The coastline advanced ."
+ },
+ {
+  "id": 29,
+  "start": 152.88,
+  "end": 158.0,
+  "frame": 4587,
+  "anchor": "As the Delta extended into the Gulf , the river acquired a longer route to the ocean ."
+ },
+ {
+  "id": 30,
+  "start": 158.0,
+  "end": 165.81,
+  "frame": 4740,
+  "anchor": "Meanwhile , sediment accumulating within and alongside its channel altered its elevation relative to the surrounding flood plain ."
+ },
+ {
+  "id": 31,
+  "start": 165.81,
+  "end": 171.35,
+  "frame": 4975,
+  "anchor": "During floods , water spilled over the banks , depos iting heavier sediment close to the river ."
+ },
+ {
+  "id": 32,
+  "start": 171.35,
+  "end": 176.56,
+  "frame": 5141,
+  "anchor": "Repe ated thousands of times , this built natural leve es along both sides of the channel ."
+ },
+ {
+  "id": 33,
+  "start": 176.56,
+  "end": 180.81,
+  "frame": 5297,
+  "anchor": "Further away , the landscape often remained considerably lower ."
+ },
+ {
+  "id": 34,
+  "start": 180.81,
+  "end": 187.86,
+  "frame": 5425,
+  "anchor": "Eventually , a flood could breach one of these barriers , allowing water to escape toward a st eeper route across the flood plain ."
+ },
+ {
+  "id": 35,
+  "start": 187.86,
+  "end": 190.21,
+  "frame": 5636,
+  "anchor": "Most such passages were temporary ."
+ },
+ {
+  "id": 36,
+  "start": 190.21,
+  "end": 192.56,
+  "frame": 5707,
+  "anchor": "A few became permanent rivers ."
+ },
+ {
+  "id": 37,
+  "start": 192.67,
+  "end": 200.0,
+  "frame": 5781,
+  "anchor": "As more water entered a new channel , the current excav ated a deeper passage , increasing its capacity during subsequent floods ."
+ },
+ {
+  "id": 38,
+  "start": 200.0,
+  "end": 202.64,
+  "frame": 6000,
+  "anchor": "The original channel received less water ."
+ },
+ {
+  "id": 39,
+  "start": 202.64,
+  "end": 210.0,
+  "frame": 6080,
+  "anchor": "Sed iment accumulated where the weakening current could no longer carry it away , making the older route increasingly difficult to follow ."
+ },
+ {
+  "id": 40,
+  "start": 210.0,
+  "end": 212.96,
+  "frame": 6300,
+  "anchor": "Ge ologists call this process an \" ev ulsion \"."
+ },
+ {
+  "id": 41,
+  "start": 212.96,
+  "end": 218.74,
+  "frame": 6389,
+  "anchor": "Success ive generations of the Mississippi have constructed different sections of Louisiana 's coastline this way ."
+ },
+ {
+  "id": 42,
+  "start": 218.74,
+  "end": 226.56,
+  "frame": 6563,
+  "anchor": "A region that once received enough sediment to build new land could eventually become disconnected from the river responsible for creating it ."
+ },
+ {
+  "id": 43,
+  "start": 226.56,
+  "end": 230.24,
+  "frame": 6797,
+  "anchor": "The abandoned delta continued settling under its own weight ."
+ },
+ {
+  "id": 44,
+  "start": 230.24,
+  "end": 236.16,
+  "frame": 6908,
+  "anchor": "Waves and currents redistributed its sediment , while rising water levels invaded the lowest areas ."
+ },
+ {
+  "id": 45,
+  "start": 236.16,
+  "end": 238.88,
+  "frame": 7085,
+  "anchor": "Else where , another delta was growing ."
+ },
+ {
+  "id": 46,
+  "start": 238.88,
+  "end": 246.08,
+  "frame": 7167,
+  "anchor": "Along the western side of the modern Mississippi , another transformation was already developing when European settlers arrived ."
+ },
+ {
+  "id": 47,
+  "start": 246.08,
+  "end": 252.86,
+  "frame": 7383,
+  "anchor": "Around 50 miles northwest of Baton Rouge , the river once followed an enormous curve known as Turnbull 's Bend ."
+ },
+ {
+  "id": 48,
+  "start": 252.86,
+  "end": 259.52,
+  "frame": 7586,
+  "anchor": "Near the upper portion of that bend , the Red River delivered water from a separate drainage system into the Mississippi ."
+ },
+ {
+  "id": 49,
+  "start": 259.52,
+  "end": 264.2,
+  "frame": 7786,
+  "anchor": "Further downstream , some of their combined flow escaped south ward through the E ch aph yl ia ."
+ },
+ {
+  "id": 50,
+  "start": 264.2,
+  "end": 270.65,
+  "frame": 7926,
+  "anchor": "The current through certain connecting channels could reverse , depending on which river was experiencing a flood ."
+ },
+ {
+  "id": 51,
+  "start": 270.65,
+  "end": 275.57,
+  "frame": 8120,
+  "anchor": "For 19 th century steam boat operators , the most obvious problem was the Bend itself ."
+ },
+ {
+  "id": 52,
+  "start": 275.57,
+  "end": 283.04,
+  "frame": 8268,
+  "anchor": "Vessel s had to travel around a considerable loop to reach a location separated from their starting point by a narrow strip of land ."
+ },
+ {
+  "id": 53,
+  "start": 283.04,
+  "end": 288.62,
+  "frame": 8492,
+  "anchor": "In 18 31 , steam boat Captain Henry Sh reve decided to remove the inconvenience ."
+ },
+ {
+  "id": 54,
+  "start": 288.62,
+  "end": 292.77,
+  "frame": 8659,
+  "anchor": "His cruise excav ated a channel across the narrow neck of Turnbull 's Bend ."
+ },
+ {
+  "id": 55,
+  "start": 292.77,
+  "end": 297.51,
+  "frame": 8784,
+  "anchor": "The Mississippi widened the shortcut and gradually abandoned its former route ."
+ },
+ {
+  "id": 56,
+  "start": 297.51,
+  "end": 300.72,
+  "frame": 8926,
+  "anchor": "For navigation , the operation was a success ."
+ },
+ {
+  "id": 57,
+  "start": 300.72,
+  "end": 306.56,
+  "frame": 9022,
+  "anchor": "For the geography of Louisiana , the consequences extended considerably farther downstream ."
+ },
+ {
+  "id": 58,
+  "start": 306.67,
+  "end": 311.68,
+  "frame": 9201,
+  "anchor": "The upper portion of the abandoned Bend accumulated sediment and eventually closed ."
+ },
+ {
+  "id": 59,
+  "start": 311.68,
+  "end": 317.36,
+  "frame": 9351,
+  "anchor": "The lower portion remained open , preserving a connection between the Mississippi and the E ch aph yl ia ."
+ },
+ {
+  "id": 60,
+  "start": 317.36,
+  "end": 320.85,
+  "frame": 9521,
+  "anchor": "This surviving section became known as Old River ."
+ },
+ {
+  "id": 61,
+  "start": 320.85,
+  "end": 325.08,
+  "frame": 9626,
+  "anchor": "Under ordinary conditions , water traveled west ward from the Mississippi ."
+ },
+ {
+  "id": 62,
+  "start": 325.08,
+  "end": 328.84,
+  "frame": 9753,
+  "anchor": "When the Red River rose sufficiently high , the current could reverse ."
+ },
+ {
+  "id": 63,
+  "start": 328.84,
+  "end": 334.48,
+  "frame": 9866,
+  "anchor": "But a substantial obstacle still prevented the E ch aph yl ia from carrying much more water ."
+ },
+ {
+  "id": 64,
+  "start": 334.59000000000003,
+  "end": 341.12,
+  "frame": 10038,
+  "anchor": "Near its upper reaches , fallen trees had accumulated into a log jam approximately 30 miles long ."
+ },
+ {
+  "id": 65,
+  "start": 341.12,
+  "end": 347.34000000000003,
+  "frame": 10234,
+  "anchor": "Tr unks became lodged against one another , collecting branches , sediment , and additional trees during floods ."
+ },
+ {
+  "id": 66,
+  "start": 347.34000000000003,
+  "end": 351.68,
+  "frame": 10421,
+  "anchor": "In places , the accumulated timber supported growing vegetation ."
+ },
+ {
+  "id": 67,
+  "start": 351.68,
+  "end": 356.51,
+  "frame": 10551,
+  "anchor": "The obstruction restricted navigation and the movement of water downstream ."
+ },
+ {
+  "id": 68,
+  "start": 356.51,
+  "end": 359.76,
+  "frame": 10696,
+  "anchor": "In 18 39 , Louisiana began clearing it ."
+ },
+ {
+  "id": 69,
+  "start": 359.87,
+  "end": 364.88,
+  "frame": 10797,
+  "anchor": "As the channel opened , water gained access to a less ob structed route toward the Gulf ."
+ },
+ {
+  "id": 70,
+  "start": 364.88,
+  "end": 368.16,
+  "frame": 10947,
+  "anchor": "The E ch aph yl ia began growing deeper and wider ."
+ },
+ {
+  "id": 71,
+  "start": 368.16,
+  "end": 371.72,
+  "frame": 11045,
+  "anchor": "That growth changed the behavior of the entire river system ."
+ },
+ {
+  "id": 72,
+  "start": 371.72,
+  "end": 378.4,
+  "frame": 11152,
+  "anchor": "When water divides between two channels , their lengths are only part of what determines how much each can carry ."
+ },
+ {
+  "id": 73,
+  "start": 378.4,
+  "end": 384.93,
+  "frame": 11352,
+  "anchor": "With depth , bed rough ness , bends , and differences in water elevation all influence the flow ."
+ },
+ {
+  "id": 74,
+  "start": 384.93,
+  "end": 390.83,
+  "frame": 11548,
+  "anchor": "A narrow , shallow shortcut might initially carry very little water , despite having a st eeper slope ."
+ },
+ {
+  "id": 75,
+  "start": 390.83,
+  "end": 395.02,
+  "frame": 11725,
+  "anchor": "But a river flowing through loose sediment can modify its own channel ."
+ },
+ {
+  "id": 76,
+  "start": 395.02,
+  "end": 399.09000000000003,
+  "frame": 11851,
+  "anchor": "As the E ch aph yl ia enlarged , more Mississippi water entered it ."
+ },
+ {
+  "id": 77,
+  "start": 399.09000000000003,
+  "end": 403.2,
+  "frame": 11973,
+  "anchor": "The additional current removed sediment , increasing its capacity further ."
+ },
+ {
+  "id": 78,
+  "start": 403.2,
+  "end": 407.98,
+  "frame": 12096,
+  "anchor": "Over the following century , the division of water shifted steadily west ward ."
+ },
+ {
+  "id": 79,
+  "start": 407.98,
+  "end": 414.67,
+  "frame": 12240,
+  "anchor": "By 1950 , approximately 30 % of the combined regional flow was traveling down the E ch aph yl ia ."
+ },
+ {
+  "id": 80,
+  "start": 414.67,
+  "end": 418.64,
+  "frame": 12441,
+  "anchor": "The remaining 70 % continued along the lower Mississippi ."
+ },
+ {
+  "id": 81,
+  "start": 418.75,
+  "end": 423.92,
+  "frame": 12563,
+  "anchor": "For communities downstream , the danger lay and where that trend might eventually lead ."
+ },
+ {
+  "id": 82,
+  "start": 423.92,
+  "end": 430.2,
+  "frame": 12718,
+  "anchor": "Baton Rouge and New Orleans had developed around a river capable of accommodating enormous quantities of cargo ."
+ },
+ {
+  "id": 83,
+  "start": 430.2,
+  "end": 432.93,
+  "frame": 12906,
+  "anchor": "Industrial facilities occupied its banks ."
+ },
+ {
+  "id": 84,
+  "start": 432.93,
+  "end": 437.13,
+  "frame": 12988,
+  "anchor": "Municipal water systems drew fresh water directly from its channel ."
+ },
+ {
+  "id": 85,
+  "start": 437.13,
+  "end": 442.89,
+  "frame": 13114,
+  "anchor": "Rail ways , roads , and storage terminals conver ged where goods could be transferred onto ships ."
+ },
+ {
+  "id": 86,
+  "start": 442.89,
+  "end": 447.85,
+  "frame": 13287,
+  "anchor": "The E ch aph yl ia basin contained communities that had developed around a much smaller river ."
+ },
+ {
+  "id": 87,
+  "start": 447.85,
+  "end": 453.33,
+  "frame": 13436,
+  "anchor": "A major redistribution of water threatened both sides of Louisiana simultaneously ."
+ },
+ {
+  "id": 88,
+  "start": 453.33,
+  "end": 461.0,
+  "frame": 13600,
+  "anchor": "In 1953 , the Mississippi River Commission recommended a permanent system to regulate the connection between the rivers ."
+ },
+ {
+  "id": 89,
+  "start": 461.0,
+  "end": 464.0,
+  "frame": 13830,
+  "anchor": "Congress authorized the project the following year ."
+ },
+ {
+  "id": 90,
+  "start": 464.0,
+  "end": 467.94,
+  "frame": 13920,
+  "anchor": "Engineers were given an unusually specific objective ."
+ },
+ {
+  "id": 91,
+  "start": 467.94,
+  "end": 478.42,
+  "frame": 14039,
+  "anchor": "Pres erve , as closely as practical , the division of water that existed in 1950 , 70 % toward the lower Mississippi , 30 % toward the E ch aph yl ia ."
+ },
+ {
+  "id": 92,
+  "start": 478.42,
+  "end": 486.96,
+  "frame": 14353,
+  "anchor": "The calculation included water arriving from the Red River , because both rivers contributed to the flow moving south through this part of Louisiana ."
+ },
+ {
+  "id": 93,
+  "start": 486.96,
+  "end": 493.68,
+  "frame": 14609,
+  "anchor": "Simply sealing the connection would have reduced the E ch aph yl ia basin 's fresh water supply and disrupted navigation ."
+ },
+ {
+  "id": 94,
+  "start": 493.68,
+  "end": 502.96,
+  "frame": 14811,
+  "anchor": "Instead , engineers excav ated new channels and constructed a concrete structure through which the Mississippi could continue supplying water to its neighboring river ."
+ },
+ {
+  "id": 95,
+  "start": 502.96,
+  "end": 508.72,
+  "frame": 15089,
+  "anchor": "11 gates , each 44 feet wide , regulated the ordinary transfer of water ."
+ },
+ {
+  "id": 96,
+  "start": 508.72,
+  "end": 515.28,
+  "frame": 15262,
+  "anchor": "A much longer structure containing 73 separate b ays provided additional capacity during floods ."
+ },
+ {
+  "id": 97,
+  "start": 515.28,
+  "end": 521.64,
+  "frame": 15459,
+  "anchor": "A navigation lock allowed vessels to move between the two river systems after their natural connection was closed ."
+ },
+ {
+  "id": 98,
+  "start": 521.64,
+  "end": 531.04,
+  "frame": 15650,
+  "anchor": "By the early 1960 s , America had acquired the ability to regulate a geographical transformation that had previously unfolded across centuries ."
+ },
+ {
+  "id": 99,
+  "start": 531.04,
+  "end": 544.74,
+  "frame": 15932,
+  "anchor": "The quantity of water passing through the gates could be adjusted according to conditions in the surrounding rivers , but the Mississippi still had to deliver enormous volumes of water through a relatively small number of carefully controlled openings ."
+ },
+ {
+  "id": 100,
+  "start": 544.74,
+  "end": 549.49,
+  "frame": 16343,
+  "anchor": "And on the opposite side of those openings , the water could be several feet lower ."
+ },
+ {
+  "id": 101,
+  "start": 549.49,
+  "end": 554.16,
+  "frame": 16485,
+  "anchor": "That difference in elevation supplied the energy driving water through the structure ."
+ },
+ {
+  "id": 102,
+  "start": 554.16,
+  "end": 561.55,
+  "frame": 16625,
+  "anchor": "The greater the difference , the more demanding the conditions became for the concrete , the steel , and the ground supporting them ."
+ },
+ {
+  "id": 103,
+  "start": 561.55,
+  "end": 568.29,
+  "frame": 16847,
+  "anchor": "During the winter of 1972 , persistent rainfall was already filling rivers across the American interior ."
+ },
+ {
+  "id": 104,
+  "start": 568.29,
+  "end": 575.12,
+  "frame": 17049,
+  "anchor": "By the following spring , t ribut aries throughout the Mississippi and Ohio valleys were carrying flood water downstream ."
+ },
+ {
+  "id": 105,
+  "start": 575.12,
+  "end": 577.56,
+  "frame": 17254,
+  "anchor": "Much of it was heading toward Louisiana ."
+ },
+ {
+  "id": 106,
+  "start": 577.56,
+  "end": 582.88,
+  "frame": 17327,
+  "anchor": "And at Old River , the shorter route to the Gulf was about to receive an extraordinary amount of it ."
+ }
+]

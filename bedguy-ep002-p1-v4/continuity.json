@@ -1,0 +1,30 @@
+{
+  "version": "V4",
+  "absolute_frame": 17486,
+  "fps": 30,
+  "next_frame": 17487,
+  "duration_sec": 582.9,
+  "world": "facility",
+  "camera": [
+    -51.0,
+    10.0,
+    90.0
+  ],
+  "target": [
+    0.0,
+    4.0,
+    0.0
+  ],
+  "focal_width": 0.88,
+  "water_y": 0.0,
+  "water_head_drop": 3.4,
+  "water_bounds_x": [
+    -88.0,
+    88.0
+  ],
+  "speed": 7.2,
+  "lift": 3.2,
+  "wall_angle": 0.0,
+  "state": "1973-pre-failure-emergency",
+  "reference": "continuity.png"
+}
