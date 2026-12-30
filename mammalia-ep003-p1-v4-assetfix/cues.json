@@ -1,0 +1,282 @@
+[
+ {
+  "id": 1,
+  "start": 0.0,
+  "end": 4.4,
+  "local_frame": 0,
+  "anchor": "S01 Low Surface Wide \u2014 dusk Amazon lake; 5 silver tetras launch in parabolic jump arcs (00:00.73) and splash back down (00:03.52)."
+ },
+ {
+  "id": 2,
+  "start": 4.4,
+  "end": 6.88,
+  "local_frame": 132,
+  "anchor": "S02 Tight Underwater Medium \u2014 meniscus eases overhead; stunned tetras roll naturally in buoyant current drift (never flat cutouts)."
+ },
+ {
+  "id": 3,
+  "start": 6.88,
+  "end": 10.48,
+  "local_frame": 207,
+  "anchor": "S03 Action Strike Cut \u2014 Voltai V6 hero rises smoothly in an S-curve from murky depth; jaw opens for suction capture with silt/bubble burst at 00:09.48."
+ },
+ {
+  "id": 4,
+  "start": 10.48,
+  "end": 15.68,
+  "local_frame": 315,
+  "anchor": "S04 Mid-Depth Tracking \u2014 predatory fish enters smoothly from background river fog, takes a drifting stunned tetra, and turns away."
+ },
+ {
+  "id": 5,
+  "start": 15.68,
+  "end": 24.0,
+  "local_frame": 471,
+  "anchor": "S05 Rising Wide Crane \u2014 100+ Voltai crowd eels converge in organic S-curves around the silver school; title overlay IRIRI RIVER BASIN, NORTHERN BRAZIL."
+ },
+ {
+  "id": 6,
+  "start": 24.0,
+  "end": 33.44,
+  "local_frame": 720,
+  "anchor": "S06 High Top-Down Aerial \u2014 dark undulating 6-foot eel silhouettes glide over mud/rock shoal and slip beneath the swirling silver baitball; scale 1.8 M (6 FT)."
+ },
+ {
+  "id": 7,
+  "start": 33.44,
+  "end": 41.36,
+  "local_frame": 1004,
+  "anchor": "S07 Top-Down Slow-Mo Diorama \u2014 time eases to 25%; 6 eels curve into synchronized C-arcs as a clean electric shimmer ripples across the surface."
+ },
+ {
+  "id": 8,
+  "start": 41.36,
+  "end": 55.84,
+  "local_frame": 1241,
+  "anchor": "S08 Dusk Shoreline Establishing \u2014 wide dusk lake bank with flooded dead_tree_trunk timber and submerged roots; data overlay 2012 / 2014 FIELD EXPEDITION."
+ },
+ {
+  "id": 9,
+  "start": 55.84,
+  "end": 63.04,
+  "local_frame": 1676,
+  "anchor": "S09 Deep Flooded Timber Wide \u2014 dusk light shafts pierce submerged trunks and roots; eels rest draped organically over silt and wood."
+ },
+ {
+  "id": 10,
+  "start": 63.04,
+  "end": 71.52,
+  "local_frame": 1892,
+  "anchor": "S10 Surface Breach & Air Gulp \u2014 Voltai hero rises in an S-arc, breaks the real meniscus at 01:04.11, opens jaw to gulp air at 01:06.80, sinks smoothly back among branches."
+ },
+ {
+  "id": 11,
+  "start": 71.52,
+  "end": 82.32,
+  "local_frame": 2146,
+  "anchor": "S11 3D Fresnel X-Ray Mouth Vascularization \u2014 smooth skin dissolve to translucent blue Fresnel shell; glowing crimson buccal capillaries absorb oxygen directly into blood."
+ },
+ {
+  "id": 12,
+  "start": 82.32,
+  "end": 85.6,
+  "local_frame": 2470,
+  "anchor": "S12 Riverbed Medium \u2014 X-ray dissolves back to wet skin; resting riverbed eel lifts snout and begins slow ascent toward the surface."
+ },
+ {
+  "id": 13,
+  "start": 85.6,
+  "end": 96.72,
+  "local_frame": 2568,
+  "anchor": "S13 Evening Gathering Wide \u2014 twilight darkens; 15+ eels weave in overlapping S-curves near the surface, then align and depart together at 01:35.20."
+ },
+ {
+  "id": 14,
+  "start": 96.72,
+  "end": 103.84,
+  "local_frame": 2902,
+  "anchor": "S14 Night Shallows Tracking \u2014 moonlight caustics over rock and moss; single Voltai patrols slowly past small prey resting under root overhangs."
+ },
+ {
+  "id": 15,
+  "start": 103.84,
+  "end": 111.75999999999999,
+  "local_frame": 3116,
+  "anchor": "S15 Tight Root-Gap Medium \u2014 eel noses into a narrow root tangle hiding a tetra; eased 15-degree camera orbit; relaxed living S-curve posture."
+ },
+ {
+  "id": 16,
+  "start": 111.75999999999999,
+  "end": 119.92,
+  "local_frame": 3353,
+  "anchor": "S16 Macro Ventral Fin Tracking \u2014 low tracking macro on the continuous ventral anal fin; sinusoidal wave travels head-to-tail propelling eel forward."
+ },
+ {
+  "id": 17,
+  "start": 119.92,
+  "end": 126.96,
+  "local_frame": 3598,
+  "anchor": "S17 Reversing Wave Close-Up \u2014 snout meets wood fork at 02:00.24; anal-fin wave reverses tail-to-head at 02:02.31 and eel backs out smoothly facing the gap."
+ },
+ {
+  "id": 18,
+  "start": 126.96,
+  "end": 136.8,
+  "local_frame": 3809,
+  "anchor": "S18 Volumetric Dipole Field Overlay \u2014 soft translucent cyan dipole shells pulse from eel; field lines visibly deflect around non-conductive metasequoia wood."
+ },
+ {
+  "id": 19,
+  "start": 136.8,
+  "end": 145.92000000000002,
+  "local_frame": 4104,
+  "anchor": "S19 Conductive Fish Distortion \u2014 field reaches hidden tetra; current lines converge and brighten through conductive fish tissue, mapping its position."
+ },
+ {
+  "id": 20,
+  "start": 145.92000000000002,
+  "end": 154.56,
+  "local_frame": 4378,
+  "anchor": "S20 Macro Electroreceptor Pore Scan \u2014 tight macro along head and flank; subtle glowing electroreceptor pinpoints respond to distorted field (zero clipping)."
+ },
+ {
+  "id": 21,
+  "start": 154.56,
+  "end": 167.76,
+  "local_frame": 4637,
+  "anchor": "S21 Knifefish Counter-Field \u2014 sleek shaded knifefish hovers inside shadowed roots emitting its own faint amber-teal navigation field."
+ },
+ {
+  "id": 22,
+  "start": 167.76,
+  "end": 178.8,
+  "local_frame": 5033,
+  "anchor": "S22 Radio Silence Stealth Beat \u2014 hunting eel's cyan pulse sweeps in; at 02:53.92 knifefish smoothly shuts down its amber field and holds dark in the roots."
+ },
+ {
+  "id": 23,
+  "start": 178.8,
+  "end": 188.32,
+  "local_frame": 5364,
+  "anchor": "S23 Hydrodynamic Tail-Beat Ripple \u2014 silent tetra flicks tail at 03:03.61, sending a clean refractive pressure ring through water; eel head locks onto source."
+ },
+ {
+  "id": 24,
+  "start": 188.32,
+  "end": 195.12,
+  "local_frame": 5650,
+  "anchor": "S24 High-Voltage Doublet \u2014 eel fires twin blue-white shockwaves 2 ms apart at 03:10.80, lighting up suspended silt; callout HIGH-VOLTAGE DOUBLET 2 MS."
+ },
+ {
+  "id": 25,
+  "start": 195.12,
+  "end": 203.84,
+  "local_frame": 5854,
+  "anchor": "S25 3D Fresnel X-Ray Motor-Neuron Hijack \u2014 smooth X-ray dissolve on hidden fish; amber nerve signals race from spinal cord to muscles; involuntary jerk at 03:22.24."
+ },
+ {
+  "id": 26,
+  "start": 203.84,
+  "end": 213.92000000000002,
+  "local_frame": 6116,
+  "anchor": "S26 Pivot & High-Frequency Volley \u2014 eel pivots smoothly toward silt disturbance at 03:25.56 and surges forward firing rapid high-voltage volley pulses."
+ },
+ {
+  "id": 27,
+  "start": 213.92000000000002,
+  "end": 222.24,
+  "local_frame": 6418,
+  "anchor": "S27 High-Speed Goldfish C-Start \u2014 dark high-speed camera aesthetic (1,000 FPS); clean goldfish coils into a tight C-bend (03:39.69) before approaching jaws."
+ },
+ {
+  "id": 28,
+  "start": 222.24,
+  "end": 227.2,
+  "local_frame": 6668,
+  "anchor": "S28 Ghost Trajectory Comparison \u2014 translucent ghost arc shows normal escape counter-stroke path, fading out as the real goldfish stays locked in the C-bend."
+ },
+ {
+  "id": 29,
+  "start": 227.2,
+  "end": 236.0,
+  "local_frame": 6816,
+  "anchor": "S29 3D Fresnel X-Ray Bilateral Tetanus Lock \u2014 eased 25-degree orbit around C-bent goldfish; Fresnel X-ray shows BOTH sides of muscles glowing locked orange simultaneously."
+ },
+ {
+  "id": 30,
+  "start": 236.0,
+  "end": 238.96,
+  "local_frame": 7080,
+  "anchor": "S30 0.2-Second Capture \u2014 real-speed snap; eel lunges in suction capture (200 MS) with clean bubble/water-displacement burst."
+ },
+ {
+  "id": 31,
+  "start": 238.96,
+  "end": 249.84,
+  "local_frame": 7169,
+  "anchor": "S31 Riverbed Leaf-Litter Transition \u2014 murky wild riverbed; hidden fish under leaves gives a tiny brief twitch; smooth transition into lab lighting."
+ },
+ {
+  "id": 32,
+  "start": 249.84,
+  "end": 256.8,
+  "local_frame": 7496,
+  "anchor": "S32 Vanderbilt Lab Tank Establishing \u2014 grounded glass tank on brushed steel bench; oscilloscope grounded beside tank with live green trace; title VANDERBILT UNIVERSITY."
+ },
+ {
+  "id": 33,
+  "start": 256.8,
+  "end": 268.32,
+  "local_frame": 7704,
+  "anchor": "S33 Apparatus Assembly Close-Up \u2014 clean macro orbit over dead goldfish sealed inside translucent insulated plastic bag with neatly routed stimulator wires."
+ },
+ {
+  "id": 34,
+  "start": 268.32,
+  "end": 278.15999999999997,
+  "local_frame": 8050,
+  "anchor": "S34 Agarose Gel Barrier & Overhead Pass \u2014 beveled translucent agarose gel pad covers bagged fish; eel glides overhead while grounded oscilloscope spikes on each pulse."
+ },
+ {
+  "id": 35,
+  "start": 278.15999999999997,
+  "end": 284.15999999999997,
+  "local_frame": 8345,
+  "anchor": "S35 Control Pass No Twitch \u2014 doublet fires and registers on scope; insulated fish stays completely still; eel moves smoothly past (TRIAL A: NO TWITCH)."
+ },
+ {
+  "id": 36,
+  "start": 284.15999999999997,
+  "end": 294.0,
+  "local_frame": 8525,
+  "anchor": "S36 Triggered Pass 20-40ms Reaction \u2014 second pulse triggers amber spark down wires; fish twitches sharply at 04:48.94; eel snaps head down within 20-40 ms."
+ },
+ {
+  "id": 37,
+  "start": 294.0,
+  "end": 299.28,
+  "local_frame": 8820,
+  "anchor": "S37 Aborted Strike & Pull-Up \u2014 eel charges down firing high-voltage pulses, then flares pectorals and pulls up short millimeters above the gel at 04:57.77."
+ },
+ {
+  "id": 38,
+  "start": 299.28,
+  "end": 316.48,
+  "local_frame": 8979,
+  "anchor": "S38 Missing Bubbles Diagnostic \u2014 clean macro on eel gill slits (zero wire clipping); normal suction bubble reference at 05:03.12 contrasted with zero bubbles at 05:08.30."
+ },
+ {
+  "id": 39,
+  "start": 316.48,
+  "end": 322.96,
+  "local_frame": 9495,
+  "anchor": "S39 Carbon Rod Test \u2014 dark metallic-matte conductive carbon rod placed neatly beside the insulated bagged fish under the gel; fish twitches at 05:21.76."
+ },
+ {
+  "id": 40,
+  "start": 322.96,
+  "end": 330.32,
+  "local_frame": 9689,
+  "anchor": "S40 Mid-Strike Pivot Gel Punch & Bubble Burst \u2014 eel swings toward fish, redirects mid-strike (05:24.55) onto carbon rod, punches through gel (05:27.04), and vents a rich plume of silver air bubbles from gill slits (05:28.41)."
+ }
+]
