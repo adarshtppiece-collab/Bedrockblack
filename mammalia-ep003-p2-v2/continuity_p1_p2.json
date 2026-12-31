@@ -1,0 +1,15 @@
+{
+  "episode": "MAMMALIA_EP003_P2_V2",
+  "fps": 30,
+  "p1_frames": 9910,
+  "p1_last_frame": 9909,
+  "p2_start_frame_abs": 9910,
+  "p2_frames": 12844,
+  "p2_duration_sec": 428.133,
+  "total_episode_frames": 22754,
+  "total_episode_duration_sec": 758.467,
+  "segments": 24,
+  "boundary_pixel_max_diff": 0,
+  "boundary_pixel_mean_diff": 0.0,
+  "boundary_exact_match": true
+}

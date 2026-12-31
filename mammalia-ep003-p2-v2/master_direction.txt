@@ -1,0 +1,75 @@
+MAMMALIA EP003 PART 2 V2 — MASTER DIRECTION (00:00.000 --> 07:08.120)
+Engine: C++17 PBR Rasterizer + Live Fresnel X-Ray + Voltai V6 Master Rig + UV-Textured Crayfish & Crocodile Assets
+Resolution: 1920x1080 @ 30fps (12,844 frames, global offset 9,909) | Pixel-Identical P1->P2 Boundary | SFX Only
+
+41 | 00:00:00.000 --> 00:00:15.160
+Anchor: S41 Exact Continuity Continuation — begins pixel-identically on Part 1 final frame (carbon rod between jaws); smooth camera pullback shows electrical pulse deflecting around insulated plastic bag.
+
+42 | 00:00:15.160 --> 00:00:26.440
+Anchor: S42 Carbon Rod Conduction — conductive carbon rod draws current brightly while bagged fish remains electrically hidden, explaining the misdirected strike.
+
+43 | 00:00:26.440 --> 00:00:43.600
+Anchor: S43 Seven-Rod Experiment — 6 plastic rods + 1 carbon rod over hidden twitching fish; eel takes a roundabout route across plastic rods to select the conducting carbon rod.
+
+44 | 00:00:43.600 --> 00:01:05.040
+Anchor: S44 Rotating Carbon-Disc Experiment (Infrared) — infrared overhead view of 1 carbon disc + 3 plastic discs spinning under agarose gel; eel tracks moving carbon target firing 200-400 Hz pulses.
+
+45 | 00:01:05.040 --> 00:01:29.720
+Anchor: S45 High-Voltage Electrolocation & Sliding Momentum — weak navigation pulses stop; high-voltage shocks lock goldfish muscles while mapping its momentum slide right into suction capture.
+
+46 | 00:01:29.720 --> 00:01:41.560
+Anchor: S46 Crayfish Backward Escape — high-speed tank recording; textured Signal Crayfish snaps abdomen under body and shoots backward out of reach even as eel fires.
+
+47 | 00:01:41.560 --> 00:02:02.880
+Anchor: S47 Transverse Crayfish Grasp & Tail Curl Setup — eel holds crayfish across the middle with claws and legs protruding on both sides, then curls tail tip up against the far side.
+
+48 | 00:02:02.880 --> 00:02:21.000
+Anchor: S48 Internal Organ Distribution (3D Fresnel X-Ray) — heart, stomach and viscera crowded behind head (anterior 20%); stacked electrocyte columns span posterior 80% of body.
+
+49 | 00:02:21.000 --> 00:02:49.760
+Anchor: S49 Single Electrocyte 3D Reconstruction — dimensional electrocyte column; nerve trigger opens channels on one face, ions rush through generating ~0.15 V per cell.
+
+50 | 00:02:49.760 --> 00:03:05.920
+Anchor: S50 Series Summation to 860 Volts — thousands of aligned electrocytes fire in unison along the 4-foot Electrophorus voltai, summing to 860 V recorded in Brazil.
+
+51 | 00:03:05.920 --> 00:03:27.600
+Anchor: S51 Dipole Compression via Body Curl — positive head (+) and negative tail (-) span several feet when stretched, shrinking to the width of the crayfish when curled.
+
+52 | 00:03:27.600 --> 00:03:47.960
+Anchor: S52 Electrode-in-Fish Measurement — Catania's tethered electrode fish; oscilloscope amplitude more than doubles as eel folds its tail around the catch.
+
+53 | 00:03:47.960 --> 00:04:09.200
+Anchor: S53 Muscular Fatigue, Release & Lengthwise Swallow — repeated bursts fatigue crayfish legs until limp; eel releases, repositions lengthwise, and swallows cleanly; juvenile eel uses curl.
+
+54 | 00:04:09.200 --> 00:04:21.240
+Anchor: S54 Juvenile Eel Curl — smaller young electric eel curls around prey to concentrate its lower voltage output.
+
+55 | 00:04:21.240 --> 00:04:34.520
+Anchor: S55 Defensive Leaping Lab Net — eel turns toward conductive metal net rim, presses chin against it, and rises out of the water sliding up the metal while discharging.
+
+56 | 00:04:34.520 --> 00:04:47.760
+Anchor: S56 Current Path Rerouting — split-level physics view: underwater current disperses widely; rising into air forces current down through the contacted target back to water.
+
+57 | 00:04:47.760 --> 00:05:03.920
+Anchor: S57 Artificial Crocodile Head & LED Strips — Catania's plastic crocodile head with conducting strips and LED rows lighting up brighter as eel climbs higher.
+
+58 | 00:05:03.920 --> 00:05:17.120
+Anchor: S58 Dry-Season Shrinking Pool — shallow muddy pool with wading crocodile; trapped eel rises defensively against the predator when water is too shallow to retreat.
+
+59 | 00:05:17.120 --> 00:05:37.080
+Anchor: S59 Return to Flooded Amazon Lake at Twilight — same Part 1 lake near Iriri River; thousands of silver tetras shelter over sunken logs in water under 3 feet deep.
+
+60 | 00:05:37.080 --> 00:05:53.560
+Anchor: S60 Loose-Group Approach, Circling & Herding — eels approach in 60-foot loose groups, circle, probe through school, and herd fish away from deeper water.
+
+61 | 00:05:53.560 --> 00:06:09.840
+Anchor: S61 Shallow Trap, Coordinated Curling & Airborne Scatter — eels line one edge in shallow water, curl nearly in unison, and silver fish scatter into the air.
+
+62 | 00:06:09.840 --> 00:06:22.880
+Anchor: S62 Surface Consumption & Regrouping — hero eel consumes stunned fish at surface while others circle surviving fish to reform the hunting ring.
+
+63 | 00:06:22.880 --> 00:06:50.600
+Anchor: S63 Successive Attacks & Scientific Uncertainty — 5 to 7 attacks by rotating groups of 2 to 10 eels bending together, without inventing unverified pulse-sync precision.
+
+64 | 00:06:50.600 --> 00:07:08.120
+Anchor: S64 Flooded Timber Night Rest & Dawn — eels return to branches 10-12 feet down, periodically rising for air until dawn arrives and the first heads stay at the surface.

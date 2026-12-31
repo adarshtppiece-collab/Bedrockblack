@@ -1,0 +1,194 @@
+[
+ {
+  "id": 41,
+  "start": 0.0,
+  "end": 15.16,
+  "local_frame": 0,
+  "abs_frame": 9910,
+  "anchor": "S41 Exact Continuity Continuation \u2014 begins pixel-identically on Part 1 final frame (carbon rod between jaws); smooth camera pullback shows electrical pulse deflecting around insulated plastic bag."
+ },
+ {
+  "id": 42,
+  "start": 15.16,
+  "end": 26.44,
+  "local_frame": 455,
+  "abs_frame": 10365,
+  "anchor": "S42 Carbon Rod Conduction \u2014 conductive carbon rod draws current brightly while bagged fish remains electrically hidden, explaining the misdirected strike."
+ },
+ {
+  "id": 43,
+  "start": 26.44,
+  "end": 43.6,
+  "local_frame": 794,
+  "abs_frame": 10704,
+  "anchor": "S43 Seven-Rod Experiment \u2014 6 plastic rods + 1 carbon rod over hidden twitching fish; eel takes a roundabout route across plastic rods to select the conducting carbon rod."
+ },
+ {
+  "id": 44,
+  "start": 43.6,
+  "end": 65.04,
+  "local_frame": 1308,
+  "abs_frame": 11218,
+  "anchor": "S44 Rotating Carbon-Disc Experiment (Infrared) \u2014 infrared overhead view of 1 carbon disc + 3 plastic discs spinning under agarose gel; eel tracks moving carbon target firing 200-400 Hz pulses."
+ },
+ {
+  "id": 45,
+  "start": 65.04,
+  "end": 89.72,
+  "local_frame": 1952,
+  "abs_frame": 11862,
+  "anchor": "S45 High-Voltage Electrolocation & Sliding Momentum \u2014 weak navigation pulses stop; high-voltage shocks lock goldfish muscles while mapping its momentum slide right into suction capture."
+ },
+ {
+  "id": 46,
+  "start": 89.72,
+  "end": 101.56,
+  "local_frame": 2692,
+  "abs_frame": 12602,
+  "anchor": "S46 Crayfish Backward Escape \u2014 high-speed tank recording; textured Signal Crayfish snaps abdomen under body and shoots backward out of reach even as eel fires."
+ },
+ {
+  "id": 47,
+  "start": 101.56,
+  "end": 122.88,
+  "local_frame": 3047,
+  "abs_frame": 12957,
+  "anchor": "S47 Transverse Crayfish Grasp & Tail Curl Setup \u2014 eel holds crayfish across the middle with claws and legs protruding on both sides, then curls tail tip up against the far side."
+ },
+ {
+  "id": 48,
+  "start": 122.88,
+  "end": 141.0,
+  "local_frame": 3687,
+  "abs_frame": 13597,
+  "anchor": "S48 Internal Organ Distribution (3D Fresnel X-Ray) \u2014 heart, stomach and viscera crowded behind head (anterior 20%); stacked electrocyte columns span posterior 80% of body."
+ },
+ {
+  "id": 49,
+  "start": 141.0,
+  "end": 169.76,
+  "local_frame": 4230,
+  "abs_frame": 14140,
+  "anchor": "S49 Single Electrocyte 3D Reconstruction \u2014 dimensional electrocyte column; nerve trigger opens channels on one face, ions rush through generating ~0.15 V per cell."
+ },
+ {
+  "id": 50,
+  "start": 169.76,
+  "end": 185.92,
+  "local_frame": 5093,
+  "abs_frame": 15003,
+  "anchor": "S50 Series Summation to 860 Volts \u2014 thousands of aligned electrocytes fire in unison along the 4-foot Electrophorus voltai, summing to 860 V recorded in Brazil."
+ },
+ {
+  "id": 51,
+  "start": 185.92,
+  "end": 207.6,
+  "local_frame": 5578,
+  "abs_frame": 15488,
+  "anchor": "S51 Dipole Compression via Body Curl \u2014 positive head (+) and negative tail (-) span several feet when stretched, shrinking to the width of the crayfish when curled."
+ },
+ {
+  "id": 52,
+  "start": 207.6,
+  "end": 227.96,
+  "local_frame": 6228,
+  "abs_frame": 16138,
+  "anchor": "S52 Electrode-in-Fish Measurement \u2014 Catania's tethered electrode fish; oscilloscope amplitude more than doubles as eel folds its tail around the catch."
+ },
+ {
+  "id": 53,
+  "start": 227.96,
+  "end": 249.2,
+  "local_frame": 6839,
+  "abs_frame": 16749,
+  "anchor": "S53 Muscular Fatigue, Release & Lengthwise Swallow \u2014 repeated bursts fatigue crayfish legs until limp; eel releases, repositions lengthwise, and swallows cleanly; juvenile eel uses curl."
+ },
+ {
+  "id": 54,
+  "start": 249.2,
+  "end": 261.24,
+  "local_frame": 7476,
+  "abs_frame": 17386,
+  "anchor": "S54 Juvenile Eel Curl \u2014 smaller young electric eel curls around prey to concentrate its lower voltage output."
+ },
+ {
+  "id": 55,
+  "start": 261.24,
+  "end": 274.52,
+  "local_frame": 7838,
+  "abs_frame": 17748,
+  "anchor": "S55 Defensive Leaping Lab Net \u2014 eel turns toward conductive metal net rim, presses chin against it, and rises out of the water sliding up the metal while discharging."
+ },
+ {
+  "id": 56,
+  "start": 274.52,
+  "end": 287.76,
+  "local_frame": 8236,
+  "abs_frame": 18146,
+  "anchor": "S56 Current Path Rerouting \u2014 split-level physics view: underwater current disperses widely; rising into air forces current down through the contacted target back to water."
+ },
+ {
+  "id": 57,
+  "start": 287.76,
+  "end": 303.92,
+  "local_frame": 8633,
+  "abs_frame": 18543,
+  "anchor": "S57 Artificial Crocodile Head & LED Strips \u2014 Catania's plastic crocodile head with conducting strips and LED rows lighting up brighter as eel climbs higher."
+ },
+ {
+  "id": 58,
+  "start": 303.92,
+  "end": 317.12,
+  "local_frame": 9118,
+  "abs_frame": 19028,
+  "anchor": "S58 Dry-Season Shrinking Pool \u2014 shallow muddy pool with wading crocodile; trapped eel rises defensively against the predator when water is too shallow to retreat."
+ },
+ {
+  "id": 59,
+  "start": 317.12,
+  "end": 337.08,
+  "local_frame": 9514,
+  "abs_frame": 19424,
+  "anchor": "S59 Return to Flooded Amazon Lake at Twilight \u2014 same Part 1 lake near Iriri River; thousands of silver tetras shelter over sunken logs in water under 3 feet deep."
+ },
+ {
+  "id": 60,
+  "start": 337.08,
+  "end": 353.56,
+  "local_frame": 10113,
+  "abs_frame": 20023,
+  "anchor": "S60 Loose-Group Approach, Circling & Herding \u2014 eels approach in 60-foot loose groups, circle, probe through school, and herd fish away from deeper water."
+ },
+ {
+  "id": 61,
+  "start": 353.56,
+  "end": 369.84,
+  "local_frame": 10607,
+  "abs_frame": 20517,
+  "anchor": "S61 Shallow Trap, Coordinated Curling & Airborne Scatter \u2014 eels line one edge in shallow water, curl nearly in unison, and silver fish scatter into the air."
+ },
+ {
+  "id": 62,
+  "start": 369.84,
+  "end": 382.88,
+  "local_frame": 11096,
+  "abs_frame": 21006,
+  "anchor": "S62 Surface Consumption & Regrouping \u2014 hero eel consumes stunned fish at surface while others circle surviving fish to reform the hunting ring."
+ },
+ {
+  "id": 63,
+  "start": 382.88,
+  "end": 410.6,
+  "local_frame": 11487,
+  "abs_frame": 21397,
+  "anchor": "S63 Successive Attacks & Scientific Uncertainty \u2014 5 to 7 attacks by rotating groups of 2 to 10 eels bending together, without inventing unverified pulse-sync precision."
+ },
+ {
+  "id": 64,
+  "start": 410.6,
+  "end": 428.12,
+  "local_frame": 12318,
+  "abs_frame": 22228,
+  "anchor": "S64 Flooded Timber Night Rest & Dawn \u2014 eels return to branches 10-12 feet down, periodically rising for air until dawn arrives and the first heads stay at the surface."
+ }
+]
