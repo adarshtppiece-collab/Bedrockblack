@@ -1,0 +1,73 @@
+name: BEDGUY EP003 V8
+on:
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: Maximum concurrent render jobs
+        type: choice
+        options: ['1','2','4','6','8','12']
+        default: '12'
+      source_run_id:
+        description: Optional completed segment run ID for merge-only recovery
+        type: string
+        default: ''
+        required: false
+permissions:
+  contents: read
+  actions: write
+defaults:
+  run:
+    shell: bash
+    working-directory: bedguy-ep003-v8
+jobs:
+  render:
+    if: inputs.source_run_id == ''
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.workers) }}
+      matrix:
+        id: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sha256sum -c ASSET_SHA256SUMS && bash setup.sh && bash build && bash segment.sh ${{ matrix.id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bedguy-ep003-v8-seg-${{ matrix.id }}
+          path: |
+            bedguy-ep003-v8/seg_*.mp4
+            bedguy-ep003-v8/seg_*.sha256
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+  assemble:
+    needs: render
+    if: always() && !cancelled() && (needs.render.result == 'success' || inputs.source_run_id != '')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bedguy-ep003-v8-seg-*
+          merge-multiple: true
+          path: bedguy-ep003-v8/parts
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run_id || github.run_id }}
+      - run: bash setup.sh && bash assemble.sh parts BEDGUY_EP003_V8.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BEDGUY_EP003_V8
+          path: bedguy-ep003-v8/BEDGUY_EP003_V8.mp4
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - name: Remove temporary segment artifacts after successful upload
+        if: success() && inputs.source_run_id == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '.artifacts[] | select(.name | startswith("bedguy-ep003-v8-seg-")) | .id' | while read -r id; do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true
+          done

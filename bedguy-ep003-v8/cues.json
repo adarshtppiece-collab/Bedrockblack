@@ -1,0 +1,737 @@
+[
+  {
+    "start": 0,
+    "end": 6.0,
+    "anchor": "In 1993 , a boat race in central Australia was cancelled because there was water in the river .",
+    "part": 1,
+    "id": 0
+  },
+  {
+    "start": 6.0,
+    "end": 12.08,
+    "anchor": "Compet itors normally cut the bott oms out of their boats , climb inside , and run along the dry river bed .",
+    "part": 1,
+    "id": 1
+  },
+  {
+    "start": 12.08,
+    "end": 22.0,
+    "anchor": "The event takes place in Alice Springs , a town with supermarkets , schools , swimming pools , and an airport built beside a river that spends much of its time dry .",
+    "part": 1,
+    "id": 2
+  },
+  {
+    "start": 22.0,
+    "end": 26.17,
+    "anchor": "Australia is almost as large as the contiguous United States .",
+    "part": 1,
+    "id": 3
+  },
+  {
+    "start": 26.17,
+    "end": 32.56,
+    "anchor": "Yet , historically , around 85 % of its population has lived within 50 kilometers of the coast .",
+    "part": 1,
+    "id": 4
+  },
+  {
+    "start": 32.56,
+    "end": 37.28,
+    "anchor": "Individual cattle stations occupy more land than some European countries .",
+    "part": 1,
+    "id": 5
+  },
+  {
+    "start": 37.28,
+    "end": 41.84,
+    "anchor": "A person could drive hundreds of kilometers without passing a permanent settlement .",
+    "part": 1,
+    "id": 6
+  },
+  {
+    "start": 41.84,
+    "end": 50.88,
+    "anchor": "The obvious explanation is the desert , but Australia is surrounded by oceans , and some coastal regions receive several meters of rain annually .",
+    "part": 1,
+    "id": 7
+  },
+  {
+    "start": 50.88,
+    "end": 56.32,
+    "anchor": "What prevents that moisture from reaching the middle ? Part of the answer begins near the equ ator .",
+    "part": 1,
+    "id": 8
+  },
+  {
+    "start": 56.32,
+    "end": 61.2,
+    "anchor": "Int ense sunlight heats the ocean , causing warm , moist air to rise .",
+    "part": 1,
+    "id": 9
+  },
+  {
+    "start": 61.2,
+    "end": 65.28,
+    "anchor": "As it expands and cool s , much of its moisture falls as rain .",
+    "part": 1,
+    "id": 10
+  },
+  {
+    "start": 65.28,
+    "end": 70.96,
+    "anchor": "High in the atmosphere , this air moves away from the equ ator before descending over the subt rop ics .",
+    "part": 1,
+    "id": 11
+  },
+  {
+    "start": 70.96,
+    "end": 77.44,
+    "anchor": "Increasing atmospheric pressure comp resses and war ms the descending air , making cloud formation less likely .",
+    "part": 1,
+    "id": 12
+  },
+  {
+    "start": 77.44,
+    "end": 83.69,
+    "anchor": "The Sahara , Arabian Desert , and large portions of inland Australia occupy these lat itudes .",
+    "part": 1,
+    "id": 13
+  },
+  {
+    "start": 83.69,
+    "end": 89.28,
+    "anchor": "Throughout the year , a belt of high atmospheric pressure shifts north and south across Australia .",
+    "part": 1,
+    "id": 14
+  },
+  {
+    "start": 89.28,
+    "end": 97.68,
+    "anchor": "Its position influences how far tropical rainfall penet rates from the north , and how frequently weather systems from the southern ocean reach the mainland .",
+    "part": 1,
+    "id": 15
+  },
+  {
+    "start": 97.68,
+    "end": 102.64,
+    "anchor": "Between these sources lies in enormous region where rainfall is unreliable .",
+    "part": 1,
+    "id": 16
+  },
+  {
+    "start": 102.64,
+    "end": 110.97,
+    "anchor": "During the summer mon soon , warm tropical waters supply moisture to northern Australia , filling rivers and flooding extensive plains .",
+    "part": 1,
+    "id": 17
+  },
+  {
+    "start": 110.97,
+    "end": 114.16,
+    "anchor": "But the mon soon 's influence weak ens toward the south .",
+    "part": 1,
+    "id": 18
+  },
+  {
+    "start": 114.16,
+    "end": 118.8,
+    "anchor": "Along the eastern coast , another geographical feature influences rainfall .",
+    "part": 1,
+    "id": 19
+  },
+  {
+    "start": 118.8,
+    "end": 125.68,
+    "anchor": "The great dividing range extends for thousands of kilometers from northern Queensland towards southeastern Australia .",
+    "part": 1,
+    "id": 20
+  },
+  {
+    "start": 125.68,
+    "end": 130.08,
+    "anchor": "Mo ist air arriving from the Pacific encounters these mountains and rises .",
+    "part": 1,
+    "id": 21
+  },
+  {
+    "start": 130.08,
+    "end": 137.28,
+    "anchor": "As it cool s , water cond enses and falls across the eastern slopes , supporting forests , rivers , and farmland .",
+    "part": 1,
+    "id": 22
+  },
+  {
+    "start": 137.28,
+    "end": 140.57,
+    "anchor": "On the other side , descending air war ms again .",
+    "part": 1,
+    "id": 23
+  },
+  {
+    "start": 140.57,
+    "end": 147.28,
+    "anchor": "Although weather systems can carry moisture farther inland , the western plains generally receive less rainfall than the coast .",
+    "part": 1,
+    "id": 24
+  },
+  {
+    "start": 147.28,
+    "end": 152.56,
+    "anchor": "Alice Springs receives approximately 280 mill imeters of rain annually .",
+    "part": 1,
+    "id": 25
+  },
+  {
+    "start": 152.56,
+    "end": 156.96,
+    "anchor": "Even that figure makes its climate sound more depend able than it actually is .",
+    "part": 1,
+    "id": 26
+  },
+  {
+    "start": 156.96,
+    "end": 160.96,
+    "anchor": "Much of the annual rainfall can arrive during a handful of storms .",
+    "part": 1,
+    "id": 27
+  },
+  {
+    "start": 160.96,
+    "end": 164.16,
+    "anchor": "Ent ire months can pass without measurable rain .",
+    "part": 1,
+    "id": 28
+  },
+  {
+    "start": 164.16,
+    "end": 167.74,
+    "anchor": "For farmers , timing matters as much as quantity .",
+    "part": 1,
+    "id": 29
+  },
+  {
+    "start": 167.74,
+    "end": 175.68,
+    "anchor": "A field can receive enough water to ger min ate thousands of seeds , followed by weeks of dry weather that kill nearly every seed ling .",
+    "part": 1,
+    "id": 30
+  },
+  {
+    "start": 175.68,
+    "end": 183.92,
+    "anchor": "Summer temperatures can exceed 40 degrees Celsius , accelerating ev ap oration from reservoirs and increasing the water requirements of crops .",
+    "part": 1,
+    "id": 31
+  },
+  {
+    "start": 183.92,
+    "end": 190.56,
+    "anchor": "Occasionally , inland Australia receives so much rain that individual rivers become difficult to distinguish .",
+    "part": 1,
+    "id": 32
+  },
+  {
+    "start": 190.56,
+    "end": 198.08,
+    "anchor": "In southwestern Queensland , flood water spreads through hundreds of interconnected channels , covering enormous areas of grass land .",
+    "part": 1,
+    "id": 33
+  },
+  {
+    "start": 198.08,
+    "end": 200.8,
+    "anchor": "This region is known as the channel country .",
+    "part": 1,
+    "id": 34
+  },
+  {
+    "start": 200.8,
+    "end": 206.24,
+    "anchor": "During major floods , water can spend months traveling toward the lowest parts of Australia .",
+    "part": 1,
+    "id": 35
+  },
+  {
+    "start": 206.24,
+    "end": 212.24,
+    "anchor": "Some soak into the ground , some collects in water holes , large quantities evapor ate .",
+    "part": 1,
+    "id": 36
+  },
+  {
+    "start": 212.24,
+    "end": 217.52,
+    "anchor": "Whatever survives may eventually reach Kat it anda , also known as Lake Air .",
+    "part": 1,
+    "id": 37
+  },
+  {
+    "start": 217.52,
+    "end": 224.57,
+    "anchor": "The lake occupies a depression in South Australia , approximately 15 meters below sea level at its lowest point .",
+    "part": 1,
+    "id": 38
+  },
+  {
+    "start": 224.57,
+    "end": 229.52,
+    "anchor": "For much of the time , its surface consists of an enormous exp anse of white salt .",
+    "part": 1,
+    "id": 39
+  },
+  {
+    "start": 229.52,
+    "end": 234.48,
+    "anchor": "Following major floods , thousands of square kilometers disappear beneath water .",
+    "part": 1,
+    "id": 40
+  },
+  {
+    "start": 234.48,
+    "end": 242.8,
+    "anchor": "Fish populations expand , aquatic inver te brates multiply , and pel icans arrive from distant parts of Australia to feed and breed .",
+    "part": 1,
+    "id": 41
+  },
+  {
+    "start": 242.8,
+    "end": 245.36,
+    "anchor": "The lake has no outlet to the ocean .",
+    "part": 1,
+    "id": 42
+  },
+  {
+    "start": 245.36,
+    "end": 250.89,
+    "anchor": "As ev ap oration reduces its volume , dissolved salts become increasingly concentrated .",
+    "part": 1,
+    "id": 43
+  },
+  {
+    "start": 250.89,
+    "end": 255.6,
+    "anchor": "Eventually , the water disappears , leaving another layer of salt behind .",
+    "part": 1,
+    "id": 44
+  },
+  {
+    "start": 255.6,
+    "end": 260.08,
+    "anchor": "Many inland Australian waterways terminate somewhere inside the continent .",
+    "part": 1,
+    "id": 45
+  },
+  {
+    "start": 260.08,
+    "end": 267.019125,
+    "anchor": "A settlement beside one of these rivers might experience a major flood one year , and struggle to obtain freshwater the next .",
+    "part": 1,
+    "id": 46
+  },
+  {
+    "start": 267.019125,
+    "end": 270.279125,
+    "anchor": "Water has another way of entering the Australian interior .",
+    "part": 2,
+    "id": 47
+  },
+  {
+    "start": 270.279125,
+    "end": 280.999125,
+    "anchor": "Bene ath much of Queensland and parts of three neighboring states and territories lies the Great Art esian Basin , a groundwater system covering more than one fifth of Australia .",
+    "part": 2,
+    "id": 48
+  },
+  {
+    "start": 280.999125,
+    "end": 286.359125,
+    "anchor": "Over millions of years , successive layers of sediment accumulated across this region .",
+    "part": 2,
+    "id": 49
+  },
+  {
+    "start": 286.359125,
+    "end": 291.959125,
+    "anchor": "Some became porous sand stone , containing microscopic spaces through which water could move .",
+    "part": 2,
+    "id": 50
+  },
+  {
+    "start": 291.959125,
+    "end": 302.839125,
+    "anchor": "Other layers restricted its movement , where sand stone reaches the surface , particularly along the eastern margins , rainfall enters the rock and begins a slow journey underground .",
+    "part": 2,
+    "id": 51
+  },
+  {
+    "start": 302.839125,
+    "end": 309.479125,
+    "anchor": "Conf ined between less perme able layers , some water remains under enough pressure to rise through a drilled well .",
+    "part": 2,
+    "id": 52
+  },
+  {
+    "start": 309.479125,
+    "end": 316.199125,
+    "anchor": "In certain locations , it reaches the surface naturally , forming permanent springs surrounded by dry country .",
+    "part": 2,
+    "id": 53
+  },
+  {
+    "start": 316.199125,
+    "end": 321.609125,
+    "anchor": "Some groundwater within the basin has been underground for as long as two million years .",
+    "part": 2,
+    "id": 54
+  },
+  {
+    "start": 321.609125,
+    "end": 331.179125,
+    "anchor": "Long before European settlement , Aboriginal communities maintain detailed knowledge of springs , rock pools , seasonal water holes , and underground supplies .",
+    "part": 2,
+    "id": 55
+  },
+  {
+    "start": 331.179125,
+    "end": 338.519125,
+    "anchor": "People established settlements , traveled along trade routes , and adapted their movements to the availability of food and water .",
+    "part": 2,
+    "id": 56
+  },
+  {
+    "start": 338.519125,
+    "end": 343.239125,
+    "anchor": "Even a completely dry river bed can contain freshwater beneath its sand .",
+    "part": 2,
+    "id": 57
+  },
+  {
+    "start": 343.239125,
+    "end": 351.399125,
+    "anchor": "Knowing which sources remained available during drought allowed communities to inhabit landscapes that outsiders often considered unin hab itable .",
+    "part": 2,
+    "id": 58
+  },
+  {
+    "start": 351.399125,
+    "end": 359.619125,
+    "anchor": "European pastoral ists discovered that drilling into underground water supplies allowed livestock to occupy land far beyond permanent rivers .",
+    "part": 2,
+    "id": 59
+  },
+  {
+    "start": 359.619125,
+    "end": 364.439125,
+    "anchor": "C attle stations expanded across enormous areas of inland Australia .",
+    "part": 2,
+    "id": 60
+  },
+  {
+    "start": 364.439125,
+    "end": 367.839125,
+    "anchor": "Their size reveals another limitation of the landscape .",
+    "part": 2,
+    "id": 61
+  },
+  {
+    "start": 367.839125,
+    "end": 375.799125,
+    "anchor": "In regions with depend able rainfall , vegetation grows quickly enough to support large numbers of animals within relatively small padd ocks .",
+    "part": 2,
+    "id": 62
+  },
+  {
+    "start": 375.799125,
+    "end": 380.689125,
+    "anchor": "Across the interior , vegetation may take months to recover after grazing .",
+    "part": 2,
+    "id": 63
+  },
+  {
+    "start": 380.689125,
+    "end": 384.829125,
+    "anchor": "A single animal can require access to many hectares of land .",
+    "part": 2,
+    "id": 64
+  },
+  {
+    "start": 384.829125,
+    "end": 390.759125,
+    "anchor": "Several unsuccessful rainy seasons can dramatically reduce the number of cattle a property supports .",
+    "part": 2,
+    "id": 65
+  },
+  {
+    "start": 390.759125,
+    "end": 397.679125,
+    "anchor": "A station covering thousands of square kilometers might provide permanent employment for only a few dozen people .",
+    "part": 2,
+    "id": 66
+  },
+  {
+    "start": 397.679125,
+    "end": 400.409125,
+    "anchor": "Mining presents a different economic opportunity .",
+    "part": 2,
+    "id": 67
+  },
+  {
+    "start": 400.409125,
+    "end": 407.629125,
+    "anchor": "Bene ath the Australian interior lies substantial deposits of iron ore , gold , copper , and other valuable minerals .",
+    "part": 2,
+    "id": 68
+  },
+  {
+    "start": 407.629125,
+    "end": 413.819125,
+    "anchor": "Individual mines can generate billions of dollars in revenue without creating large permanent cities .",
+    "part": 2,
+    "id": 69
+  },
+  {
+    "start": 413.819125,
+    "end": 419.229125,
+    "anchor": "Modern mining operations often accommodate workers in temporary residential facilities .",
+    "part": 2,
+    "id": 70
+  },
+  {
+    "start": 419.229125,
+    "end": 425.639125,
+    "anchor": "Employees fly from coastal cities , work for several consecutive days or weeks , and then return home .",
+    "part": 2,
+    "id": 71
+  },
+  {
+    "start": 425.639125,
+    "end": 430.359125,
+    "anchor": "Their families , permanent homes , and much of their spending remain elsewhere .",
+    "part": 2,
+    "id": 72
+  },
+  {
+    "start": 430.359125,
+    "end": 438.579125,
+    "anchor": "Australia has occasionally decided that an inland settlement was valuable enough to justify transporting water from hundreds of kilometers away .",
+    "part": 2,
+    "id": 73
+  },
+  {
+    "start": 438.579125,
+    "end": 445.499125,
+    "anchor": "In the 1890 s , discoveries of gold attracted thousands of people to the dry interior of Western Australia .",
+    "part": 2,
+    "id": 74
+  },
+  {
+    "start": 445.499125,
+    "end": 451.149125,
+    "anchor": "Around cool - gu arding and cal g ore ly , freshwater became an exceptionally valuable commodity .",
+    "part": 2,
+    "id": 75
+  },
+  {
+    "start": 451.149125,
+    "end": 456.769125,
+    "anchor": "Mining operations , steam engines , and the growing population required a depend able supply .",
+    "part": 2,
+    "id": 76
+  },
+  {
+    "start": 456.769125,
+    "end": 463.139125,
+    "anchor": "An engineer named Charles Yel ver ton O ' Connor proposed pumping freshwater from the hills outside Perth .",
+    "part": 2,
+    "id": 77
+  },
+  {
+    "start": 463.139125,
+    "end": 471.609125,
+    "anchor": "In 1903 , water began traveling through a pipeline extending approximately 5 66 kilometers across Western Australia .",
+    "part": 2,
+    "id": 78
+  },
+  {
+    "start": 471.609125,
+    "end": 475.259125,
+    "anchor": "Pump ing stations carried it uphill toward the gold fields .",
+    "part": 2,
+    "id": 79
+  },
+  {
+    "start": 475.259125,
+    "end": 479.879125,
+    "anchor": "The pipeline remains part of Western Australia 's water supply system today .",
+    "part": 2,
+    "id": 80
+  },
+  {
+    "start": 479.879125,
+    "end": 484.359125,
+    "anchor": "Gold provided an economic reason to undertake a project of that scale .",
+    "part": 2,
+    "id": 81
+  },
+  {
+    "start": 484.359125,
+    "end": 489.719125,
+    "anchor": "Meanwhile , Australia 's coastal cities had been accumulating advantages for generations .",
+    "part": 2,
+    "id": 82
+  },
+  {
+    "start": 489.719125,
+    "end": 494.839125,
+    "anchor": "During the 19 th century , wool became one of Australia 's most valuable exports .",
+    "part": 2,
+    "id": 83
+  },
+  {
+    "start": 494.839125,
+    "end": 500.459125,
+    "anchor": "Sheep could be raised hundreds of kilometers inland , but their wool ultimately had to reach a ship .",
+    "part": 2,
+    "id": 84
+  },
+  {
+    "start": 500.459125,
+    "end": 511.389125,
+    "anchor": "Roads and railways developed between agricultural districts and coastal ports , warehouses , banks , insurance companies , and trading businesses concentrated around those ports .",
+    "part": 2,
+    "id": 85
+  },
+  {
+    "start": 511.389125,
+    "end": 513.159125,
+    "anchor": "Thousands of workers followed .",
+    "part": 2,
+    "id": 86
+  },
+  {
+    "start": 513.159125,
+    "end": 521.079125,
+    "anchor": "As cities expanded , they attracted manufacturing , universities , hospitals , and industries with little connection to agriculture .",
+    "part": 2,
+    "id": 87
+  },
+  {
+    "start": 521.079125,
+    "end": 527.719125,
+    "anchor": "Sydney and Melbourne continued growing even as the number of people required to produce and transport wool declined .",
+    "part": 2,
+    "id": 88
+  },
+  {
+    "start": 527.719125,
+    "end": 539.479125,
+    "anchor": "Today , businesses opening an either city have access to millions of potential customers , an established workforce , international transport , and infrastructure accumulated over centuries .",
+    "part": 2,
+    "id": 89
+  },
+  {
+    "start": 539.479125,
+    "end": 545.499125,
+    "anchor": "Building an equivalent city in central Australia would require considerably more than securing freshwater .",
+    "part": 2,
+    "id": 90
+  },
+  {
+    "start": 545.499125,
+    "end": 552.919125,
+    "anchor": "Electricity networks , hospitals , transport connections , housing , and industries would require substantial investment .",
+    "part": 2,
+    "id": 91
+  },
+  {
+    "start": 552.919125,
+    "end": 559.269125,
+    "anchor": "Australia already possesses the engineering knowledge to build settlements in extremely dry environments .",
+    "part": 2,
+    "id": 92
+  },
+  {
+    "start": 559.269125,
+    "end": 564.679125,
+    "anchor": "Perth , for example , uses des al ination plants to convert seaw ater into drinking water .",
+    "part": 2,
+    "id": 93
+  },
+  {
+    "start": 564.679125,
+    "end": 575.009125,
+    "anchor": "An inland city could receive des al inated water through pipelines , although transporting it across hundreds of kilometers would introduce considerable construction and operating costs .",
+    "part": 2,
+    "id": 94
+  },
+  {
+    "start": 575.009125,
+    "end": 580.619125,
+    "anchor": "For most industries , expanding within an existing coastal city remains more economical .",
+    "part": 2,
+    "id": 95
+  },
+  {
+    "start": 580.619125,
+    "end": 586.279125,
+    "anchor": "Even Alice Springs owes its location to a combination of geography and infrastructure .",
+    "part": 2,
+    "id": 96
+  },
+  {
+    "start": 586.279125,
+    "end": 593.439125,
+    "anchor": "In 18 71 , survey ors working on Australia 's Over land te legraph line reached a water hole in the McDonald ranges .",
+    "part": 2,
+    "id": 97
+  },
+  {
+    "start": 593.439125,
+    "end": 596.359125,
+    "anchor": "A te legraph station was established beside it .",
+    "part": 2,
+    "id": 98
+  },
+  {
+    "start": 596.359125,
+    "end": 604.499125,
+    "anchor": "The settlement expanded after the railway arrived in 1929 , becoming a regional center serving communities across central Australia .",
+    "part": 2,
+    "id": 99
+  },
+  {
+    "start": 604.499125,
+    "end": 610.039125,
+    "anchor": "Today , most of its drinking water comes from underground reserves in the Am ade us Basin .",
+    "part": 2,
+    "id": 100
+  },
+  {
+    "start": 610.039125,
+    "end": 615.159125,
+    "anchor": "Much of this water accumulated during wet ter periods in Australia 's geological history .",
+    "part": 2,
+    "id": 101
+  },
+  {
+    "start": 615.159125,
+    "end": 619.879125,
+    "anchor": "Some reserves receive very little replen ishment under present clim atic conditions .",
+    "part": 2,
+    "id": 102
+  },
+  {
+    "start": 619.879125,
+    "end": 623.979125,
+    "anchor": "The town 's original water hole was given the name Alice Springs .",
+    "part": 2,
+    "id": 103
+  },
+  {
+    "start": 623.979125,
+    "end": 634.801563,
+    "anchor": "Despite its name , it was actually a pool in the bed of the Todd River , the same river where more than a a century later and unusually wet year managed to cancel a boat race .",
+    "part": 2,
+    "id": 104
+  }
+]
