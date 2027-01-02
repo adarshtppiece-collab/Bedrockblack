@@ -1,0 +1,510 @@
+{
+  "duration_seconds": 450,
+  "word_timestamp_end": 449.32,
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 7.12,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "wide",
+      "screen": null
+    },
+    {
+      "start": 7.12,
+      "end": 18.06,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": null
+    },
+    {
+      "start": 18.06,
+      "end": 20.12,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "face",
+      "screen": "close"
+    },
+    {
+      "start": 20.12,
+      "end": 26.52,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": null
+    },
+    {
+      "start": 26.52,
+      "end": 28.0,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "face",
+      "screen": "shoe_paid"
+    },
+    {
+      "start": 28.0,
+      "end": 36.92,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": null
+    },
+    {
+      "start": 36.92,
+      "end": 48.52,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "under",
+      "screen": null
+    },
+    {
+      "start": 48.52,
+      "end": 62.92,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "introflow",
+      "screen": null
+    },
+    {
+      "start": 62.92,
+      "end": 66.52,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "face",
+      "screen": "close"
+    },
+    {
+      "start": 66.52,
+      "end": 71.0,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": "close"
+    },
+    {
+      "start": 71.0,
+      "end": 74.76,
+      "mode": "narrative",
+      "set": "retail",
+      "variant": "",
+      "screen": null
+    },
+    {
+      "start": 74.76,
+      "end": 78.28,
+      "mode": "narrative",
+      "set": "photo",
+      "variant": "",
+      "screen": null
+    },
+    {
+      "start": 78.28,
+      "end": 83.12,
+      "mode": "narrative",
+      "set": "warehouse",
+      "variant": "stock",
+      "screen": null
+    },
+    {
+      "start": 83.12,
+      "end": 87.32,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": "ad"
+    },
+    {
+      "start": 87.32,
+      "end": 92.76,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": "close"
+    },
+    {
+      "start": 92.76,
+      "end": 96.28,
+      "mode": "narrative",
+      "set": "retail",
+      "variant": "",
+      "screen": null
+    },
+    {
+      "start": 96.28,
+      "end": 97.88,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": "shipping"
+    },
+    {
+      "start": 97.88,
+      "end": 99.72,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": "coupon"
+    },
+    {
+      "start": 99.72,
+      "end": 104.36,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": "discount"
+    },
+    {
+      "start": 104.36,
+      "end": 113.56,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "discount",
+      "screen": null
+    },
+    {
+      "start": 113.56,
+      "end": 126.12,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "split",
+      "screen": null
+    },
+    {
+      "start": 126.12,
+      "end": 141.8,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "fee",
+      "screen": null
+    },
+    {
+      "start": 141.8,
+      "end": 145.88,
+      "mode": "narrative",
+      "set": "pack",
+      "variant": "shoe",
+      "screen": null
+    },
+    {
+      "start": 145.88,
+      "end": 155.0,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "settle",
+      "screen": null
+    },
+    {
+      "start": 155.0,
+      "end": 170.12,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "timeline",
+      "screen": null
+    },
+    {
+      "start": 170.12,
+      "end": 182.12,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "costs",
+      "screen": null
+    },
+    {
+      "start": 182.12,
+      "end": 188.28,
+      "mode": "narrative",
+      "set": "door",
+      "variant": "",
+      "screen": null
+    },
+    {
+      "start": 188.28,
+      "end": 192.56,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "default",
+      "screen": null
+    },
+    {
+      "start": 192.56,
+      "end": 198.92,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "fourteen",
+      "screen": null
+    },
+    {
+      "start": 198.92,
+      "end": 201.64,
+      "mode": "narrative",
+      "set": "detail",
+      "variant": "finance",
+      "screen": null
+    },
+    {
+      "start": 201.64,
+      "end": 206.36,
+      "mode": "narrative",
+      "set": "detail",
+      "variant": "check",
+      "screen": null
+    },
+    {
+      "start": 206.36,
+      "end": 210.84,
+      "mode": "narrative",
+      "set": "retail",
+      "variant": "",
+      "screen": null
+    },
+    {
+      "start": 210.84,
+      "end": 216.2,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "decision",
+      "screen": null
+    },
+    {
+      "start": 216.2,
+      "end": 230.84,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "report",
+      "screen": null
+    },
+    {
+      "start": 230.84,
+      "end": 239.08,
+      "mode": "narrative",
+      "set": "showroom_a",
+      "variant": "base",
+      "screen": null
+    },
+    {
+      "start": 239.08,
+      "end": 243.32,
+      "mode": "narrative",
+      "set": "showroom_b",
+      "variant": "",
+      "screen": null
+    },
+    {
+      "start": 243.32,
+      "end": 246.36,
+      "mode": "narrative",
+      "set": "showroom_a",
+      "variant": "offer",
+      "screen": null
+    },
+    {
+      "start": 246.36,
+      "end": 249.76,
+      "mode": "narrative",
+      "set": "showroom_b",
+      "variant": "",
+      "screen": null
+    },
+    {
+      "start": 249.76,
+      "end": 258.84,
+      "mode": "narrative",
+      "set": "showroom_a",
+      "variant": "offer",
+      "screen": null
+    },
+    {
+      "start": 258.84,
+      "end": 261.8,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "wide",
+      "screen": "other"
+    },
+    {
+      "start": 261.8,
+      "end": 272.36,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": "other"
+    },
+    {
+      "start": 272.36,
+      "end": 281.32,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": "phones"
+    },
+    {
+      "start": 281.32,
+      "end": 288.36,
+      "mode": "narrative",
+      "set": "train",
+      "variant": "noisy",
+      "screen": null
+    },
+    {
+      "start": 288.36,
+      "end": 299.48,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": "phones_offer"
+    },
+    {
+      "start": 299.48,
+      "end": 302.84,
+      "mode": "narrative",
+      "set": "train",
+      "variant": "calm",
+      "screen": null
+    },
+    {
+      "start": 302.84,
+      "end": 311.4,
+      "mode": "narrative",
+      "set": "research",
+      "variant": "1",
+      "screen": null
+    },
+    {
+      "start": 311.4,
+      "end": 336.52,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "research",
+      "screen": null
+    },
+    {
+      "start": 336.52,
+      "end": 341.56,
+      "mode": "narrative",
+      "set": "research",
+      "variant": "2",
+      "screen": null
+    },
+    {
+      "start": 341.56,
+      "end": 347.88,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": "offer"
+    },
+    {
+      "start": 347.88,
+      "end": 356.44,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "study",
+      "screen": null
+    },
+    {
+      "start": 356.44,
+      "end": 362.22,
+      "mode": "narrative",
+      "set": "store",
+      "variant": "shoes",
+      "screen": null
+    },
+    {
+      "start": 362.22,
+      "end": 368.84,
+      "mode": "narrative",
+      "set": "store",
+      "variant": "fridge",
+      "screen": null
+    },
+    {
+      "start": 368.84,
+      "end": 371.96,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": "shoe_paid"
+    },
+    {
+      "start": 371.96,
+      "end": 374.04,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": "jacket_offer"
+    },
+    {
+      "start": 374.04,
+      "end": 380.44,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "orderfee",
+      "screen": null
+    },
+    {
+      "start": 380.44,
+      "end": 387.68,
+      "mode": "narrative",
+      "set": "pack",
+      "variant": "shoe",
+      "screen": null
+    },
+    {
+      "start": 387.68,
+      "end": 406.8,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "margin",
+      "screen": null
+    },
+    {
+      "start": 406.8,
+      "end": 410.52,
+      "mode": "narrative",
+      "set": "pack",
+      "variant": "jacket",
+      "screen": null
+    },
+    {
+      "start": 410.52,
+      "end": 416.88,
+      "mode": "narrative",
+      "set": "retail",
+      "variant": "",
+      "screen": null
+    },
+    {
+      "start": 416.88,
+      "end": 423.56,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "face",
+      "screen": "close"
+    },
+    {
+      "start": 423.56,
+      "end": 440.36,
+      "mode": "diagram",
+      "set": "d",
+      "variant": "calendar",
+      "screen": null
+    },
+    {
+      "start": 440.36,
+      "end": 445.0,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "screen",
+      "screen": "payday"
+    },
+    {
+      "start": 445.0,
+      "end": 450,
+      "mode": "narrative",
+      "set": "apt",
+      "variant": "wide",
+      "screen": "payday"
+    }
+  ]
+}
