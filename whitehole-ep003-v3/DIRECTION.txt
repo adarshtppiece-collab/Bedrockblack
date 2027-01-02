@@ -1,0 +1,423 @@
+WHITE HOLE — EP003 / V2
+HOW FAR IS ONE LIGHT-YEAR, REALLY?
+ANIMATION DIRECTION MASTER — APPROVAL BEFORE BUILD
+
+STATUS: Direction only. V1 is rejected as a visual baseline. No V2 render, ZIP or production deployment is authorized by this file alone.
+SOURCE: Approved original ElevenLabs narration (white hole v3.mp3) and supplied Whisper word timestamps (white_hole_v3_timestamps.txt), as present in the V1 package. Narration must remain unchanged.
+RUNTIME: Audio 564.845688 seconds (9:24.846). Timestamp endpoint 565.000 seconds; final cue timing must be checked against actual audio because Whisper compresses the last sentence into an implausibly short interval. Frame count at final encode must follow actual audio; 16950 frames was V1's nominal 565s grid, not a license to retime speech. The schedule below is a word-anchor direction plan, not an assertion that the audio was manually re-aligned.
+
+A. NON-NEGOTIABLE VISUAL GRAMMAR
+1. This is a cinematic original 3D documentary, not a slideshow or illustrated transcript. The scene is built around the visual phenomenon, not each noun. Maintain movement of camera and world with purposeful motion, cuts, perspective and meaningful reveals. Quiet space is allowed; an unchanged static composition waiting for narration is not.
+2. No pre-reveals. Cue start = first relevant spoken word; numeric text waits until the number AND its unit/meaning have been spoken. Use actual Whisper word boundaries, verify uncertain anchors by audio. Geometry can exist offscreen, but no relevant object, path, number, label or outcome is visible before its narration cue. Fade-in begins at or after gate, not before; all lead-in is camera movement without spoilers. Retain context objects only when needed.
+3. Default NO TEXT. No titles, intro, permanent labels, headings, chapter names, captioning, decorative UI, repeated quantities or explanation cards. Only essential non-redundant distance/time values or qualifiers (e.g. magnified/illustrative) are permitted. At most one compact annotation per scene, at a safe margin, for ~2–4 seconds where adequate. Never sacrifice synchronization to complete a label; omit if cue window is too short.
+4. No dead opening. Begin in motion immediately on authentic Earth. Mirror must look like an actual optical device and show reflection through consistent reflection geometry, never a stock rectangle with a second duplicated Earth attached. Real and reflected viewpoints are not physically adjacent; compressed optical illustration must remain obviously illustrative. Hypothetical mirror requires pre-existing reflector, ideal alignment, enormous aperture and impossible practical resolution. No assertion it can actually be built.
+5. No horizontal light beads, glowing line races, permanent beams, giant UI or random particle backgrounds. Light in vacuum is not visible from the side. Only short, clearly illustrative wavefronts or optical emission/arrival inserts when necessary; natural shots are the default. Any wavefront begins at the source at its cue and travels consistently, then fades.
+6. Space: authentic, stable celestial starfield, point-spread and exposure consistent with camera direction; no randomly generated giant dots, noisy foam, exploding sparkles, cheap cloudy nebula wallpaper, white noise or black empty placeholders. A bright planet can wash out faint stars; deep space may be dark but still composed deliberately. Motion parallax must follow actual camera/world geometry. No camera roll for its own sake.
+7. Planets: real data textures wherever available. Separate cloud layer, subtle Rayleigh/Mie atmospheric rim, proper sun-directed day/night terminator and realistic shading, stable rotation and surface texture coordinates. Clouds cast appropriately subtle shadows. Do not brighten the entire night side, use fake neon rims or flatten relief. Moon regolith must read as a sphere/landscape, not an untextured gray ball. Sun photosphere warm-white with believable limb darkening; no giant orange rock.
+8. Galaxy: do not render the user's supplied Hubble images as flat framed cards, cropped squares, stretched billboards, rectangular glowing blocks or a foreground photograph. Construct an inclined spatial disk with an extended fading edge, central bulge, absorption lanes, stellar halo and depth; use supplied imagery to guide morphology and as a masked photometric contribution if useful. Off-axis camera views must preserve credible depth. Do not invent exact galactic 3D structure from one image. Keep genuine field stars realistic and separately rendered. Authentic appearance and seamless edges must pass inspection.
+9. Camera is a viewpoint, not a scaling tool. Preserve world positions, asset sizes, light direction and orientation across continuous shots. Use cuts/match cuts and explicit scale-mode transitions across enormous changes in scale; never slide two giant bodies across a black screen or stretch world geometry. Simulated time may be compressed but no false trip clock or physically impossible visible speed. No literal models of a penny, hand, car, pyramid, child, dinosaurs, city, etc. unless requested later; narration supplies those familiar comparisons.
+10. Every shot must serve the spoken idea. Do not reveal results prematurely. At each shot boundary keep at least one visual anchor consistent when logically possible. Direction rows mark meaningful changes; add natural continuous camera or object evolution inside each row, not extra unapproved overlays or repetitive spinning. Allow brief readable holds for meaningful compositions only.
+
+B. APPROVED INPUTS / V2 ASSET GATES
+- Preserve original audio/timestamps and existing verified source assets without substitution. User-provided NASA Voyager.glb is first choice; alternate Voyager Probe (B).glb is available. Render the actual mesh/materials with physically plausible lighting, contact/self-shadow and correct foil/dish/boom structure. Never substitute primitive geometry if model loading fails.
+- Existing V1 includes Earth day/night maps, Saturn data/rings and a NASA/SVS sourced star raster from prior episode. Inspect originals and credit/license records. Existing V1 procedural Moon/Jupiter/Neptune/Sun/stellar textures are not automatically approved: replace or materially improve using verified real imagery before final build. Night map attribution still needs verification. Preserve underlying assets if usable; no need to regenerate everything.
+- Andromeda inputs received as Full Res.webp and 6000x2143.webp. Actual local pixel dimensions are lower than names imply (1429x1536 and 1536x549); don't stretch into full-screen detail or call these original resolution. Use as morphology reference and blended photometric data. Maintain source credits.
+- Need only a credible original reflector assembly, lunar corner-cube array, simplified optical aperture/receiver, one hypothetical probe, one plausible icy nucleus and a calibrated scale-model stage. Avoid requiring complex new locations, crowds, cars, pyramids or historical set pieces. If any asset cannot meet quality, redesign that shot inside the direction rather than quietly substituting a primitive.
+- No additional music, narration edits, subtitles or sound effects unless separately approved. Audio original is authoritative.
+
+C. SCALE / SCIENCE GUARDS
+Use separate modes: true celestial space, hypothetical optical visualization, and explicitly introduced 1 km scale model. Keep consistent units inside each mode.
+1 light-year = ~9.4607e12 km = ~5.879e12 miles. 1 km model: Sun diameter 0.147 mm; Earth's diameter ~1.35 micrometers; Earth's orbital radius 15.8 mm; Jupiter 82 mm, Saturn 151 mm, Neptune 475 mm. Planet model diameters mostly subpixel. Use fixed position markers only where necessary (not fake planet sizes). The major-planet region diameter is ~0.95 m. Voyager's approximately one light-day = 2.74 m on this model. Proxima at ~4.25 km, or 3.25 km beyond the endpoint. Do not render giant models at these positions in a true-scale shot; camera magnification insert may reveal real relative sizes.
+The Oort Cloud is inferred, not a mapped dense shell. Illustrate uncertainty and sparse icy objects. Hypothetical 0.1c probe has no real design specified. Avoid depiction of warp travel. Proxima travel duration assumes constant 0.1c without acceleration/braking; communications travel at c. No assumption of exact ancient planetary surface appearance. The last mirror thought experiment is impractical, not a telescope engineering claim.
+
+D. WORD-LOCKED DIRECTOR TIMELINE
+Timestamps below are matched to actual words in the existing timeline. Each action begins no earlier than its cue. End time is next cue start. The quoted narration anchor is source timing context, not on-screen text. When a row references a later word, gate that sub-action to that later word in the supplied timestamps (never to the start of the row). Descriptive section titles are production notes only.
+
+OPENING / REBUILD
+-----------------
+001 | 00:00.000 – 00:02.410 | Cue: "If someone placed a perfectly enormous"
+Open immediately on a richly textured sunlit Earth in close orbital three-quarter view; visible curved limb, ocean, cloud altitude and slow real rotation. Camera tracks around the terminator and backs away; no title, no mirror yet.
+
+002 | 00:02.410 – 00:04.080 | Cue: "mirror one light year away from"
+Reveal a hypothetical enormous, optically figured reflector in distant space by cutting to a different viewpoint as the word begins. Show its beveled thin structure and Earth reflection only when alignment permits; polished metal backing is not a black billboard. The Earth remains a real 3D object, separate from reflected imagery.
+
+003 | 00:04.080 – 00:06.080 | Cue: "Earth and you could somehow see"
+Cut to Earth-side viewing axis, with a subtle optical illustration of a remote magnified reflection. Do not show mirror as a neighboring satellite; separate views deliberately acknowledge compression.
+
+004 | 00:06.080 – 00:08.660 | Cue: "reflection in it , you would"
+Use an optical insert: reflected Earth as seen through idealized magnification, with light and geometry belonging to its earlier state. Alternate live/returned Earth views matched in orientation, not two identical static globes next to a pane.
+
+005 | 00:08.660 – 00:10.000 | Cue: "two years younger . You could"
+Show the time difference via the two Earth views at different rotation/cloud states; keep camera moving. If a time callout is needed, reveal only after the complete phrase “two years younger” has been spoken, then remove before the next idea.
+
+006 | 00:10.000 – 00:16.200 | Cue: "You could change your appearance today"
+Orbit above Earth from daylight into dusk, showing current versus earlier reflected view through optical cuts. Do not introduce literal human faces or birthdays; the thought experiment is about optical delay.
+
+007 | 00:16.200 – 00:20.790 | Cue: "light carrying your image would spend"
+From the illuminated Earth limb, transition onto outbound viewing direction; use a brief physically illustrative expanding wavefront only as it leaves the source, then fade into depth. Camera follows direction without a glowing marble, persistent ray or horizontal race graphic.
+
+008 | 00:20.790 – 00:23.060 | Cue: "mirror and another year traveling back"
+Cut at reflector; show incident and reflected directions in a single coherent optical view. A brief returning wavefront leaves the mirror only after “another year traveling back”; no return path is visible before then.
+
+009 | 00:23.060 – 00:27.250 | Cue: "That enormous distance separating you from"
+Pull back into a compressed end-to-end view with Earth and mirror represented by their viewing positions. Use depth and perspective, not evenly spaced horizontal beads or a full permanent connecting line.
+
+010 | 00:27.250 – 00:36.000 | Cue: "light year , approximately 5 trillion"
+When the definition “light year” is complete, permit one small unobtrusive distance label if required. Replace it with “5.88 trillion mi” only after the complete miles figure is spoken; never display both or pre-fill digits.
+
+
+LUNAR LASER RANGING
+-------------------
+011 | 00:36.000 – 00:42.550 | Cue: "We actually perform a much smaller"
+Cut from speculative mirror to an actual sunlit Earth, camera tracking above the lunar orbital plane. Moon begins offside and must enter only when ‘moon’ is spoken. True relative radius; no glowing outline or adjacent unrealistically large discs.
+
+012 | 00:42.550 – 00:45.000 | Cue: "special reflect ors on the lunar"
+Descend toward the lunar surface, revealing a plausible Apollo-style retroreflector array only when reflectors are named. Low-angle view: recessed individual corner-cube apertures in a tilted grid, accurate shadows, granular regolith and foot-scale structure; no generic mirror panel.
+
+013 | 00:45.000 – 00:47.190 | Cue: "Scientists on Earth fire extremely short"
+Cut to Earth-side optical station, preferably isolated telescope close view rather than a city or fabricated observatory interior. Lens/optics and horizon have appropriate direction. No beam before the narration says pulses.
+
+014 | 00:47.190 – 00:50.190 | Cue: "pulses of laser light toward them"
+Brief laser emission in optical hardware and a restrained explanatory cross-space propagation insert. A real ranging beam is not visibly bright along a vacuum path. Resolve lunar endpoint with a tiny optical return, not a planet-sized flash.
+
+015 | 00:50.190 – 00:52.060 | Cue: "returning light takes to arrive ."
+Cut back toward receiver aperture when the return is mentioned. Use paired arrival events, small detector trace only if necessary, not two luminous beads racing horizontally.
+
+016 | 00:52.060 – 00:56.000 | Cue: "The entire journey takes roughly two"
+Replay one exact schematic round-trip as a spatial sequence: Earth telescope, lunar array, Earth receiver; use 2.5-second duration in the insert where practical and keep the real celestial bodies stable. Time label may appear only after “seconds” in the spoken number.
+
+017 | 00:56.000 – 01:01.000 | Cue: "During that brief interval , the"
+Track across the full Earth–Moon gap from an oblique angle; let the enormous empty distance remain legible with perspective, changing apparent angular size and recognizable endpoint silhouettes. Half-million-mile value optional only after spoken.
+
+018 | 01:01.000 – 01:06.000 | Cue: "Knowing its speed allows scientists to"
+Close shot of received optical pulse and geometry of baseline; match cut to the lunar orbit from above. No equations, gratuitous measurement dashboard, decorative text or captions.
+
+019 | 01:06.000 – 01:10.150 | Cue: "After decades of measurements , they"
+Show successive observations as an accelerating time-lapse of the same Earth–Moon system. Preserve the same orbital plane and Earth orientation logic; use restrained repetition of measurement events, not copied bodies.
+
+020 | 01:10.150 – 01:15.000 | Cue: "gradually moving away from Earth by"
+On lunar recession, use a magnified inset of the measurement difference or calibrated close-scale displacement ONLY when the four-centimeter figure is spoken; do not visibly shove the Moon away by millions of kilometers. Label the magnified displacement as exaggerated if used.
+
+
+LIGHT DELAY / OUTWARD SCALE
+---------------------------
+021 | 01:15.000 – 01:19.050 | Cue: "Now consider what happens when we"
+Change viewpoint down the ecliptic; conceptual reflector leaves lunar shot by a clean cut and is placed at the next specified distance offscreen. Do not suggest the actual lunar reflectors are physically moved.
+
+022 | 01:19.050 – 01:25.000 | Cue: "At the distance of the sun"
+Reveal the Sun from its side, then an Earth-distance reflector thought experiment; no mirror embedded inside photosphere. Round trip is 2 AU in this illustration. If shown, “~17 min” appears only after “minutes.”
+
+023 | 01:25.000 – 01:30.000 | Cue: "At the distance of Neptune 's"
+Move to a Neptune-distance vantage with tiny but concentrated sunlight. Place illustrative reflector at approximately 30 AU from the origin; present the ~8-hour round trip only once after spoken, no straight line already drawn.
+
+024 | 01:30.000 – 01:35.000 | Cue: "And yet , compared with a"
+Pull back past Neptune’s orbital neighborhood through a scale change cut. Sun and planets recede naturally; no physically impossible planet shrink animation.
+
+
+ONE KILOMETER MODEL
+-------------------
+025 | 01:35.000 – 01:40.000 | Cue: "One of the easiest ways to"
+Begin a scale-change transition from orbital realism without revealing the model; on the next cue use a clean, dark matte calibrated surface with macro depth-of-field and subtle grazing light. Keep this distinct from literal space. One world, one scale, no infographic panels.
+
+026 | 01:40.000 – 01:45.060 | Cue: "Suppose we compress one entire light"
+Reveal the one-kilometer measuring direction through a low dolly / high aerial match cut; camera does not have to display entire track yet. If essential, “1 light-year = 1 km” appears only after “kilometer.”
+
+027 | 01:45.060 – 01:48.000 | Cue: "The sun sits at one end"
+Macro side view of the origin. Sun is about 0.147 mm in diameter; a magnified optical insert can make it visible, with any magnification explicitly identified. The origin, not a giant invented glowing Sun, anchors the model.
+
+028 | 01:48.000 – 01:53.000 | Cue: "Just under 16 mill imeters away"
+On Earth distance, track laterally just 15.8 mm from origin, reveal Earth’s axis position (Earth itself ~1.35 micrometers, not visible at this magnification without an inset). Use calibrated physical ticks, NOT giant fake orbit bodies. Reveal value only after millimeters.
+
+029 | 01:53.000 – 02:00.000 | Cue: "The orbit that takes our planet"
+Overhead macro move around the 15.8 mm radius Earth orbit; show its trace only as it is described. Reference the smallness of the orbit with scale, not a literal hand or penny asset.
+
+030 | 02:00.000 – 02:03.000 | Cue: "Jupiter would be approximately 8 centimeters"
+Dolly outward to Jupiter radius 82 mm; reveal its small position at that cue. Camera approaches the mark and then continues, no prebuilt all-planet labels.
+
+031 | 02:03.000 – 02:06.180 | Cue: "Saturn would be 15 centimeters away"
+Reveal Saturn at 151 mm. Camera tracks the same origin and measurement direction; if ring details are needed use a brief separate physical close-up, not oversized model planet.
+
+032 | 02:06.180 – 02:12.060 | Cue: "Neptune , the most distant of"
+Reveal Neptune’s position ~475 mm from origin, with same persistent calibrated surface. Frame the distance with a smooth scale-aware pullback rather than a jump or stretching the track.
+
+033 | 02:12.060 – 02:18.000 | Cue: "Every planetary orbit in our solar"
+Aerial reveal of the entire major-planet orbital area (diameter ~0.95 m). Draw or reveal only the orbital geometry actually needed now. No table model required; use scale surface and physical measurement.
+
+034 | 02:18.000 – 02:21.000 | Cue: "But our kilomet er has barely"
+Cut from macro orbit model to low runway-like perspective aligned with the kilometer direction; same origin and scale. Show how the tiny orbital region vanishes behind, camera pushes down the vast remaining span.
+
+035 | 02:21.000 – 02:27.000 | Cue: "Standing at the position of Neptune"
+At Neptune’s radius, pan from origin to the nearly entire remaining kilometer. No human required. “>999 m” only after the corresponding figure, then remove.
+
+
+VOYAGER
+-------
+036 | 02:27.000 – 02:34.000 | Cue: "Somewhere near the beginning of that"
+Camera travels back toward the opening few meters and looks toward the unannounced position; do not reveal the actual craft yet. The origin/orbit model stays fixed.
+
+037 | 02:34.000 – 02:35.060 | Cue: "Voyager 1 .  After exploring"
+Reveal user-provided Voyager 3D asset in a cinematic real-space hero shot as the name is spoken. Foil body, high-gain antenna, magnetometer boom, instruments and sunlight preserved. No primitive spacecraft.
+
+038 | 02:35.060 – 02:35.950 | Cue: "After exploring Jupiter and Saturn ,"
+Continue the hero shot into a historical flyby sequence with the same craft model, maintaining consistent form and plausible attitudes. Do not force an independent cut into this sub-second cue.
+
+039 | 02:35.950 – 02:36.620 | Cue: "Jupiter and Saturn , the spacecraft"
+Briefly reveal Jupiter as a moving orbital flyby viewpoint; use authentic high-quality banded texture and Great Red Spot where visible, with correct daylight/shadow.
+
+040 | 02:36.620 – 02:39.240 | Cue: "Saturn , the spacecraft continued outward"
+Match-cut to Saturn flyby with sunlit globe and physically layered ring plane; never have both giant planets side-by-side as if nearby.
+
+041 | 02:39.240 – 02:44.000 | Cue: "eventually passing beyond the enormous bubble"
+Pull away from planetary plane as craft continues outward; introduce heliosphere boundary only once particle bubble is mentioned. Use subtle scientific visualization of solar wind density, no solid shell, force field, or collision.
+
+042 | 02:44.000 – 02:49.530 | Cue: "Nearly 50 years after leaving Earth"
+Age/travel comparison via a smooth historical orbital trail and evolving camera perspective; craft keeps its physical size. Avoid cluttered calendar numbers and countdowns.
+
+043 | 02:49.530 – 02:51.000 | Cue: "day from our planet . On"
+Brief spatial comparison of distance to one light-day from Earth. Do not claim present position exactly equal to it; narration says approximately.
+
+044 | 02:51.000 – 03:00.050 | Cue: "On our kilomet er - long"
+Match-cut back to the established kilometer model. Pull past the planetary area to Voyager’s position ~2.74 m from origin, showing only a tiny position indicator (not life-size spacecraft at scale).
+
+045 | 03:00.050 – 03:07.370 | Cue: "That 's about the length of"
+Show 2.74 m length using low moving perspective on model surface; the narration provides car comparison, no car model needed.
+
+046 | 03:07.370 – 03:09.000 | Cue: "car . Almost half a century"
+The camera traverses those few meters in a natural walking-speed dolly, then pulls up to reveal how little of the kilometer has been covered.
+
+047 | 03:09.000 – 03:16.100 | Cue: "Voyager is currently traveling at approximately"
+Return to the true-scale spacecraft, oblique sunlit view and distant faint Sun. Camera tracks alongside with realistic slow rotation of viewpoint, no engine exhaust on Voyager. Reveal 17 km/s only when the speed and units are complete.
+
+048 | 03:16.100 – 03:21.050 | Cue: "speed , covering one light year"
+Use the kilometer model in a spacious aerial view; animate travel only at an explicitly compressed time rate. Reveal 17,600 years after the whole value and units are spoken; no progress bar.
+
+049 | 03:21.050 – 03:27.480 | Cue: "If an identical spacecraft had begun"
+Historical comparison through the same outbound spacecraft shot with a restrained elapsed-time shift. No Egypt/pyramid scene; no fake ancient footage.
+
+050 | 03:27.480 – 03:31.000 | Cue: "approximately 13 , 000 years of"
+Hold the craft as small against deep space, with camera drifting from its antenna toward the remaining distance. Optional 13,000 years after the phrase completes only.
+
+
+DISTANT SUN
+-----------
+051 | 03:31.000 – 03:39.310 | Cue: "And what exactly would that spacecraft"
+Move behind Voyager and slowly pivot the camera back toward the Sun. Craft and stars remain consistent, no engine flash or arbitrary starfield reset.
+
+052 | 03:39.310 – 03:42.060 | Cue: "Sun would gradually shrink ."
+Sun angular diameter decreases due to new camera distances, not physical resizing in place. Match exposure so brightness declines realistically; retain visible craft silhouettes where illuminated.
+
+053 | 03:42.060 – 03:52.000 | Cue: "From Earth , the Sun and"
+Cut to Earth viewpoint; compose Sun and Moon close in apparent angular size. Bring true dark lunar silhouette across solar disc only as eclipse is mentioned; no illuminated front face or permanent halo.
+
+054 | 03:52.000 – 03:57.150 | Cue: "From Neptune , the Sun appears"
+Cut to Neptune-distance viewpoint toward Sun; its diameter is roughly 1/30 of Earth-view Sun. Hold angular scale comparison consistent; do not make Neptune orbit a literal foreground surface.
+
+055 | 03:57.150 – 04:07.050 | Cue: "Voyager 's distance , it has"
+Craft-edge near foreground, distant Sun now pointlike to naked eye. Use calibrated lens/sensor response without oversized bloom; no giant lit planet or fake huge sun.
+
+056 | 04:07.050 – 04:13.000 | Cue: "As the spacecraft continued outward ,"
+Pull the craft away on its trajectory; Sun becomes less prominent among surrounding stars, remaining in a fixed world direction. Starfield does not slide randomly or sparkle.
+
+
+OORT CLOUD
+----------
+057 | 04:13.000 – 04:16.000 | Cue: "Other objects might occasionally pass through"
+Allow vast dark space to open; occasionally one distant icy body passes into visual relevance. No dense asteroid field or random debris shower.
+
+058 | 04:16.000 – 04:25.000 | Cue: "Astron omers believe that an enormous"
+Cut to a true close view of an illustrative porous, icy comet nucleus with rock/ice details, little illumination this far from Sun. Pull into a much larger context; never imply these are mapped individual Oort objects.
+
+059 | 04:25.000 – 04:30.010 | Cue: "Some of the com ets that"
+Follow one highly eccentric comet orbit through a compressed-scale overhead or oblique trajectory visualization. Reveal its trajectory progressively from the point being discussed; no preexisting neon scribbles.
+
+060 | 04:30.010 – 04:35.200 | Cue: "away from the Sun are believed"
+Match-cut to inner system where warmth drives coma/tail formation; tail follows solar radiation/wind away from Sun, not necessarily behind velocity. Return wide toward its possible outer origin.
+
+061 | 04:35.200 – 04:40.160 | Cue: "uncertain .  According to some"
+Reveal uncertainty using a diffuse probabilistic spatial region only if needed; never a hard translucent sphere. No exact boundary label or definitive observed cloud model.
+
+062 | 04:40.160 – 04:45.260 | Cue: "light year , which creates a"
+Camera crosses the one-light-year distance of the model from Sun/Earth approximation; show occasional widely separated possible icy bodies beyond, only as hypothetical.
+
+063 | 04:45.260 – 04:54.150 | Cue: "six trillion miles from Earth ,"
+A slow pass by one frozen body in the foreground with faint Sun far behind, aligned to orbital context. Avoid random specks purporting to be countless ice bodies.
+
+064 | 04:54.150 – 05:00.060 | Cue: "reaching the end of our kilomet"
+Return to established model, reach the one-kilometer endpoint. Camera looks onward: no star waiting, no floating finish gate, no black dead frame.
+
+
+PROXIMA / TRUE STELLAR SCALE
+----------------------------
+065 | 05:00.060 – 05:05.000 | Cue: "The closest star beyond our Sun"
+Camera aims farther down the same measuring direction. Reveal Proxima only when its name is spoken; then camera travels via scale cut to the 4.25 km location. Do not reveal a star at the 1 km endpoint.
+
+066 | 05:05.000 – 05:11.000 | Cue: "kilometers away on the same scale"
+Show the additional distance from the endpoint as a single controlled pull/perspective view; if label required, “+3.25 km” only after numerical phrase complete.
+
+067 | 05:11.000 – 05:15.350 | Cue: "Our Sun , which contains enough"
+Cut to solar body hero view with resolved photospheric structure, then macro model position. No flames or rough red procedural globe. Keep apparent scale distinction explicit.
+
+068 | 05:15.350 – 05:23.060 | Cue: "Earth s , would measure approximately"
+Visualize Sun/Earth relative diameter with actual scale in optical insert; no million tiny Earths or decorative graphic. Real-model Sun is ~0.147 mm; show through macro magnification with physical reference.
+
+069 | 05:23.060 – 05:26.380 | Cue: "Pro x ima Centauri would be"
+Macro compare smaller Proxima with Sun at equal insert magnification as its size is mentioned, use realistic red dwarf warm hue and proper relative diameter (~0.023 mm at model scale). No oversized marbles in wide shot.
+
+070 | 05:26.380 – 05:35.070 | Cue: "two tiny points of matter separated"
+Return to physical model wide aerial. Actual star bodies are subpixel; their positions may use tiny locator marks, explicitly not star sizes. No two beads moving horizontally. The surface, camera and remaining depth are the visual.
+
+071 | 05:35.070 – 05:46.060 | Cue: "represented at the correct scale ."
+Transition from true-scale model into interstellar void through a traveling camera motion. Use a distant celestial reference and changing parallax in nearby illustrative craft view; maintain credible emptiness without random dust.
+
+
+0.1c / COMMUNICATION
+--------------------
+072 | 05:46.060 – 05:50.790 | Cue: "Consider a hypothetical spacecraft capable of"
+Introduce a clearly hypothetical unmanned interstellar spacecraft as a fresh simple physically plausible 3D design, distinct from Voyager; no science-fiction fighter. Keep detail count bounded to one reusable model.
+
+073 | 05:50.790 – 05:54.270 | Cue: "10 % of the speed of"
+Once the stated speed is complete, make a compressed-duration departure shot with no visible FTL streaks; “0.1c” optional only after speed is spoken.
+
+074 | 05:54.270 – 05:57.760 | Cue: "Moon in approximately 13 seconds ."
+Use Earth–Moon model in a distinct oblique view: the hypothetical transit takes about 13 s at constant speed. If narrated time is shorter than transit, indicate compression through cuts rather than false timer.
+
+075 | 05:57.760 – 06:00.230 | Cue: "Sun would take less than an"
+Shift to an Earth–Sun separation view as narrated. Keep Sun at correct origin; by “less than an hour and a half” show endpoint via time compression, not an actual collision with Sun.
+
+076 | 06:00.230 – 06:08.060 | Cue: "reaching Pro x ima Centauri would"
+Cut down interstellar route, then approach Proxima only after the 42-year travel duration. Avoid fake rapid stars racing past.
+
+077 | 06:08.060 – 06:17.250 | Cue: "Someone celebrating their 18 th birthday"
+Use elapsed time through the craft launch and distant arrival match-cut, not invented human scenes or aging faces. One small age indicator if needed, 18 only after “18th,” remove before replacing.
+
+078 | 06:17.250 – 06:20.300 | Cue: "60 when it arrived . They"
+Craft arrival near Proxima: light shifts to warm red-dwarf illumination, angle changes around antenna. Age 60 optional only when spoken, not an accumulating timeline.
+
+079 | 06:20.300 – 06:25.000 | Cue: "65 to receive the first photographs"
+Continue from arrival to capture/transmit photographs only when mentioned, then cut to Earth receiving viewpoint at the reception phrase. A detector or image-screen detail is functional, not a permanent overlay; age 65 appears only if essential. Do not invent a planetary discovery as fact.
+
+080 | 06:25.000 – 06:30.390 | Cue: "something important enough that scientists wanted"
+Hypothetical unexpected target is a small unidentified distant feature in a transmitted image; do not reveal alien life, settlements, or a scientifically unestablished planet surface.
+
+081 | 06:30.390 – 06:37.020 | Cue: "again .  The instructions would"
+Camera returns to Earth transmitting command when instructions are named. Do not show a return beam or new photos before corresponding narration; no glowing beads.
+
+082 | 06:37.020 – 06:38.250 | Cue: "arrive . The new photographs would"
+Cut to craft receiver at Proxima and move camera around antenna as command is received; then turn instrument toward target only now.
+
+083 | 06:38.250 – 06:40.000 | Cue: "photographs would then spend another four"
+Second image acquisition, then Earth arrival of reply as narration describes; direction clearly reverses via camera cuts. A four-year-three-month callout may appear only after complete value.
+
+084 | 06:40.000 – 06:45.330 | Cue: "That 18 - year - old"
+Return to Earth viewpoint and telescope receiving. Once age 73 is spoken, one optional age marker replaces previous age, never shown beforehand.
+
+085 | 06:45.330 – 06:49.000 | Cue: "look at something orbiting the closest"
+Final closer view of the same target against Proxima illumination. Pull away to pointlike star; make the communication delay felt through scale, not decorative time bars.
+
+
+LOOKBACK TIME
+-------------
+086 | 06:49.000 – 06:58.060 | Cue: "Fortunately , exploring the universe doesn"
+Clean cut to Earth night limb and stars rising beyond the atmosphere. Maintain realistic exposure; bright horizon should not coexist with heavily boosted faint galaxies.
+
+087 | 06:58.060 – 07:03.570 | Cue: "Every star visible in the night"
+Move into a view from Earth toward the star field. Real stars have stable locations and brightness distribution, no confetti, moving speckles, or excessive glow.
+
+088 | 07:03.570 – 07:12.870 | Cue: "light , and because each star"
+One restrained visualization of light entering a telescope aperture or reaching the viewer, then return to real sky. Do not put visible colored beams from every star.
+
+089 | 07:12.870 – 07:19.910 | Cue: "brightest star in our night sky"
+Identify Sirius via accurate starfield framing and reveal its name only when the narrated star is named (Whisper spelling “Serious”). Sirius is bright white/blue-white, not giant blue flaming sphere.
+
+090 | 07:19.910 – 07:23.000 | Cue: "Vega began its journey roughly 25"
+Camera shifts to Vega in its own correct sky context; show white-blue light. Optional “25 years” after spoken, not earlier.
+
+091 | 07:23.000 – 07:29.000 | Cue: "Light from the center of our"
+Tilt along authentic Milky Way band toward its central region; optical dark dust lanes, natural warm star density. Use the actual sky survey, not random dots or a galaxy pasted over black.
+
+
+ANDROMEDA
+---------
+092 | 07:29.000 – 07:35.160 | Cue: "Beyond the Milky Way lies the"
+Transition through a coherent wide galactic camera shot. Andromeda revealed as a small natural smudge only as named; separate wide naked-eye field from magnified space visualization.
+
+093 | 07:35.160 – 07:39.210 | Cue: "stars visible under sufficiently dark conditions"
+Move toward galaxy with continuous depth: distant disk, central bulge, dark dust lanes, stellar halo. Use real provided imagery as morphology/reference/photometric data; no visible rectangular image or bright crop edges.
+
+094 | 07:39.210 – 07:45.340 | Cue: "light entering your eyes from that"
+Begin visual journey from galaxy to observer, with light propagation implied by an optical transition and deep changing viewpoint, not an opaque continuous neon line.
+
+095 | 07:45.340 – 07:51.610 | Cue: "space . When those photons began"
+Earth-oriented return shot with sparse foreground stars and realistic galaxy fading in angular size. Optional “2.5 million years” only after complete spoken phrase.
+
+096 | 07:51.610 – 08:00.060 | Cue: "Andromeda , a hypothetical observer equipped"
+Reverse viewpoint using an explicitly hypothetical observer at Andromeda. Camera moves from outer galactic disk toward the Milky Way direction, not a literal photo flip or a fake parallel image plane.
+
+097 | 08:00.060 – 08:05.360 | Cue: "They could locate our galaxy ,"
+Bring Milky Way into view from far outside, then magnify along a coherent series of nested views toward the Sun. This is a hypothetical optical reconstruction, not a claim such telescope exists.
+
+098 | 08:05.360 – 08:13.050 | Cue: "capable of resolving individual features on"
+Only when Earth resolution is discussed, descend into earlier-Earth orbital view: same high-quality planet rendering, with no modern artificial lighting. Do not reuse modern urban night raster.
+
+099 | 08:13.050 – 08:18.520 | Cue: "No highways connecting cities , no"
+Move over illuminated natural continents toward night side; night remains dark without city lights. No literal highways, towns or human asset requirements, and no inaccurate detailed prehistoric coastline claims.
+
+100 | 08:18.520 – 08:23.840 | Cue: "satellites circling the planet , even"
+Orbit above limb with no modern satellites at all. Do not introduce a satellite and remove it as a literal word prop.
+
+101 | 08:23.840 – 08:27.830 | Cue: "millions of years away from reaching"
+Pull back from ancient Earth into the Milky Way direction; demonstrate propagation lag by perspective and cut, no text needed.
+
+
+MIRROR CALLBACK / ENDING
+------------------------
+102 | 08:27.830 – 08:30.050 | Cue: "mirror one light year from Earth"
+Return to the established opening geometry and reflector asset, now from a fresh orbital camera angle. Do not repeat the opening shot or use a dead side-by-side.
+
+103 | 08:30.050 – 08:36.340 | Cue: "A child looking into it on"
+Show the older reflected Earth view at the two-year return distance. No child model needed, and no literal reflected baby; narration remains the thought experiment.
+
+104 | 08:36.340 – 08:42.160 | Cue: "move the mirror 50 light years"
+Change the hypothetical reflector distance through a cut, not by visibly dragging it. Reveal 50 light-years only after narrated value, and use older Earth optical view after “century ago.”
+
+105 | 08:42.160 – 08:49.440 | Cue: "place it 33 million light years"
+Use a very long extragalactic separation; camera moves to remote hypothetical reflector context. Do not connect with a pre-drawn line. 33 million light-years only after spoken.
+
+106 | 08:49.440 – 08:52.060 | Cue: "Earth during the final days of"
+Reveal idealized return of very ancient Earth through a matched optical view; no modern city lights, no dinosaur animation or claimed exact ancient continents. No false documentary footage.
+
+107 | 08:52.060 – 09:00.000 | Cue: "The greater the distance , the"
+Match-cut between older reflected views depending on distance, using controlled optical focus and different camera states. No stack of floating photo rectangles.
+
+108 | 09:00.000 – 09:03.060 | Cue: "its entire existence traveling through space"
+Track out from the optical view to empty space; emphasize that the information is traveling, with a brief symbolic wavefront only if its meaning is clear.
+
+
+FINALE
+------
+109 | 09:03.060 – 09:08.450 | Cue: "At this very moment , light"
+Return to real contemporary Earth in orbit with recognizable clouds and natural atmosphere; camera rolls gently into an expanding space perspective without new titles.
+
+110 | 09:08.450 – 09:14.360 | Cue: "spreading outward in every direction ,"
+Visualize outgoing information as one or several extremely subtle expanding spherical wavefronts centered on Earth, not solid rings, grid, or pre-spawned shells. Introduce each only with corresponding narration; quickly fade into view direction.
+
+111 | 09:14.360 – 09:17.940 | Cue: "before you were born , some"
+Use an older, larger faint symbolic wavefront beyond the planet only as earlier light is described; do not show numerical ages or label every shell.
+
+112 | 09:17.940 – 09:21.530 | Cue: "yesterday , and some of it"
+A new, closer wavefront as the line changes; previous layer continues outward, same center, no respawn.
+
+113 | 09:21.530 – 09:23.040 | Cue: "right now . One year from"
+Return near Earth limb for light leaving now. No pre-revealed nearest star endpoint or title.
+
+114 | 09:23.040 – 09:24.846 | Cue: "year from today , that last"
+FINAL NARRATION GATE: end on continuing outward view, foreground Earth receding and nearest-star direction still distant. The supplied terminal word timestamps are compressed abnormally; resolve against actual audio before adding any final text or timed new reveal. No final text required. Finish the last complete spoken thought, fade only at audio end.
+
+E. IMPLEMENTATION AND APPROVAL GATES (NOT A BUILD REQUEST)
+1. Re-align suspect Whisper anchors to actual narration before rendering. Pay particular attention to opening mirror/reveal, fractions and numerical units, compound words, names and last sentence. The source contains recognition splits and misspellings (e.g. Oort, Sirius, Proxima); preserve spoken meaning and correct display spelling. No new line can be drawn based on approximate sentence time.
+2. Build a cue sheet from the timestamps with independent visibility gates for every object reveal, path, optical event, label and result. Verify for each cue: frame immediately BEFORE shows no new information; first eligible frame begins intended action; later frames show progression. At 30fps use ceil(cue_seconds*30), not rounding down. Fade-outs must not overlap unrelated concepts.
+3. Produce representative test frames and moving excerpts of opening mirror, Earth/Moon, true-scale model, Voyager, Oort Cloud, stellar sky, Andromeda, finale. Inspect actual imagery: realistic lighting, depth, correct textures, no photo edges, no random dots, no horizontal light beads, no text ahead of narration. Reject if any are present. Test input/output asset integrity, including real GLB geometry/material mapping. Do not treat a successful render as visual approval.
+4. When this direction is approved and a build is requested, use a full clean-install GitHub-ready ZIP and independently rendered full-duration 480p/720p preview from exactly the same source, absolute frames and cues as production. Preview cannot be replaced by a storyboard or sample. Review all scenes with audio, scrub on a phone, then run Actions only after approval. Preserve deterministic randomness, 12–24 independent segment jobs, exact continuity across boundaries, final assembly/duration/frame-count checks; 1080p30 H.264 CRF16–17, AAC >=192 kbps, mobile-friendly playback.
+5. Final QA reject if any cue reveals before voice, unneeded text, photocard edges, visible vacuum beams without illustrative framing, fake stars, dead compositions, continuity breaks, distorted optics, inaccurate relative scale, placeholder meshes, unverified sources, or unintelligible imagery at phone size.
+
+END OF DIRECTOR FILE — awaiting direction approval.

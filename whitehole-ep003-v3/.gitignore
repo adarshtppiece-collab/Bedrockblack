@@ -1,0 +1,5 @@
+film
+*.tex
+segments/
+*.mp4
+__pycache__/
